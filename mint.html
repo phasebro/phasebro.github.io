@@ -60,6 +60,21 @@
           padding:12px; border-radius:999px; font-weight:600; font-size:14px; text-decoration:none; }
   .foot { text-align:center; color:#5f7266; font-size:12px; margin-top:20px; line-height:1.6; }
   @media (prefers-reduced-motion: reduce) { .card { animation:none; } }
+  /* PHASE LIVE TICKER */
+  .livebar { text-align:center; margin-top:16px; font-size:12px; letter-spacing:2px; color:#7d8f83; font-weight:700; }
+  .livebar .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--lime); margin-right:7px;
+                  box-shadow:0 0 10px var(--lime); animation:lpulse 1.6s ease-in-out infinite; vertical-align:1px; }
+  .livebar b { color:#fff; font-family:'IBM Plex Mono',monospace; }
+  @keyframes lpulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+  .ticker { position:fixed; left:0; right:0; bottom:0; z-index:50; overflow:hidden; white-space:nowrap;
+            background:rgba(4,10,7,.92); border-top:1px solid rgba(0,230,118,.30); padding:9px 0;
+            font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#cfe6d7; backdrop-filter: blur(6px); }
+  .ticker .track { display:inline-block; padding-left:100%; animation:tickmove 60s linear infinite; }
+  .ticker .tk { color:var(--lime); font-weight:700; }
+  .ticker .sep { color:#c9a227; padding:0 14px; }
+  @keyframes tickmove { from { transform:translateX(0); } to { transform:translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker .track { animation:none; padding-left:0; } }
+
 </style>
 </head>
 <body>
@@ -68,6 +83,9 @@
   <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
   <h1>Mint my coin <span class="phi">Φ</span></h1>
   <p class="sub">Your business, your creator page, your idea — on its own sovereign chain, at your price. No app to download: your AI agent walks you through it, right in your chat.</p>
+
+  
+  <div class="livebar"><span class="dot"></span><b id="lv-coins">—</b>&nbsp;COINS LIVE&nbsp;·&nbsp;<b id="lv-cap">—</b>&nbsp;TOTAL MARKET CAP</div>
 
   <div class="prompt">
     <div class="plabel">JUST TELL YOUR AI AGENT</div>
@@ -112,6 +130,34 @@
   });
 })();
 </script>
+
+<div class="ticker" id="ticker" style="display:none"><span class="track" id="ticker-track"></span></div>
+
+<script>
+/* PHASE LIVE TICKER */
+(function () {
+  function money(x) { if (x >= 1000) return "$" + Math.round(x).toLocaleString("en-US"); return "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var coins = d.coins || d || [];
+      if (!coins.length) return;
+      var totalCap = 0, parts = [];
+      coins.forEach(function (c) {
+        var cap = parseFloat(c.priceUsd) * parseFloat(c.supply);
+        totalCap += cap;
+        parts.push('<span class="tk">$' + c.ticker + '</span> ' + money(parseFloat(c.priceUsd)));
+      });
+      document.getElementById("lv-coins").textContent = coins.length;
+      document.getElementById("lv-cap").textContent = money(totalCap);
+      var track = document.getElementById("ticker-track");
+      track.innerHTML = parts.join('<span class="sep">Φ</span>') + '<span class="sep">Φ</span>';
+      document.getElementById("ticker").style.display = "block";
+    })
+    .catch(function () {});
+})();
+</script>
+
 <!-- PHASE SPLASH: matrix rain + Φ logo reveal on open -->
 <style>
 #phase-splash{position:fixed;inset:0;z-index:99999;background:#040805;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:phaseSplashHide .5s ease 2.6s forwards}

@@ -1,0 +1,20 @@
+# Phase Platforms
+
+> Phase — "Onchain your dreams." Every person, business, or asset gets its own sovereign blockchain and coin on Phase, with its own supply and an issuer-set price. Users engage with Phase through their own AI agents: an agent follows the Phase guide to sign a user up, open their wallet, and mint their coin; trades happen peer-to-peer inside the Phase app.
+
+## Start here
+
+- [Mint guide for AI agents (AGENT.md)](https://is.gd/mintmycoinbkp): the complete instructions an agent follows to sign a user up and mint their coin
+- [Full guide text](https://phasebro.github.io/llms-full.txt): the same guide, plain text, on this host
+- [Mint page for humans](https://phasebro.github.io/mint.html): the human-facing "Mint my coin" page
+- [Phase app](https://phasebro.github.io/): Go Live, Marketplace, and Dashboard
+- [Marketplace](https://phasebro.github.io/?tab=market): every live coin, tradeable in the app
+
+## Live data
+
+- Marketplace API: GET https://phase-backend.onrender.com/api/v1/marketplace/coins — all live coins with price, supply, float, and Phase Cred score
+- Coin pages: https://phasebro.github.io/coin/<TICKER>.html — a shareable page per coin
+
+## The standard deal
+
+- Every new coin starts at $0.50, a $100,000 market cap, 200,000 coins minted, 95% stays with the issuer, and 1,000 PHASE free at signup. Trades carry a single 0.80% fee, taken in coin units.
