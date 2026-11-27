@@ -1,65 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark"){try{localStorage.setItem("phase-theme-v2",t)}catch(e){}}else{try{t=localStorage.getItem("phase-theme-v2")}catch(e){}}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phase — Chat Widgets, Live</title>
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
-<meta property="og:image" content="https://phasebro.github.io/logo.png">
+<meta property="og:image" content="https://phaseplatforms.netlify.app/logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://phasebro.github.io/logo.png">
+<meta name="twitter:image" content="https://phaseplatforms.netlify.app/logo.png">
 <meta name="description" content="The Phase chat-first layer: live widgets your AI agent serves in the chat box — marketplace, coin detail, Phase Cred, snapshot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing:border-box; }
-  :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044; }
-  body { margin:0; font-family:'Outfit',system-ui,sans-serif; color:#e8f0ea;
-    background: radial-gradient(760px 460px at 12% -5%, rgba(0,230,118,.18), transparent 60%),
-                radial-gradient(680px 460px at 92% 0%, rgba(201,162,39,.14), transparent 55%), #060a08; }
+  :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044;
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
+          --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
+          --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
+          --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30); --b25:rgba(0,166,81,.27); --b20:rgba(0,166,81,.22);
+          --bar:rgba(255,255,255,.94);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+          --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96)); --card-border:var(--b35);
+          --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px var(--line) inset;
+          --panel:var(--panel); --line:var(--line); --tint:var(--tint);
+          --b35:var(--b35); --b30:var(--b30); --b28:var(--b28); --b25:var(--b25); --b20:var(--b20);
+          --bar:var(--bar);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--b20), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
+  body { margin:0; font-family:'Outfit',system-ui,sans-serif; color:var(--ink);
+    background:var(--bg); }
   .wrap { max-width:1180px; margin:0 auto; padding:38px 16px 60px; }
   .phi { font-family:Georgia,serif; font-size:64px; line-height:1; text-align:center;
          background:linear-gradient(135deg,var(--lime),var(--grn) 55%,var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent;
-         filter:drop-shadow(0 0 18px rgba(0,230,118,.35)); }
+         filter:drop-shadow(0 0 18px var(--b35)); }
   h1 { text-align:center; font-size:clamp(26px,5vw,40px); margin:8px 0 6px; letter-spacing:-.02em; }
   h1 em { font-style:normal; color:var(--lime); }
-  .sub { text-align:center; color:#9db0a5; max-width:760px; margin:0 auto 8px; font-size:16.5px; }
+  .sub { text-align:center; color:var(--mut); max-width:760px; margin:0 auto 8px; font-size:16.5px; }
   .live { text-align:center; color:var(--lime); font-size:12px; letter-spacing:3px; font-weight:700; margin-bottom:26px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:20px; align-items:start; }
-  .widget { background:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96));
-            border:1px solid rgba(0,230,118,.30); border-radius:22px; padding:20px;
-            box-shadow:0 18px 50px rgba(0,0,0,.45); animation:rise .6s cubic-bezier(.2,.8,.25,1) both; }
+  .widget { background:var(--card);
+            border:1px solid var(--b30); border-radius:22px; padding:20px;
+            box-shadow:var(--card-shadow); animation:rise .6s cubic-bezier(.2,.8,.25,1) both; }
   @keyframes rise { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:none;} }
-  .wlabel { font-size:10.5px; letter-spacing:3px; color:#7d8f83; font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between; }
+  .wlabel { font-size:10.5px; letter-spacing:3px; color:var(--faint); font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between; }
   .wlabel b { color:var(--lime); }
   .mono-num { font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; }
-  .search { width:100%; background:rgba(0,0,0,.35); border:1px solid rgba(0,230,118,.25); border-radius:12px;
-            color:#fff; padding:11px 14px; font-family:inherit; font-size:15px; margin-bottom:12px; outline:none; }
-  .row { display:flex; align-items:center; gap:11px; padding:10px 6px; border-top:1px solid rgba(0,230,118,.10); cursor:pointer; border-radius:10px; }
-  .row:hover { background:rgba(0,230,118,.05); }
+  .search { width:100%; background:var(--panel); border:1px solid var(--b25); border-radius:12px;
+            color:var(--head); padding:11px 14px; font-family:inherit; font-size:15px; margin-bottom:12px; outline:none; }
+  .row { display:flex; align-items:center; gap:11px; padding:10px 6px; border-top:1px solid var(--line); cursor:pointer; border-radius:10px; }
+  .row:hover { background:var(--tint); }
   .ava { flex:0 0 auto; width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
          font-weight:800; font-size:14px; color:#04140a; }
-  .rname { font-weight:700; font-size:15px; color:#fff; line-height:1.2; }
-  .rtick { font-size:11px; color:#93a89a; font-family:'IBM Plex Mono',monospace; letter-spacing:.05em; }
+  .rname { font-weight:700; font-size:15px; color:var(--head); line-height:1.2; }
+  .rtick { font-size:11px; color:var(--mut); font-family:'IBM Plex Mono',monospace; letter-spacing:.05em; }
   .rprice { margin-left:auto; text-align:right; }
   .credchip { font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; border:1px solid; }
   .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-top:14px; }
-  .stat .k { font-size:10px; letter-spacing:2px; color:#7d8f83; font-weight:700; }
-  .stat .v { font-size:17px; font-weight:700; color:#fff; }
+  .stat .k { font-size:10px; letter-spacing:2px; color:var(--faint); font-weight:700; }
+  .stat .v { font-size:17px; font-weight:700; color:var(--head); }
   .ring-wrap { display:flex; gap:18px; align-items:center; }
   .earn { margin:12px 0 0; padding:0; list-style:none; font-size:14px; }
-  .earn li { padding:5px 0; color:#cfe6d7; } .earn li::before { content:"✓ "; color:var(--lime); font-weight:800; }
+  .earn li { padding:5px 0; color:var(--soft); } .earn li::before { content:"✓ "; color:var(--lime); font-weight:800; }
   .flag { color:#fda4af; font-size:13.5px; margin-top:8px; }
   .cta { display:block; text-align:center; margin-top:16px; background:linear-gradient(135deg, var(--lime), var(--grn) 55%, var(--gold));
          color:#04140a; padding:13px; border-radius:999px; font-weight:800; font-size:15px; text-decoration:none; }
-  .ghost-btn { display:block; text-align:center; margin-top:9px; border:1px solid rgba(0,230,118,.3); color:#cfe6d7;
+  .ghost-btn { display:block; text-align:center; margin-top:9px; border:1px solid rgba(0,230,118,.3); color:var(--soft);
                padding:11px; border-radius:999px; font-weight:600; font-size:14px; text-decoration:none; }
-  .skel { color:#7d8f83; font-size:14px; padding:22px 0; text-align:center; }
-  footer { text-align:center; color:#5f7266; font-size:12.5px; margin-top:34px; line-height:1.7; }
+  .skel { color:var(--faint); font-size:14px; padding:22px 0; text-align:center; }
+  footer { text-align:center; color:var(--foot); font-size:12.5px; margin-top:34px; line-height:1.7; }
   @media (prefers-reduced-motion: reduce) { .widget { animation:none; } }
 </style>
+<style>
+/* PHASE GLOSS — prototype theme layer (additive overrides only, 2026-11-24) */
+@property --a { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+.card, .widget, .stat { box-shadow: 0 22px 44px -18px rgba(6,60,30,.20), 0 3px 10px rgba(6,60,30,.06), inset 0 1px 0 rgba(255,255,255,.95); }
+[data-theme="dark"] .card, [data-theme="dark"] .widget, [data-theme="dark"] .stat { box-shadow: 0 22px 48px -16px rgba(0,0,0,.70), 0 3px 12px rgba(0,0,0,.50), inset 0 1px 0 rgba(0,230,118,.14); }
+.card, .widget, .cta, .btn, .btn2 { position: relative; }
+.card::after, .widget::after { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1.5px;
+  background: conic-gradient(from var(--a), transparent 0 66%, rgba(0,230,118,.85) 82%, rgba(233,205,109,.90) 90%, transparent 97%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: phaseBeam 5.2s linear infinite; pointer-events:none; }
+@keyframes phaseBeam { to { --a: 360deg; } }
+.cta, .btn, .btn2 { overflow: hidden; }
+.cta::after, .btn::after, .btn2::after { content:""; position:absolute; top:0; bottom:0; width:45%; left:-60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.50), transparent);
+  transform: skewX(-18deg); transition: left .6s ease; pointer-events:none; }
+.cta:hover::after, .btn:hover::after, .btn2:hover::after { left:115%; }
+::selection { background: rgba(0,230,118,.30); }
+</style>
 </head>
+
 <body>
 <div class="wrap">
   <div class="phi"><img src="logo.png" alt="Phase Φ" style="width:110px;height:110px;filter:drop-shadow(0 0 20px rgba(0,230,118,.5))"></div>
@@ -75,10 +108,11 @@
 </div>
 <script>
 (function () {
+  var GOLD = document.documentElement.getAttribute("data-theme") === "dark" ? "#f5c044" : "#b8912a";
   var API = "https://phase-backend.onrender.com/api/v1/marketplace/coins";
-  var APP = "https://phasebro.github.io/";
-  var BAND = { meme:"#94a3b8", emerging:"#38bdf8", established:"#2dd4bf", proven:"#00e676", phase:"#f5c044" };
-  var TIER = { pale:"#e7d27a", amber:"#f5a623", bronze:"#d08a4e", silver:"#cfd8dc", gold:"#f5c044" };
+  var APP = "https://phaseplatforms.netlify.app/";
+  var BAND = { meme:"#94a3b8", emerging:"#38bdf8", established:"#2dd4bf", proven:"#00e676", phase:GOLD };
+  var TIER = { pale:"#e7d27a", amber:"#f5a623", bronze:"#d08a4e", silver:"#cfd8dc", gold:GOLD };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function trim(x){ return (Math.round(x*10)/10).toString(); }
@@ -95,7 +129,7 @@
       var d = pts.map(function (v, i) { var x = pts.length > 1 ? step * i : w / 2; var y = h - 2 - ((v - min) / (max - min)) * (h - 4); return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }).join(" ");
       return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8"' + (dash ? ' stroke-dasharray="3 2.4"' : "") + "/>";
     }
-    return '<svg width="' + w + '" height="' + h + '">' + path(ghost, "#94a3b8", true) + path(cash, "#f5c044", false) + "</svg>";
+    return '<svg width="' + w + '" height="' + h + '">' + path(ghost, "#94a3b8", true) + path(cash, GOLD, false) + "</svg>";
   }
   function bigChart(cash, ghost) {
     var all = (cash||[]).concat(ghost||[]); if (!all.length) return '<div class="skel">No trades yet — asking price only.</div>';
@@ -107,8 +141,8 @@
       var d = pts.map(function (v, i) { var x = pts.length > 1 ? pad + step * i : W / 2; var y = H - pad - ((v - min) / (max - min)) * (H - pad * 2); return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }).join(" ");
       return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round"' + (dash ? ' stroke-dasharray="5 4"' : "") + "/>";
     }
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%">' + path(ghost, "#94a3b8", true) + path(cash, "#f5c044", false) + "</svg>" +
-      '<div style="font-size:12px;color:#a7b8ad"><span style="color:#f5c044">—</span> cash price &nbsp; <span style="color:#94a3b8">···</span> swap-implied (ghost)</div>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%">' + path(ghost, "#94a3b8", true) + path(cash, GOLD, false) + "</svg>" +
+      '<div style="font-size:12px;color:var(--mut)"><span style="color:var(--goldtxt)">—</span> cash price &nbsp; <span style="color:#94a3b8">···</span> swap-implied (ghost)</div>';
   }
 
   fetch(API).then(function (r) { return r.json(); }).then(function (d) {
@@ -121,7 +155,7 @@
     function renderMarket(list) {
       var html = '<div class="wlabel"><span>WIDGET</span><b>MARKETPLACE</b></div>' +
         '<input class="search" id="msearch" type="search" placeholder="Search coins…" value="' + esc(mw.dataset.q || "") + '">' +
-        '<div style="font-size:12px;color:#7d8f83;margin-bottom:4px">Most active first · tap a coin to open it in Phase</div>';
+        '<div style="font-size:12px;color:var(--faint);margin-bottom:4px">Most active first · tap a coin to open it in Phase</div>';
       list.slice(0, 10).forEach(function (c) {
         var band = (c.legitimacy && c.legitimacy.band) || "meme";
         var col = BAND[band] || "#94a3b8";
@@ -129,7 +163,7 @@
           '<div class="ava" style="background:linear-gradient(135deg,' + col + ',#0c1710)">' + esc(initials(c.name)) + "</div>" +
           '<div><div class="rname">' + esc(c.name) + '</div><div class="rtick">' + esc(c.ticker) + " · cap " + money(c.priceUsd * parseFloat(c.supply || 0)) + "</div></div>" +
           '<div class="rprice">' + spark(c.priceSeries30d, c.ghostSeries30d, 74, 26) +
-          '<div class="mono-num" style="font-weight:700;color:' + (TIER[c.volumeTier] || "#f5c044") + '">$' + Number(c.priceUsd).toFixed(2) + "</div>" +
+          '<div class="mono-num" style="font-weight:700;color:' + (TIER[c.volumeTier] || GOLD) + '">$' + Number(c.priceUsd).toFixed(2) + "</div>" +
           '<span class="credchip" style="color:' + col + ";border-color:" + col + '">CRED ' + ((c.legitimacy && c.legitimacy.score) || 0) + "</span></div></div>";
       });
       mw.innerHTML = html || '<div class="skel">No coins match.</div>';
@@ -156,19 +190,19 @@
     $("w-coin").innerHTML = '<div class="wlabel"><span>WIDGET</span><b>COIN DETAIL + PHASE CRED</b></div>' +
       '<div style="display:flex;gap:11px;align-items:center"><div class="ava" style="width:46px;height:46px;font-size:16px;background:linear-gradient(135deg,' + bcol + ',#0c1710)">' + esc(initials(top.name)) + "</div>" +
       '<div><div class="rname" style="font-size:18px">' + esc(top.name) + '</div><div class="rtick">' + esc(top.ticker) + " · " + esc(top.category || "") + "</div></div>" +
-      '<div class="rprice"><div class="mono-num" style="font-size:20px;font-weight:700;color:' + (TIER[top.volumeTier] || "#f5c044") + '">$' + Number(top.priceUsd).toFixed(2) + "</div></div></div>" +
+      '<div class="rprice"><div class="mono-num" style="font-size:20px;font-weight:700;color:' + (TIER[top.volumeTier] || GOLD) + '">$' + Number(top.priceUsd).toFixed(2) + "</div></div></div>" +
       '<div style="margin-top:12px">' + bigChart(top.priceSeries30d, top.ghostSeries30d) + "</div>" +
       '<div class="stats"><div class="stat"><div class="k">MARKET CAP</div><div class="v mono-num">' + money(top.priceUsd * parseFloat(top.supply || 0)) + '</div></div>' +
       '<div class="stat"><div class="k">TOTAL SUPPLY</div><div class="v mono-num">' + units(top.supply) + '</div></div>' +
       '<div class="stat"><div class="k">AVAILABLE TO BUY</div><div class="v mono-num">' + units(top.floatAvailable) + '</div></div>' +
       '<div class="stat"><div class="k">AGREEMENT</div><div class="v">' + (top.hasAgreement ? "Signed ✓" : "Not signed") + "</div></div></div>" +
       '<div class="ring-wrap" style="margin-top:18px"><svg width="104" height="104" viewBox="0 0 104 104">' +
-      '<circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>' +
+      '<circle cx="52" cy="52" r="44" fill="none" style="stroke:var(--line)" stroke-width="9"/>' +
       '<circle cx="52" cy="52" r="44" fill="none" stroke="' + bcol + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 52 52)"/>' +
       '<text x="52" y="50" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-weight="700" font-size="24">' + (leg.score || 0) + "</text>" +
-      '<text x="52" y="68" text-anchor="middle" fill="#93a89a" font-size="9.5" letter-spacing="1.5">CRED</text></svg>' +
+      '<text x="52" y="68" text-anchor="middle" style="fill:var(--faint)" font-size="9.5" letter-spacing="1.5">CRED</text></svg>' +
       '<div><div style="font-weight:800;font-size:17px;color:' + bcol + '">' + esc(String(leg.band || "meme").toUpperCase()) + '</div>' +
-      '<div style="color:#9db0a5;font-size:13.5px">Phase Cred — earned from real proof only.</div>' + flags + "</div></div>" +
+      '<div style="color:var(--mut);font-size:13.5px">Phase Cred — earned from real proof only.</div>' + flags + "</div></div>" +
       (earned ? '<ul class="earn">' + earned + "</ul>" : "") +
       '<a class="cta" href="' + APP + "?tab=market&coin=" + encodeURIComponent(top.ticker) + '">Open in Phase to trade →</a>';
 
@@ -186,12 +220,12 @@
     $("w-snap").innerHTML = '<div class="wlabel"><span>WIDGET</span><b>SNAPSHOT</b></div>' +
       '<div style="text-align:center;padding:6px 0 2px"><div style="font-family:Georgia,serif;font-size:44px;color:var(--gold2);text-shadow:0 0 24px rgba(245,192,68,.5)">Φ</div>' +
       '<div class="rname" style="font-size:19px">' + esc(top.name) + '</div><div class="rtick">' + esc(top.ticker) + "</div>" +
-      '<p style="color:#cfe6d7;font-size:14.5px;margin:10px 4px">' + esc(top.tagline || "") + "</p></div>" +
+      '<p style="color:var(--soft);font-size:14.5px;margin:10px 4px">' + esc(top.tagline || "") + "</p></div>" +
       '<div class="stats"><div class="stat"><div class="k">PRICE</div><div class="v mono-num">$' + Number(top.priceUsd).toFixed(2) + '</div></div>' +
       '<div class="stat"><div class="k">MARKET CAP</div><div class="v mono-num">' + money(top.priceUsd * parseFloat(top.supply || 0)) + "</div></div></div>" +
       '<a class="cta" href="snapshot.html?' + snap.toString() + '">Open the full snapshot →</a>' +
       '<a class="ghost-btn" href="' + APP + "?tab=market&coin=" + encodeURIComponent(top.ticker) + '">See it in the Marketplace</a>' +
-      '<p style="color:#7d8f83;font-size:13px;margin:12px 2px 0">This is the card an agent sends in chat the moment someone names a business, a handle, or an address — premade, ready to edit, consent, sign and mint.</p>';
+      '<p style="color:var(--faint);font-size:13px;margin:12px 2px 0">This is the card an agent sends in chat the moment someone names a business, a handle, or an address — premade, ready to edit, consent, sign and mint.</p>';
   }).catch(function () {
     $("liveline").textContent = "● MARKETPLACE UNREACHABLE — TRY AGAIN IN A MOMENT";
   });

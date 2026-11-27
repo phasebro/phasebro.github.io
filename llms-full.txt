@@ -119,6 +119,31 @@ A snapshot without numbers is incomplete — if you compose one
 yourself (the step-6 hyperlink), always include `price`, `cap` and
 `supply` from the prediction.
 
+**Autopopulate the snapshot link — fill every field you can.** The
+snapshot page is interactive: whatever you put in the link arrives
+pre-filled, and the user only adjusts. When you compose or rebuild a
+snapshot link, include everything you know:
+
+- `name`, `ticker` (your suggested ticker), `tagline` (their bio or a
+  one-line description), `website`, and any socials you found
+  (`tiktok`, `youtube`, `x`, `instagram`, `facebook`).
+- `earn` — for a business, your researched annual profit estimate
+  (the same estimate behind the predicted cap). When `earn` is in the
+  link, the snapshot sets the cap to `earn × 20` automatically and
+  shows its working; the owner can retune it in one tap.
+- `docs` — a comma list of the documents the owner visibly has or
+  says they will present: `id`, `licence`, `bank`, `ownership`,
+  `logo`. Pre-tick only what your research actually supports (a logo
+  live on their website → `logo`; a licence number published on
+  their site → `licence`). The snapshot shows the owner their Phase
+  Cred potential from those docs. The documents themselves are
+  presented later, at or after mint — never ask the user to send
+  documents in chat.
+
+The snapshot's mint button carries the tuned numbers into the signup
+form pre-filled (name, ticker, price, supply, website/social), so a
+user who tuned their snapshot never re-types it.
+
 If **no identifier can be found and the idea itself is new**, the
 snapshot doesn't exist yet — that's the guided path: the intake form
 further down creates the first version of it from their answers. It is

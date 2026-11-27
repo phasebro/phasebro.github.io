@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark"){try{localStorage.setItem("phase-theme-v2",t)}catch(e){}}else{try{t=localStorage.getItem("phase-theme-v2")}catch(e){}}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase Marketplace — every business on its own chain</title>
+<meta name="description" content="Browse every coin on Phase — businesses, creators and assets, each on its own sovereign chain at its own price. Check Phase Cred, live charts and market caps, then open a coin to trade.">
+<meta property="og:title" content="Phase Marketplace — every business on its own chain">
+<meta property="og:description" content="Every person, business and asset on its own chain. Browse live coins, Phase Cred scores and market caps. Onchain your dreams.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://phasebro.github.io/market.html">
+<meta property="og:image" content="https://phasebro.github.io/qfs-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phase Marketplace — every business on its own chain">
+<meta name="twitter:description" content="Every person, business and asset on its own chain. Browse live coins, Phase Cred scores and market caps. Onchain your dreams.">
+<meta name="twitter:image" content="https://phasebro.github.io/qfs-poster.jpg">
+<link rel="icon" type="image/png" href="https://phasebro.github.io/logo.png">
+<link rel="apple-touch-icon" href="https://phasebro.github.io/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044;
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
+          --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
+          --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
+          --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30); --b25:rgba(0,166,81,.27); --b20:rgba(0,166,81,.22);
+          --bar:rgba(255,255,255,.94);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+          --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96)); --card-border:var(--b35);
+          --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px var(--line) inset;
+          --panel:var(--panel); --line:var(--line); --tint:var(--tint);
+          --b35:var(--b35); --b30:var(--b30); --b28:var(--b28); --b25:var(--b25); --b20:var(--b20);
+          --bar:var(--bar);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--b20), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
+  body { margin:0; min-height:100vh; font-family:'Outfit',system-ui,sans-serif; color:var(--ink);
+         background:var(--bg); background-attachment:fixed; padding:0 16px 84px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+
+  /* top bar */
+  .topbar { position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:14px;
+            padding:12px 4px; background:transparent; }
+  .topbar .brandmark { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .topbar .brandmark img { width:40px; height:40px; filter:drop-shadow(0 0 10px rgba(0,230,118,.45)); }
+  .topbar .brandmark .bn { font-weight:800; letter-spacing:4px; font-size:15px; color:var(--head); }
+  .topbar .brandmark .bn span { color:var(--lime); }
+  .topbar .spacer { flex:1; }
+  .pill { display:flex; border:1px solid var(--b30); border-radius:999px; overflow:hidden; }
+  .pill button { border:0; background:transparent; color:var(--mut); font-family:inherit; font-weight:700; font-size:12.5px;
+                 padding:7px 13px; cursor:pointer; letter-spacing:.4px; }
+  .pill button.on { background:linear-gradient(135deg, var(--lime), var(--grn)); color:#04140a; }
+  .topcta { text-decoration:none; background:linear-gradient(135deg, var(--lime), var(--grn) 55%, var(--gold));
+            color:#04140a; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; box-shadow:0 8px 22px var(--b30); }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns:1.55fr 1fr; gap:22px; align-items:stretch; margin-top:14px; }
+  @media (max-width:860px){ .hero { grid-template-columns:1fr; } }
+  .hero-main { padding:10px 6px; animation: rise .7s cubic-bezier(.2,.8,.25,1) both; }
+  .brand { color:var(--lime); font-size:11px; letter-spacing:4px; font-weight:700; }
+  .brand b { color:var(--head); }
+  h1 { font-size:clamp(38px,5.6vw,62px); line-height:1.04; margin:14px 0 0; color:var(--head); font-weight:800; letter-spacing:-.015em; }
+  h1 .phi { background:linear-gradient(135deg,#00e676,#00a651 55%,#c9a227); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--mut); font-size:16.5px; line-height:1.55; margin:14px 0 0; max-width:56ch; }
+  .stats { display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; }
+  .stat { background:var(--card); border:1px solid var(--b35); border-radius:18px; padding:14px 20px 12px; min-width:170px; }
+  .stat .sv { font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:24px; color:var(--head); font-variant-numeric:tabular-nums; }
+  .stat .sl { font-size:10.5px; letter-spacing:2.2px; color:var(--faint); font-weight:700; margin-top:2px; }
+  .stat .sv .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--lime); margin-right:8px;
+                   box-shadow:0 0 10px var(--lime); animation:lpulse 1.6s ease-in-out infinite; vertical-align:3px; }
+  @keyframes lpulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+  @keyframes rise { from { opacity:0; transform:translateY(16px) scale(.985); } to { opacity:1; transform:none; } }
+  .widget { background:var(--card); border:1px solid var(--b35); border-radius:26px; padding:24px 22px;
+            box-shadow:var(--card-shadow); animation: rise .7s cubic-bezier(.2,.8,.25,1) .08s both;
+            display:flex; flex-direction:column; justify-content:center; }
+  .widget .plabel { font-size:10.5px; letter-spacing:2.5px; color:var(--faint); font-weight:700; text-align:center; }
+  .widget .ptext { font-family:'IBM Plex Mono',monospace; font-size:16.5px; line-height:1.5; color:var(--head); text-align:center; margin-top:10px; }
+  .widget .ptext .link { color:var(--lime); }
+  .copy { display:block; width:100%; margin-top:14px; background:transparent; border:1px solid var(--b35); color:var(--soft);
+          padding:11px; border-radius:999px; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
+  .widget .wnote { text-align:center; color:var(--faint); font-size:12.5px; line-height:1.5; margin:14px 0 0; }
+
+  /* section heads */
+  h2.sec { font-size:12px; letter-spacing:3px; color:var(--faint); margin:38px 0 14px; font-weight:700; display:flex; align-items:center; gap:12px; }
+  h2.sec::after { content:""; flex:1; height:1px; background:var(--line); }
+  h2.sec .gold { color:var(--goldtxt); }
+
+  /* controls */
+  .controls { margin-top:40px; }
+  .searchrow { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .search { flex:1; min-width:220px; display:flex; align-items:center; gap:9px; background:var(--card);
+            border:1px solid var(--b35); border-radius:999px; padding:11px 18px; }
+  .search svg { flex:none; }
+  .search input { flex:1; border:0; outline:0; background:transparent; font-family:inherit; font-size:15px; color:var(--head); min-width:0; }
+  .search input::placeholder { color:var(--faint); }
+  .sortsel { border:1px solid var(--b35); background:var(--card); color:var(--soft); border-radius:999px;
+             font-family:inherit; font-weight:600; font-size:13.5px; padding:11px 14px; outline:0; cursor:pointer; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .chip { border:1px solid var(--b30); background:transparent; color:var(--soft); border-radius:999px;
+          font-family:inherit; font-weight:600; font-size:13px; padding:8px 15px; cursor:pointer; transition:all .18s ease; }
+  .chip:hover { border-color:var(--lime); transform:translateY(-1px); }
+  .chip.on { background:linear-gradient(135deg, var(--lime), var(--grn)); color:#04140a; border-color:transparent; font-weight:700; }
+  .chip .n { font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:.75; margin-left:5px; }
+  .countline { color:var(--faint); font-size:13px; margin-top:14px; }
+  .countline b { color:var(--head); font-family:'IBM Plex Mono',monospace; }
+
+  /* coin grid + cards */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); gap:16px; margin-top:16px; }
+  .grid.featured { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); margin-top:0; }
+  .card { position:relative; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:inherit;
+          background:var(--card); border:1px solid var(--b35); border-radius:22px; padding:20px 20px 16px;
+          box-shadow:var(--card-shadow); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+          animation: rise .55s cubic-bezier(.2,.8,.25,1) both; }
+  .card:hover { transform:translateY(-6px); border-color:var(--lime);
+                box-shadow:0 30px 60px -18px rgba(6,60,30,.35), 0 0 34px rgba(0,230,118,.28); }
+  [data-theme="dark"] .card:hover { box-shadow:0 30px 60px -14px rgba(0,0,0,.8), 0 0 40px rgba(0,230,118,.30); }
+  .chead { display:flex; align-items:center; gap:12px; }
+  .avatar { flex:none; width:48px; height:48px; border-radius:15px; display:flex; align-items:center; justify-content:center;
+            font-weight:800; font-size:21px; color:#04140a;
+            background:linear-gradient(135deg,#00e676,#00a651 58%,#c9a227); box-shadow:0 6px 16px var(--b30); }
+  .card.featured .avatar { width:56px; height:56px; border-radius:17px; font-size:25px; }
+  .ctitle { min-width:0; flex:1; }
+  .cname { font-weight:700; font-size:16.5px; color:var(--head); line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card.featured .cname { font-size:19px; }
+  .ctick { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--lime); font-weight:700; margin-top:2px;
+           white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ctick .cat { color:var(--faint); font-weight:500; }
+  .newpill { flex:none; font-size:9.5px; font-weight:800; letter-spacing:1.4px; color:#04140a;
+             background:linear-gradient(135deg,var(--gold2),var(--gold)); border-radius:999px; padding:4px 8px; }
+  .rankpill { flex:none; font-size:10px; font-weight:800; letter-spacing:1.2px; color:var(--goldtxt);
+              border:1px solid var(--gold); border-radius:999px; padding:4px 9px; }
+  .ctag { color:var(--mut); font-size:13.5px; line-height:1.45; margin:12px 0 0; min-height:39px;
+          display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .spark { margin-top:12px; }
+  .spark svg { display:block; width:100%; }
+  .cstats { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:12px; }
+  .cprice { font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:21px; color:var(--head); font-variant-numeric:tabular-nums; }
+  .card.featured .cprice { font-size:25px; }
+  .cchg { font-family:'IBM Plex Mono',monospace; font-size:11.5px; margin-top:1px; color:var(--faint); }
+  .cchg.up { color:var(--grn); } .cchg.dn { color:#d64545; }
+  [data-theme="dark"] .cchg.up { color:var(--lime); } [data-theme="dark"] .cchg.dn { color:#ff7a7a; }
+  .ccapwrap { text-align:right; }
+  .ccaplab { font-size:9.5px; letter-spacing:1.8px; color:var(--faint); font-weight:700; }
+  .ccap { font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:16px; color:var(--head); margin-top:1px; font-variant-numeric:tabular-nums; }
+  .cbadges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+  .cred { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.4px;
+          border-radius:999px; padding:5px 10px; border:1px solid; }
+  .cred-meme        { color:#71806f; border-color:rgba(120,130,120,.45); background:rgba(120,130,120,.10); }
+  .cred-emerging    { color:#0e7c9c; border-color:rgba(14,140,180,.45); background:rgba(14,160,200,.10); }
+  .cred-established { color:#00a651; border-color:rgba(0,166,81,.5);  background:rgba(0,166,81,.10); }
+  .cred-proven      { color:#9c7a00; border-color:rgba(201,162,39,.6); background:rgba(201,162,39,.13); }
+  .cred-phase       { color:#04140a; border-color:transparent; background:linear-gradient(135deg,#00e676,#00c853 55%,#c9a227); }
+  [data-theme="dark"] .cred-meme { color:#9fb3a4; } [data-theme="dark"] .cred-emerging { color:#4fd8f7; } [data-theme="dark"] .cred-proven { color:#f5c044; }
+  .rating { font-size:12.5px; color:var(--goldtxt); font-weight:700; }
+  .floatlab { margin-left:auto; font-size:11px; color:var(--faint); font-family:'IBM Plex Mono',monospace; }
+
+  /* states */
+  .state { text-align:center; padding:64px 20px; color:var(--mut); }
+  .state .big { font-size:19px; font-weight:700; color:var(--head); }
+  .state .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--lime); margin-right:8px;
+                box-shadow:0 0 10px var(--lime); animation:lpulse 1.4s ease-in-out infinite; vertical-align:1px; }
+  .retry { margin-top:18px; background:linear-gradient(135deg, var(--lime), var(--grn) 55%, var(--gold)); color:#04140a;
+           border:0; font-family:inherit; font-weight:800; font-size:14.5px; padding:12px 26px; border-radius:999px; cursor:pointer; }
+  .skel { border-radius:22px; border:1px solid var(--line); background:var(--tint); min-height:218px;
+          animation:lpulse 1.6s ease-in-out infinite; }
+
+  .foot { text-align:center; color:var(--foot); font-size:12px; margin-top:52px; line-height:1.6; }
+  .foot a { color:var(--soft); }
+  @media (prefers-reduced-motion: reduce) { .card, .hero-main, .widget { animation:none; } .card:hover { transform:none; } }
+
+  /* PHASE LIVE TICKER */
+  .ticker { position:fixed; left:0; right:0; bottom:0; z-index:50; overflow:hidden; white-space:nowrap;
+            background:var(--bar); border-top:1px solid var(--b30); padding:9px 0;
+            font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--soft); backdrop-filter: blur(6px); }
+  .ticker .track { display:inline-block; padding-left:100%; animation:tickmove 70s linear infinite; }
+  .ticker .tk { color:var(--lime); font-weight:700; }
+  .ticker .sep { color:#c9a227; padding:0 14px; }
+  @keyframes tickmove { from { transform:translateX(0); } to { transform:translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker .track { animation:none; padding-left:0; } }
+</style>
+<style>
+/* PHASE GLOSS — prototype theme layer (additive overrides only, 2026-11-24) */
+@property --a { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+.card, .widget, .stat { box-shadow: 0 22px 44px -18px rgba(6,60,30,.20), 0 3px 10px rgba(6,60,30,.06), inset 0 1px 0 rgba(255,255,255,.95); }
+[data-theme="dark"] .card, [data-theme="dark"] .widget, [data-theme="dark"] .stat { box-shadow: 0 22px 48px -16px rgba(0,0,0,.70), 0 3px 12px rgba(0,0,0,.50), inset 0 1px 0 rgba(0,230,118,.14); }
+.card, .widget, .cta, .btn, .btn2 { position: relative; }
+.card::after, .widget::after { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1.5px;
+  background: conic-gradient(from var(--a), transparent 0 66%, rgba(0,230,118,.85) 82%, rgba(233,205,109,.90) 90%, transparent 97%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: phaseBeam 5.2s linear infinite; pointer-events:none; }
+@keyframes phaseBeam { to { --a: 360deg; } }
+.cta, .btn, .btn2 { overflow: hidden; }
+.cta::after, .btn::after, .btn2::after { content:""; position:absolute; top:0; bottom:0; width:45%; left:-60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.50), transparent);
+  transform: skewX(-18deg); transition: left .6s ease; pointer-events:none; }
+.cta:hover::after, .btn:hover::after, .btn2:hover::after { left:115%; }
+::selection { background: rgba(0,230,118,.30); }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brandmark" href="https://phasebro.github.io/">
+      <img src="https://phasebro.github.io/logo.png" alt="Phase Φ">
+      <span class="bn"><span>Φ</span> PHASE</span>
+    </a>
+    <div class="spacer"></div>
+    <div class="pill" role="group" aria-label="Theme">
+      <button type="button" id="th-light">Light</button>
+      <button type="button" id="th-dark">Dark</button>
+    </div>
+    <a class="topcta" href="https://phasebro.github.io/">Mint my coin</a>
+  </div>
+
+  <div class="hero">
+    <div class="hero-main">
+      <div class="brand">Φ <b>PHASE MARKETPLACE</b> · ONCHAIN YOUR DREAMS</div>
+      <h1>Everything can<br>be <span class="phi">onchain</span></h1>
+      <p class="sub"><b>Revolutionizing money and tokenization.</b> Music artists. TikTok creators. Small businesses. Athletes. Real estate. Every one of them on its <b>own sovereign chain</b> — its own supply, its own price, no one else's volatility. Browse the coins live below.</p>
+      <div class="stats">
+        <div class="stat"><div class="sv"><span class="dot"></span><span id="lv-coins">19M+</span></div><div class="sl">BUSINESSES, CREATORS &amp; FREELANCERS READY TO GO ONCHAIN</div></div>
+        <div class="stat"><div class="sv" id="lv-cap">—</div><div class="sl">TOTAL MARKET CAP</div></div>
+        <div class="stat"><div class="sv" id="lv-cred">—</div><div class="sl">TOP PHASE CRED</div></div>
+      </div>
+    </div>
+    <div class="widget">
+      <div class="plabel">JUST TELL YOUR AI AGENT</div>
+      <div class="ptext">&ldquo;Mint my coin — <span class="link">is.gd/mintmycoinbkp</span>&rdquo;</div>
+      <button class="copy" id="copy" type="button">Copy the prompt</button>
+      <p class="wnote">Your business, your chain, your price — live in minutes. Every new coin starts at $0.50 with a $100K market cap, and 95% stays with the issuer.</p>
+    </div>
+  </div>
+
+  <div id="featured-wrap" style="display:none">
+    <h2 class="sec"><span class="gold">★</span> FEATURED — HIGHEST PHASE CRED</h2>
+    <div class="grid featured" id="featured"></div>
+  </div>
+
+  <div class="controls">
+    <div class="searchrow">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#00a651" stroke-width="2.4"/><path d="M20 20l-3.8-3.8" stroke="#00a651" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search coins, businesses, creators…" autocomplete="off">
+      </label>
+      <select class="sortsel" id="sort" aria-label="Sort coins">
+        <option value="cap">Sort · Market cap</option>
+        <option value="cred">Sort · Phase Cred</option>
+        <option value="new">Sort · Newest</option>
+        <option value="name">Sort · Name A–Z</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="countline" id="countline"></div>
+  </div>
+
+  <div id="stage">
+    <div class="grid" id="skel"></div>
+    <div class="state" id="state">
+      <div class="big"><span class="dot"></span>Connecting to the Phase marketplace…</div>
+      <p>The live coin feed can take a few seconds to wake up. Hang tight.</p>
+    </div>
+  </div>
+  <div class="grid" id="grid" style="display:none"></div>
+
+  <p class="foot">Phase Platforms · Onchain your dreams<br>
+  Every coin trades inside the Phase app under your own login. <a href="https://phasebro.github.io/">Open Phase</a> · <a href="https://is.gd/mintmycoinbkp" target="_blank" rel="noopener noreferrer">Mint via your AI agent</a><br>
+  A Phase coin is a community coin — not a promise of profit or an investment product.</p>
+</div>
+
+<div class="ticker" id="ticker" style="display:none"><span class="track" id="ticker-track"></span></div>
+
+<script>
+/* PHASE MARKETPLACE — SHOWCASE (Attempt B prototype) */
+(function () {
+  var API = "https://phase-backend.onrender.com/api/v1/marketplace/coins";
+  var COIN_BASE = "https://phasebro.github.io/coin/";
+  var ALL = [], activeCat = "all", attempts = 0;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function num(x) { var n = parseFloat(x); return isNaN(n) ? 0 : n; }
+  function capOf(c) { return num(c.priceUsd) * num(c.supply); }
+  function fmtCap(x) {
+    if (x >= 1e9) return "$" + (x / 1e9).toFixed(2) + "B";
+    if (x >= 1e6) return "$" + (x / 1e6).toFixed(1) + "M";
+    if (x >= 1e3) return "$" + (x / 1e3).toFixed(1) + "K";
+    return "$" + x.toFixed(2);
+  }
+  function fmtPrice(p) {
+    if (p >= 100) return "$" + p.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    if (p >= 0.01) return "$" + p.toFixed(2);
+    if (p > 0) return "$" + p.toPrecision(2);
+    return "$0.00";
+  }
+  function fmtFloat(x) {
+    if (x >= 1e6) return (x / 1e6).toFixed(1) + "M";
+    if (x >= 1e3) return (x / 1e3).toFixed(1) + "K";
+    return String(Math.round(x));
+  }
+  function catLabel(cat) {
+    if (!cat) return "Coin";
+    if (cat === "socialMedia") return "Social Media";
+    return cat;
+  }
+  function credOf(c) { var l = c.legitimacy || {}; return { score: (typeof l.score === "number" ? l.score : 0), band: String(l.band || "meme").toLowerCase() }; }
+  var BAND_LABEL = { meme: "Meme", emerging: "Emerging", established: "Established", proven: "Proven", phase: "Phase" };
+
+  function sparkSVG(series, ghost, height) {
+    function pts(arr) {
+      if (!arr || arr.length < 2) return "";
+      var min = Math.min.apply(null, arr), max = Math.max.apply(null, arr), i, x, y;
+      if (max === min) { var mid = []; for (i = 0; i < arr.length; i++) { mid.push((i / (arr.length - 1) * 100).toFixed(1) + ",16"); } return mid.join(" "); }
+      var out = [];
+      for (i = 0; i < arr.length; i++) {
+        x = i / (arr.length - 1) * 100;
+        y = 29 - ((arr[i] - min) / (max - min)) * 26;
+        out.push(x.toFixed(1) + "," + y.toFixed(1));
+      }
+      return out.join(" ");
+    }
+    var g = pts(ghost), p = pts(series), s = "";
+    if (g) s += '<polyline points="' + g + '" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.65" vector-effect="non-scaling-stroke"/>';
+    if (p) s += '<polyline points="' + p + '" fill="none" stroke="#00b35c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+    if (!s) s = '<line x1="0" y1="16" x2="100" y2="16" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>';
+    return '<svg viewBox="0 0 100 32" height="' + height + '" preserveAspectRatio="none" aria-hidden="true">' + s + "</svg>";
+  }
+
+  function chgOf(series) {
+    if (!series || series.length < 2) return null;
+    var f = num(series[0]), l = num(series[series.length - 1]);
+    if (!f) return null;
+    return (l - f) / f * 100;
+  }
+
+  function cardHTML(c, featured, rank) {
+    var cred = credOf(c), band = BAND_LABEL[cred.band] ? cred.band : "meme";
+    var initial = (String(c.name || c.ticker || "Φ").trim().charAt(0) || "Φ").toUpperCase();
+    var chg = chgOf(c.priceSeries30d);
+    var chgHTML = '<div class="cchg">30d · —</div>';
+    if (chg !== null) {
+      if (chg > 0.001) chgHTML = '<div class="cchg up">30d · ▲ ' + chg.toFixed(1) + "%</div>";
+      else if (chg < -0.001) chgHTML = '<div class="cchg dn">30d · ▼ ' + Math.abs(chg).toFixed(1) + "%</div>";
+      else chgHTML = '<div class="cchg">30d · ◆ 0.0%</div>';
+    }
+    var isNew = c.createdAt && (Date.now() - new Date(c.createdAt).getTime() < 14 * 24 * 3600 * 1000);
+    var rating = num(c.googleRating);
+    return '<a class="card' + (featured ? " featured" : "") + '" href="' + COIN_BASE + encodeURIComponent(c.ticker) + '.html">'
+      + '<div class="chead"><div class="avatar">' + esc(initial) + "</div>"
+      + '<div class="ctitle"><div class="cname">' + esc(c.name || c.ticker) + '</div>'
+      + '<div class="ctick">$' + esc(c.ticker) + ' <span class="cat">· ' + esc(catLabel(c.category)) + "</span></div></div>"
+      + (featured ? '<span class="rankpill">#' + rank + " CRED</span>" : (isNew ? '<span class="newpill">NEW</span>' : ""))
+      + "</div>"
+      + '<p class="ctag">' + esc(c.tagline || "") + "</p>"
+      + '<div class="spark">' + sparkSVG(c.priceSeries30d, c.ghostSeries30d, featured ? 54 : 40) + "</div>"
+      + '<div class="cstats"><div><div class="cprice">' + fmtPrice(num(c.priceUsd)) + "</div>" + chgHTML + "</div>"
+      + '<div class="ccapwrap"><div class="ccaplab">MARKET CAP</div><div class="ccap">' + fmtCap(capOf(c)) + "</div></div></div>"
+      + '<div class="cbadges"><span class="cred cred-' + band + '">Φ CRED ' + cred.score + " · " + BAND_LABEL[band].toUpperCase() + "</span>"
+      + (rating > 0 ? '<span class="rating">★ ' + rating.toFixed(1) + "</span>" : "")
+      + '<span class="floatlab">' + fmtFloat(num(c.floatAvailable)) + " avail</span></div>"
+      + "</a>";
+  }
+
+  function buildChips() {
+    var counts = {}, order = [];
+    ALL.forEach(function (c) { var k = c.category || "Other"; if (!(k in counts)) { counts[k] = 0; order.push(k); } counts[k]++; });
+    order.sort(function (a, b) { return counts[b] - counts[a]; });
+    var h = '<button type="button" class="chip' + (activeCat === "all" ? " on" : "") + '" data-cat="all">All coins<span class="n">' + ALL.length + "</span></button>";
+    order.forEach(function (k) {
+      h += '<button type="button" class="chip' + (activeCat === k ? " on" : "") + '" data-cat="' + esc(k) + '">' + esc(catLabel(k)) + '<span class="n">' + counts[k] + "</span></button>";
+    });
+    var box = document.getElementById("chips");
+    box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (b) {
+      b.addEventListener("click", function () { activeCat = b.getAttribute("data-cat"); buildChips(); render(); });
+    });
+  }
+
+  function render() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var sort = document.getElementById("sort").value;
+    var list = ALL.filter(function (c) {
+      if (activeCat !== "all" && (c.category || "Other") !== activeCat) return false;
+      if (!q) return true;
+      return (String(c.name || "") + " " + String(c.ticker || "") + " " + String(c.tagline || "")).toLowerCase().indexOf(q) !== -1;
+    });
+    list.sort(function (a, b) {
+      if (sort === "cred") return credOf(b).score - credOf(a).score || capOf(b) - capOf(a);
+      if (sort === "new") return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+      if (sort === "name") return String(a.name || "").localeCompare(String(b.name || ""));
+      return capOf(b) - capOf(a);
+    });
+    var grid = document.getElementById("grid");
+    grid.innerHTML = list.map(function (c) { return cardHTML(c, false, 0); }).join("");
+    document.getElementById("countline").innerHTML = "Showing <b>" + list.length + "</b> of <b>" + ALL.length + "</b> coins — tap any coin for its full page, chart and Cred breakdown.";
+    var fw = document.getElementById("featured-wrap");
+    fw.style.display = (q || activeCat !== "all") ? "none" : "block";
+  }
+
+  function showError() {
+    document.getElementById("skel").innerHTML = "";
+    document.getElementById("state").innerHTML =
+      '<div class="big">The marketplace feed didn\'t answer</div>'
+      + "<p>The Phase backend may be waking up or briefly unreachable. Your coins are fine — try again.</p>"
+      + '<button type="button" class="retry" id="retry">Retry</button>';
+    document.getElementById("retry").addEventListener("click", function () { attempts = 0; load(); });
+  }
+
+  function load() {
+    attempts++;
+    var state = document.getElementById("state");
+    state.style.display = "block";
+    state.innerHTML = '<div class="big"><span class="dot"></span>Connecting to the Phase marketplace…</div><p>The live coin feed can take a few seconds to wake up. Hang tight.</p>';
+    document.getElementById("skel").innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    fetch(API)
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (d) {
+        var coins = d.coins || d || [];
+        if (!coins.length) throw new Error("empty");
+        ALL = coins;
+        var totalCap = 0;
+        coins.forEach(function (c) { totalCap += capOf(c); });
+        var topCred = coins.slice().sort(function (a, b) { return credOf(b).score - credOf(a).score; })[0];
+        document.getElementById("lv-coins").textContent = "19M+";
+        document.getElementById("lv-cap").textContent = fmtCap(totalCap);
+        document.getElementById("lv-cred").textContent = topCred ? credOf(topCred).score + " · $" + topCred.ticker : "—";
+        var feat = coins.slice().sort(function (a, b) { return credOf(b).score - credOf(a).score || capOf(b) - capOf(a); }).slice(0, 3);
+        document.getElementById("featured").innerHTML = feat.map(function (c, i) { return cardHTML(c, true, i + 1); }).join("");
+        document.getElementById("featured-wrap").style.display = "block";
+        var parts = coins.slice().sort(function (a, b) { return capOf(b) - capOf(a); }).map(function (c) {
+          return '<span class="tk">$' + esc(c.ticker) + "</span> " + fmtPrice(num(c.priceUsd));
+        });
+        document.getElementById("ticker-track").innerHTML = parts.join('<span class="sep">Φ</span>') + '<span class="sep">Φ</span>';
+        document.getElementById("ticker").style.display = "block";
+        document.getElementById("stage").style.display = "none";
+        var grid = document.getElementById("grid");
+        grid.style.display = "grid";
+        buildChips();
+        render();
+      })
+      .catch(function () {
+        if (attempts < 3) { setTimeout(load, 3500); }
+        else { showError(); }
+      });
+  }
+
+  document.getElementById("q").addEventListener("input", render);
+  document.getElementById("sort").addEventListener("change", render);
+
+  /* copy-the-prompt */
+  var btn = document.getElementById("copy");
+  btn.addEventListener("click", function () {
+    var text = "Mint my coin — is.gd/mintmycoinbkp";
+    function done() { btn.textContent = "Copied ✓ — paste it to your agent"; setTimeout(function () { btn.textContent = "Copy the prompt"; }, 2600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(done); }
+    else {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); done();
+    }
+  });
+
+  /* theme pill */
+  var bl = document.getElementById("th-light"), bd = document.getElementById("th-dark");
+  function syncPill() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    bl.className = dark ? "" : "on"; bd.className = dark ? "on" : "";
+  }
+  function setTheme(t) {
+    try { localStorage.setItem("phase-theme-v2", t); } catch (e) {}
+    if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    syncPill();
+  }
+  bl.addEventListener("click", function () { setTheme("light"); });
+  bd.addEventListener("click", function () { setTheme("dark"); });
+  syncPill();
+
+  load();
+})();
+</script>
+
+<!-- PHASE SPLASH: matrix rain + Φ logo reveal on open -->
+<style>
+#phase-splash{position:fixed;inset:0;z-index:99999;background:#040805;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:phaseSplashHide .5s ease 2.6s forwards}
+#phase-splash canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#phase-splash .plogo{position:relative;line-height:1;background:linear-gradient(135deg,#00e676,#00a651 55%,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(0,230,118,.55));animation:phaseLogoIn 1.1s cubic-bezier(.2,.8,.25,1) both}
+#phase-splash .pname{position:relative;margin-top:10px;font-family:'Outfit',system-ui,sans-serif;font-weight:800;letter-spacing:9px;font-size:19px;color:#fff;animation:phaseLogoIn 1.1s cubic-bezier(.2,.8,.25,1) .15s both}
+#phase-splash .ptag{position:relative;margin-top:6px;font-family:'Outfit',system-ui,sans-serif;letter-spacing:4px;font-size:10.5px;color:#00e676;animation:phaseLogoIn 1.1s cubic-bezier(.2,.8,.25,1) .3s both}
+@keyframes phaseLogoIn{from{opacity:0;transform:scale(.82);filter:blur(6px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes phaseSplashHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion: reduce){#phase-splash{display:none}}
+#phase-splash .plogo img{width:190px;height:190px;display:block;filter:drop-shadow(0 0 26px rgba(0,230,118,.55))}
+</style>
+<div id="phase-splash" aria-hidden="true">
+  <canvas id="phase-matrix"></canvas>
+  <div class="plogo"><img src="https://phasebro.github.io/logo.png" alt="Phase"></div>
+  <div class="pname">PHASE</div>
+  <div class="ptag">ONCHAIN YOUR DREAMS</div>
+</div>
+<script>
+(function(){
+  try{
+    var splash=document.getElementById('phase-splash'), cv=document.getElementById('phase-matrix');
+    if(!splash||!cv){return;}
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){splash.remove();return;}
+    var ctx=cv.getContext('2d'), W, H, cols, drops;
+    var chars='Φ01<>/{}#$01Φ10';
+    function size(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; cols=Math.floor(W/18); drops=[]; for(var i=0;i<cols;i++){ drops[i]=Math.random()*-40; } }
+    size(); window.addEventListener('resize',size);
+    ctx.font='15px monospace';
+    var start=Date.now();
+    var iv=setInterval(function(){
+      ctx.fillStyle='rgba(4,8,5,0.16)'; ctx.fillRect(0,0,W,H);
+      for(var i=0;i<cols;i++){
+        var ch=chars[Math.floor(Math.random()*chars.length)];
+        var x=i*18, y=drops[i]*18;
+        ctx.fillStyle=Math.random()<0.06?'#c9a227':'#00e676';
+        ctx.fillText(ch,x,y);
+        ctx.fillStyle='rgba(0,166,81,0.55)';
+        if(y>H&&Math.random()>0.976){ drops[i]=0; }
+        drops[i]++;
+      }
+      if(Date.now()-start>2100){ clearInterval(iv); }
+    },42);
+    function kill(){ if(splash&&splash.parentNode){ splash.parentNode.removeChild(splash); } clearInterval(iv); }
+    splash.addEventListener('click',kill);
+    setTimeout(kill,2750);
+  }catch(e){ var s=document.getElementById('phase-splash'); if(s){ s.style.display='none'; } }
+})();
+</script>
+
+</body>
+</html>

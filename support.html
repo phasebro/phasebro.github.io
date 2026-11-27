@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark"){try{localStorage.setItem("phase-theme-v2",t)}catch(e){}}else{try{t=localStorage.getItem("phase-theme-v2")}catch(e){}}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Phase</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta property="og:image" content="https://phasebro.github.io/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://phasebro.github.io/logo.png">
+<meta name="description" content="Get help with Phase — contact, the agent guide, and quick answers.">
+<meta property="og:title" content="Support — Phase">
+<meta property="og:description" content="Every person, business and asset on its own chain. Onchain your dreams.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044;
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
+          --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
+          --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
+          --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30); --b25:rgba(0,166,81,.27); --b20:rgba(0,166,81,.22);
+          --bar:rgba(255,255,255,.94);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+          --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96)); --card-border:var(--b35);
+          --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px var(--line) inset;
+          --panel:var(--panel); --line:var(--line); --tint:var(--tint);
+          --b35:var(--b35); --b30:var(--b30); --b28:var(--b28); --b25:var(--b25); --b20:var(--b20);
+          --bar:var(--bar);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--b20), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
+  body { margin:0; min-height:100vh; font-family:'Outfit',system-ui,sans-serif; color:var(--ink);
+         background:var(--bg);
+         display:flex; justify-content:center; padding:26px 14px 48px; }
+  .card { width:100%; max-width:680px; position:relative; overflow:hidden;
+          background:var(--card);
+          border:1px solid var(--b35); border-radius:26px; padding:36px 34px 30px;
+          box-shadow:var(--card-shadow);
+          animation: rise .7s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes rise { from { opacity:0; transform:translateY(16px) scale(.985); } to { opacity:1; transform:none; } }
+  .brand { text-align:center; color:var(--lime); font-size:11px; letter-spacing:4px; font-weight:700; }
+  .brand b { color:var(--head); }
+  h1 { font-size:30px; line-height:1.15; margin:16px 0 0; color:var(--head); font-weight:800; text-align:center; letter-spacing:-.01em; }
+  .sub { color:var(--mut); font-size:15.5px; line-height:1.55; margin:12px 0 0; text-align:center; }
+  h2 { font-size:16px; color:var(--head); font-weight:700; margin:26px 0 6px; }
+  p, li { font-size:15px; line-height:1.65; color:var(--ink); }
+  p { margin:8px 0; }
+  ul { margin:8px 0; padding-left:22px; }
+  li { margin:5px 0; }
+  a { color:var(--grn); font-weight:600; }
+  [data-theme="dark"] a { color:var(--lime); }
+  .cta { display:block; text-align:center; margin-top:22px; background:linear-gradient(135deg, var(--lime), var(--grn) 55%, var(--gold));
+         color:#04140a; padding:15px; border-radius:999px; font-weight:800; font-size:16px; text-decoration:none;
+         box-shadow:0 10px 30px var(--b30); }
+  .row2 { display:flex; gap:10px; margin-top:10px; }
+  .btn2 { flex:1; display:block; text-align:center; background:transparent; border:1px solid rgba(0,230,118,.3); color:var(--soft);
+          padding:12px; border-radius:999px; font-weight:600; font-size:14px; text-decoration:none; }
+  .foot { text-align:center; color:var(--foot); font-size:12.5px; margin-top:30px; line-height:1.7; border-top:1px solid var(--line); padding-top:18px; }
+  .foot a { color:var(--soft); }
+  @media (prefers-reduced-motion: reduce) { .card { animation:none; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="text-align:center;margin-bottom:10px"><img src="logo.png" alt="Phase Φ" style="width:76px;height:76px;filter:drop-shadow(0 0 14px rgba(0,230,118,.45))"></div>
+  <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
+  <h1>Support</h1>
+  <p class="sub">Most of Phase runs right inside your chat with your own AI assistant — and the fastest help is often asking it. For everything else, we're one email away.</p>
+
+  <a class="cta" href="mailto:hjest7705@gmail.com">Email us — hjest7705@gmail.com</a>
+  <div class="row2">
+    <a class="btn2" href="./">Open the Phase app</a>
+    <a class="btn2" href="./?tab=market">Marketplace</a>
+    <a class="btn2" href="mint.html">Mint page</a>
+  </div>
+
+  <h2>Using Phase with your AI assistant</h2>
+  <p>The full guide your assistant follows — signup, minting, dashboard, marketplace, Phase Cred — is public: <a href="https://is.gd/mintmycoinbkp" target="_blank" rel="noopener noreferrer">is.gd/mintmycoinbkp</a>. If your assistant gets stuck, paste it that link, or simply tell it: <i>"Mint my coin — is.gd/mintmycoinbkp"</i>.</p>
+
+  <h2>Quick answers</h2>
+  <ul>
+    <li><b>Password reset email missing?</b> Reset emails can land in your <b>Spam</b> folder — check there first. The reset code is good for one hour; if it expires, request a new one.</li>
+    <li><b>Lost your wallet backup?</b> Your seed phrase is created and kept by you — we never see it and cannot recover it. If you still have access to your account, create a fresh backup from your wallet settings right away.</li>
+    <li><b>Can my assistant trade for me?</b> No — by design. Assistants guide you and prepare everything, but buying and selling always happens manually, by you, inside the Phase app.</li>
+    <li><b>Where is my coin's page?</b> Every coin has a share page at <span style="font-family:'IBM Plex Mono',monospace">phasebro.github.io/coin/&lt;TICKER&gt;.html</span>, and your dashboard inside the app shows everything you hold.</li>
+  </ul>
+
+  <h2>When you write in, include</h2>
+  <ul>
+    <li>The email address on your Phase account.</li>
+    <li>Your coin's ticker, if your question is about a coin.</li>
+    <li>What you were trying to do, what happened instead, and roughly when (with your timezone).</li>
+    <li>A screenshot, if something looks wrong.</li>
+  </ul>
+  <p><b>Never</b> send us your password or your wallet seed phrase — we will never ask for them.</p>
+
+  <p class="foot">Phase Platforms · Onchain your dreams<br><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="./">Phase app</a></p>
+</div>
+
+<!-- PHASE SPLASH: matrix rain + Φ logo reveal on open -->
+<style>
+#phase-splash{position:fixed;inset:0;z-index:99999;background:#040805;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:phaseSplashHide .5s ease 2.6s forwards}
+#phase-splash canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#phase-splash .plogo{position:relative;line-height:1;background:linear-gradient(135deg,#00e676,#00a651 55%,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(0,230,118,.55));animation:phaseLogoIn 1.1s cubic-bezier(.2,.8,.25,1) both}
+#phase-splash .pname{position:relative;margin-top:10px;font-family:'Outfit',system-ui,sans-serif;font-weight:800;letter-spacing:9px;font-size:19px;color:#fff;animation:phaseLogoIn 1.1s cubic-bezier(.2,.8,.25,1) .15s both}
+#phase-splash .ptag{position:relative;margin-top:6px;font-family:'Outfit',system-ui,sans-serif;letter-spacing:4px;font-size:10.5px;color:#00e676;animation:phaseLogoIn 1.1s cubic-bezier(.2,.8,.25,1) .3s both}
+@keyframes phaseLogoIn{from{opacity:0;transform:scale(.82);filter:blur(6px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes phaseSplashHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion: reduce){#phase-splash{display:none}}
+#phase-splash .plogo img{width:190px;height:190px;display:block;filter:drop-shadow(0 0 26px rgba(0,230,118,.55))}
+</style>
+<div id="phase-splash" aria-hidden="true">
+  <canvas id="phase-matrix"></canvas>
+  <div class="plogo"><img src="logo.png" alt="Phase"></div>
+  <div class="pname">PHASE</div>
+  <div class="ptag">ONCHAIN YOUR DREAMS</div>
+</div>
+<script>
+(function(){
+  try{
+    var splash=document.getElementById('phase-splash'), cv=document.getElementById('phase-matrix');
+    if(!splash||!cv){return;}
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){splash.remove();return;}
+    var ctx=cv.getContext('2d'), W, H, cols, drops;
+    var chars='Φ01<>/{}#$01Φ10';
+    function size(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; cols=Math.floor(W/18); drops=[]; for(var i=0;i<cols;i++){ drops[i]=Math.random()*-40; } }
+    size(); window.addEventListener('resize',size);
+    ctx.font='15px monospace';
+    var start=Date.now();
+    var iv=setInterval(function(){
+      ctx.fillStyle='rgba(4,8,5,0.16)'; ctx.fillRect(0,0,W,H);
+      for(var i=0;i<cols;i++){
+        var ch=chars[Math.floor(Math.random()*chars.length)];
+        var x=i*18, y=drops[i]*18;
+        ctx.fillStyle=Math.random()<0.06?'#c9a227':'#00e676';
+        ctx.fillText(ch,x,y);
+        ctx.fillStyle='rgba(0,166,81,0.55)';
+        if(y>H&&Math.random()>0.976){ drops[i]=0; }
+        drops[i]++;
+      }
+      if(Date.now()-start>2100){ clearInterval(iv); }
+    },42);
+    function kill(){ if(splash&&splash.parentNode){ splash.parentNode.removeChild(splash); } clearInterval(iv); }
+    splash.addEventListener('click',kill);
+    setTimeout(kill,2750);
+  }catch(e){ var s=document.getElementById('phase-splash'); if(s){ s.style.display='none'; } }
+})();
+</script>
+
+</body>
+</html>

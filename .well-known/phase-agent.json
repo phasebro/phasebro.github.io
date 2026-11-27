@@ -1,0 +1,28 @@
+{
+  "name": "Phase",
+  "tagline": "Onchain your dreams",
+  "description": "Phase gives every person, business, or asset its own sovereign blockchain with its own coin — its own supply and an issuer-set price, so one issuer's volatility can't drag down another's. AI agents are the primary way users interact with Phase: an agent reads the guide, prepares a premade snapshot from a single identifier (business name, creator handle, property address, or a fresh idea), and walks its user through edit, consent, sign, mint. Trades are never executed by agents; they happen manually in the Phase app under the user's own login.",
+  "urls": {
+    "app": "https://phasebro.github.io/",
+    "marketplace": "https://phasebro.github.io/",
+    "welcome_for_humans": "https://phasebro.github.io/welcome.html",
+    "agent_guide": "https://is.gd/mintmycoinbkp",
+    "mcp_server": "https://phase-backend.onrender.com/mcp",
+    "mcp_registry_id": "io.github.phasebro/phase"
+  },
+  "for_agents": {
+    "start_here": "Read the agent guide at https://is.gd/mintmycoinbkp — it is the complete, authoritative instruction set for signing a user up, preparing their snapshot, signing the agreement, and minting their coin.",
+    "flow": ["identify (one identifier unlocks a premade snapshot)", "edit the snapshot with your user", "consent + sign the agreement", "mint"],
+    "never": ["execute trades for your user", "state a fee — fees are disclosed in the agreement the user signs", "present a predicted market cap as a valuation; it is an editable starting sketch"]
+  },
+  "standard_deal": {
+    "price_usd": 0.50,
+    "starting_market_cap_usd": 100000,
+    "supply": 200000,
+    "float_pct": 5,
+    "issuer_retained_pct": 95,
+    "signup_grant": "1,000 PHASE"
+  },
+  "issuer_paths": ["Capital (person)", "Business", "Asset"],
+  "support": "https://phasebro.github.io/support.html"
+}

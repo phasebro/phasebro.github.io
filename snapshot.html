@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark"){try{localStorage.setItem("phase-theme-v2",t)}catch(e){}}else{try{t=localStorage.getItem("phase-theme-v2")}catch(e){}}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phase — Coin Snapshot</title>
@@ -17,22 +18,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044; }
-  body { margin:0; min-height:100vh; font-family:'Outfit',system-ui,sans-serif; color:#e8f0ea;
-         background:
-           radial-gradient(700px 420px at 15% -5%, rgba(0,230,118,.20), transparent 60%),
-           radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%),
-           radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%),
-           #060a08;
+  :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044;
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
+          --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
+          --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
+          --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30); --b25:rgba(0,166,81,.27); --b20:rgba(0,166,81,.22);
+          --bar:rgba(255,255,255,.94);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+          --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96)); --card-border:var(--b35);
+          --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px var(--line) inset;
+          --panel:var(--panel); --line:var(--line); --tint:var(--tint);
+          --b35:var(--b35); --b30:var(--b30); --b28:var(--b28); --b25:var(--b25); --b20:var(--b20);
+          --bar:var(--bar);
+          --bg:radial-gradient(700px 420px at 15% -5%, var(--b20), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
+  body { margin:0; min-height:100vh; font-family:'Outfit',system-ui,sans-serif; color:var(--ink);
+         background:var(--bg);
          display:flex; justify-content:center; padding:26px 14px 48px; }
   .card { width:100%; max-width:440px; position:relative; overflow:hidden;
-          background:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96));
-          border:1px solid rgba(0,230,118,.35); border-radius:26px; padding:30px 26px 26px;
-          box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px rgba(0,230,118,.10) inset;
+          background:var(--card);
+          border:1px solid var(--b35); border-radius:26px; padding:30px 26px 26px;
+          box-shadow:var(--card-shadow);
           animation: rise .7s cubic-bezier(.2,.8,.25,1) both; }
   @keyframes rise { from { opacity:0; transform:translateY(16px) scale(.985); } to { opacity:1; transform:none; } }
   .brand { text-align:center; color:var(--lime); font-size:11px; letter-spacing:4px; font-weight:700; }
-  .brand b { color:#fff; }
+  .brand b { color:var(--head); }
   .coinwrap { display:flex; justify-content:center; margin:20px 0 6px; }
   .coin { width:118px; height:118px; border-radius:50%; position:relative;
           background:radial-gradient(circle at 32% 28%, #ffe9a3, var(--gold2) 38%, var(--gold) 68%, #8a6d14);
@@ -43,38 +54,71 @@
   .coin span { font-family:Georgia,serif; font-size:58px; color:#4a3803; text-shadow:0 1px 0 rgba(255,255,255,.5); }
   @keyframes breathe { 0%,100% { box-shadow:0 0 0 5px rgba(201,162,39,.35), 0 0 34px rgba(245,192,68,.35), 0 16px 34px rgba(0,0,0,.5);} 50% { box-shadow:0 0 0 5px rgba(201,162,39,.5), 0 0 62px rgba(245,192,68,.6), 0 16px 34px rgba(0,0,0,.5);} }
   .kicker { text-align:center; font-size:11px; letter-spacing:3px; color:var(--lime); margin:10px 0 6px; font-weight:700; }
-  h1 { font-size:27px; line-height:1.14; margin:0; color:#fff; font-weight:800; text-align:center; letter-spacing:-.01em; }
-  .ticker { display:inline-block; background:rgba(201,162,39,.16); color:var(--gold2); font-family:'IBM Plex Mono',monospace;
+  h1 { font-size:27px; line-height:1.14; margin:0; color:var(--head); font-weight:800; text-align:center; letter-spacing:-.01em; }
+  .ticker { display:inline-block; background:rgba(201,162,39,.16); color:var(--goldtxt); font-family:'IBM Plex Mono',monospace;
             font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid rgba(201,162,39,.45);
             vertical-align:middle; margin-left:8px; letter-spacing:.06em; }
-  .sub { color:#93a89a; font-size:14px; margin:7px 0 0; text-align:center; }
-  .chartwrap { margin:22px 0 2px; background:rgba(0,0,0,.28); border:1px solid rgba(0,230,118,.16); border-radius:16px; padding:14px 14px 10px; }
+  .sub { color:var(--mut); font-size:14px; margin:7px 0 0; text-align:center; }
+  .chartwrap { margin:22px 0 2px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 14px 10px; }
   .price-row { display:flex; justify-content:space-between; align-items:baseline; }
-  .price-label { font-size:10px; letter-spacing:2px; color:#7d8f83; font-weight:700; }
-  .price { font-size:21px; color:var(--gold2); font-family:'IBM Plex Mono',monospace; font-weight:700; font-variant-numeric:tabular-nums; }
-  .legend { font-size:12px; color:#a7b8ad; margin-top:5px; }
-  .tagline { font-size:18px; line-height:1.4; color:#fff; margin:18px 0 0; font-weight:600; text-align:center; }
+  .price-label { font-size:10px; letter-spacing:2px; color:var(--faint); font-weight:700; }
+  .price { font-size:21px; color:var(--goldtxt); font-family:'IBM Plex Mono',monospace; font-weight:700; font-variant-numeric:tabular-nums; }
+  .legend { font-size:12px; color:var(--mut); margin-top:5px; }
+  .tagline { font-size:18px; line-height:1.4; color:var(--head); margin:18px 0 0; font-weight:600; text-align:center; }
   .links { margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
   .btn { display:inline-block; text-align:center; padding:10px 15px; border-radius:999px; font-size:13.5px; font-weight:600;
-         text-decoration:none; border:1px solid rgba(0,230,118,.35); color:#e8f0ea; background:rgba(0,230,118,.05); }
-  .btn.rating { color:var(--gold2); border-color:rgba(201,162,39,.5); background:rgba(201,162,39,.07); }
-  h2 { font-size:11px; letter-spacing:3px; color:#7d8f83; margin:26px 0 4px; font-weight:700; }
+         text-decoration:none; border:1px solid var(--b35); color:var(--ink); background:var(--tint); }
+  .btn.rating { color:var(--goldtxt); border-color:rgba(201,162,39,.5); background:rgba(201,162,39,.07); }
+  h2 { font-size:11px; letter-spacing:3px; color:var(--faint); margin:26px 0 4px; font-weight:700; }
   table { width:100%; border-collapse:collapse; }
-  td { padding:10px 0; border-top:1px solid rgba(0,230,118,.14); font-size:15px; }
-  td.k { font-size:11px; letter-spacing:1.5px; color:#7d8f83; font-weight:700; }
-  td.v { text-align:right; color:#fff; font-weight:700; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:14.5px; }
+  td { padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
+  td.k { font-size:11px; letter-spacing:1.5px; color:var(--faint); font-weight:700; }
+  td.v { text-align:right; color:var(--head); font-weight:700; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:14.5px; }
   .cta { display:block; text-align:center; margin-top:24px; background:linear-gradient(135deg, var(--lime), var(--grn) 55%, var(--gold));
          color:#04140a; padding:16px; border-radius:999px; font-weight:800; font-size:16px; text-decoration:none;
-         box-shadow:0 10px 30px rgba(0,230,118,.30); }
-  .share { display:block; width:100%; margin-top:10px; background:transparent; border:1px solid rgba(0,230,118,.3); color:#cfe6d7;
+         box-shadow:0 10px 30px var(--b30); }
+  .share { display:block; width:100%; margin-top:10px; background:transparent; border:1px solid rgba(0,230,118,.3); color:var(--soft);
            padding:12px; border-radius:999px; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
-  .foot { text-align:center; color:#5f7266; font-size:12px; margin-top:18px; line-height:1.6; }
+  .foot { text-align:center; color:var(--foot); font-size:12px; margin-top:18px; line-height:1.6; }
   .note { background:rgba(0,0,0,.3); border:1px solid rgba(0,230,118,.2); border-radius:12px; padding:14px 16px;
-          font-size:13px; line-height:1.6; color:#a7b8ad; margin-top:18px; word-break:break-all; }
+          font-size:13px; line-height:1.6; color:var(--mut); margin-top:18px; word-break:break-all; }
   .note code { color:var(--lime); font-family:'IBM Plex Mono',monospace; font-size:12px; }
+  .tlabel { display:block; font-size:10.5px; letter-spacing:2px; color:var(--faint); font-weight:700; margin:16px 0 6px; }
+  .tin { width:100%; background:var(--panel); border:1px solid var(--line); border-radius:12px; color:var(--head);
+         padding:11px 13px; font-family:'IBM Plex Mono',monospace; font-size:15px; outline:none; }
+  .tin:focus { border-color:var(--grn); }
+  input[type=range] { width:100%; accent-color:var(--grn); margin:2px 0 8px; }
+  .suggest { font-size:13px; color:var(--mut); margin-top:8px; line-height:1.5; }
+  .suggest button { margin-left:8px; background:transparent; border:1px solid var(--b30); color:var(--soft);
+                    border-radius:999px; padding:4px 12px; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer; }
+  .doc { display:flex; align-items:center; gap:10px; padding:9px 11px; border:1px solid var(--line); border-radius:12px; margin-top:8px; cursor:pointer; font-size:14px; color:var(--ink); }
+  .doc input { width:17px; height:17px; accent-color:var(--grn); flex:0 0 auto; }
+  .doc .pts { margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--goldtxt); font-weight:700; white-space:nowrap; }
+  .credpot { margin-top:12px; font-size:13.5px; color:var(--mut); line-height:1.55; }
+  .credpot b { color:var(--head); }
+  .taken { font-size:12.5px; color:#d92d20; margin-top:6px; display:none; }
   @media (prefers-reduced-motion: reduce) { .coin, .card { animation:none; } }
 </style>
+<style>
+/* PHASE GLOSS — prototype theme layer (additive overrides only, 2026-11-24) */
+@property --a { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+.card, .widget, .stat { box-shadow: 0 22px 44px -18px rgba(6,60,30,.20), 0 3px 10px rgba(6,60,30,.06), inset 0 1px 0 rgba(255,255,255,.95); }
+[data-theme="dark"] .card, [data-theme="dark"] .widget, [data-theme="dark"] .stat { box-shadow: 0 22px 48px -16px rgba(0,0,0,.70), 0 3px 12px rgba(0,0,0,.50), inset 0 1px 0 rgba(0,230,118,.14); }
+.card, .widget, .cta, .btn, .btn2 { position: relative; }
+.card::after, .widget::after { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1.5px;
+  background: conic-gradient(from var(--a), transparent 0 66%, rgba(0,230,118,.85) 82%, rgba(233,205,109,.90) 90%, transparent 97%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: phaseBeam 5.2s linear infinite; pointer-events:none; }
+@keyframes phaseBeam { to { --a: 360deg; } }
+.cta, .btn, .btn2 { overflow: hidden; }
+.cta::after, .btn::after, .btn2::after { content:""; position:absolute; top:0; bottom:0; width:45%; left:-60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.50), transparent);
+  transform: skewX(-18deg); transition: left .6s ease; pointer-events:none; }
+.cta:hover::after, .btn:hover::after, .btn2:hover::after { left:115%; }
+::selection { background: rgba(0,230,118,.30); }
+</style>
 </head>
+
 <body>
 <div class="card" id="card">
   <div style="text-align:center;margin-bottom:10px"><img src="logo.png" alt="Phase Φ" style="width:76px;height:76px;filter:drop-shadow(0 0 14px rgba(0,230,118,.45))"></div>
@@ -84,14 +128,30 @@
   <h1><span id="name">Your Coin</span><span class="ticker" id="ticker">COIN</span></h1>
   <p class="sub" id="subline">Sovereign chain · Phase Platforms</p>
   <div class="chartwrap" id="chartwrap" style="display:none">
-    <div class="price-row"><span class="price-label">PRICE · LAST 30 DAYS</span><span class="price" id="chartprice"></span></div>
+    <div class="price-row"><span class="price-label" id="chartlabel">PRICE · LAST 30 DAYS</span><span class="price" id="chartprice"></span></div>
     <svg id="chart" width="100%" height="92" preserveAspectRatio="none" style="display:block;margin-top:6px"></svg>
-    <div class="legend"><span style="color:#f5c044">—</span> cash price &nbsp; <span style="color:#94a3b8">···</span> swap-implied (ghost)</div>
+    <div class="legend"><span style="color:var(--goldtxt)">—</span> real (cash) price &nbsp; <span style="color:#94a3b8">···</span> implied (ghost)</div>
+    <div class="legend" id="chartnote" style="display:none;margin-top:3px">Illustrative sketch — not trading data yet. Your real chart appears after your first trades.</div>
   </div>
   <p class="tagline" id="tagline" style="display:none"></p>
   <div class="links" id="links"></div>
   <h2>FINANCIALS</h2>
   <table id="fin"></table>
+  <div id="tuneWrap" style="display:none">
+    <h2>TUNE YOUR COIN</h2>
+    <label class="tlabel" for="inTicker">Ticker</label>
+    <input id="inTicker" class="tin" maxlength="10" autocomplete="off" spellcheck="false">
+    <div class="taken" id="taken"></div>
+    <label class="tlabel" for="inCapRange">Market cap — slide or type</label>
+    <input id="inCapRange" type="range" min="0" max="100" step="1">
+    <input id="inCap" class="tin" inputmode="numeric">
+    <label class="tlabel" for="inEarn">Projected earnings / year (optional)</label>
+    <input id="inEarn" class="tin" inputmode="numeric" placeholder="e.g. 85000">
+    <div class="suggest" id="earnSuggest" style="display:none"></div>
+    <label class="tlabel">Documents you'll present — now or any time later</label>
+    <div id="docList"></div>
+    <div class="credpot" id="credPot"></div>
+  </div>
   <a class="cta" id="cta" href="https://phasebro.github.io/?tab=market">Open in Phase</a>
   <button class="share" id="share" type="button">Share this snapshot</button>
   <p class="foot">Snapshot generated by your AI agent · Phase Platforms<br>A Phase coin is a community coin — not a promise of profit or an investment product.</p>
@@ -99,6 +159,7 @@
 </div>
 <script>
 (function () {
+  var GOLD = document.documentElement.getAttribute("data-theme") === "dark" ? "#f5c044" : "#b8912a";
   var q = new URLSearchParams(location.search);
   var $ = function (id) { return document.getElementById(id); };
   function txt(id, v) { if (v) $(id).textContent = v; }
@@ -134,8 +195,30 @@
     return pts.length ? pts : null;
   }
   var cash = series("cash"), ghost = series("ghost");
+  // Sketch snapshots (new coins) carry no trading history yet, so draw a
+  // deterministic mock chart — same shape for the same ticker on every
+  // visit — showing the real (cash) line and the implied (ghost) line the
+  // coin's real chart will have after its first trades.
+  var isMock = false;
+  if (!cash && !ghost && mode === "sketch") {
+    var seed = 0;
+    for (var si = 0; si < ticker.length; si++) seed = (seed * 31 + ticker.charCodeAt(si)) >>> 0;
+    var rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    var startPx = parseFloat(q.get("price")) || 0.5;
+    var mc = [], mg = [], v = startPx;
+    for (var mi = 0; mi < 30; mi++) {
+      v = Math.max(startPx * 0.72, v * (1 + 0.006 + (rnd() - 0.5) * 0.10));
+      mc.push(v);
+      mg.push(Math.max(startPx * 0.6, v * (1 + (rnd() - 0.5) * 0.16) + (rnd() - 0.5) * startPx * 0.03));
+    }
+    cash = mc; ghost = mg; isMock = true;
+  }
   if (cash || ghost) {
     $("chartwrap").style.display = "block";
+    if (isMock) {
+      $("chartlabel").textContent = "SKETCH · HOW YOUR CHART COULD LOOK";
+      $("chartnote").style.display = "block";
+    }
     var price = q.get("price");
     if (price) $("chartprice").textContent = "$" + Number(price).toFixed(2);
     var all = (cash || []).concat(ghost || []);
@@ -152,7 +235,7 @@
       }).join(" ");
       return '<path id="' + id + '" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linecap="round"' + (dash ? ' stroke-dasharray="4 3"' : "") + "/>";
     }
-    $("chart").innerHTML = path(ghost, "#94a3b8", true, "gpath") + path(cash, "#f5c044", false, "cpath");
+    $("chart").innerHTML = path(ghost, "#94a3b8", true, "gpath") + path(cash, GOLD, false, "cpath");
     ["cpath", "gpath"].forEach(function (id) {
       var p = document.getElementById(id); if (!p || id === "gpath") return;
       try { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
@@ -185,17 +268,168 @@
     var b = document.createElement("td"); b.className = "v"; b.textContent = v;
     tr.appendChild(a); tr.appendChild(b); fin.appendChild(tr);
   }
-  var price = q.get("price");
-  row("PRICE PER COIN", price ? "$" + Number(price).toFixed(2) : null);
-  row("MARKET CAP", q.get("cap") ? money(q.get("cap")) : null);
-  row("TOTAL SUPPLY", q.get("supply") ? units(q.get("supply")) : null);
-  if (q.get("float")) row("AVAILABLE TO BUY", units(q.get("float")) + " " + ticker);
-  if (q.get("keep")) row("YOU KEEP", q.get("keep"));
-  if (q.get("cred")) row("PHASE CRED", q.get("cred") + (q.get("band") ? " · " + q.get("band") : ""));
-  row("STATUS", mode === "sketch" ? "Preview — not minted yet" : "● Online");
+  var priceNum = parseFloat(q.get("price")) || 0.5;
+  var curTicker = ticker;
+  var curCap = parseFloat(q.get("cap")) || Math.round(priceNum * (parseFloat(q.get("supply")) || 200000));
+  function renderFin() {
+    fin.innerHTML = "";
+    row("PRICE PER COIN", "$" + priceNum.toFixed(2));
+    row("MARKET CAP", money(curCap));
+    row("TOTAL SUPPLY", units(curCap / priceNum));
+    if (mode === "sketch") {
+      row("AVAILABLE TO BUY", units(curCap / priceNum * 0.05) + " " + curTicker);
+      row("YOU KEEP", "95%");
+    } else {
+      if (q.get("float")) row("AVAILABLE TO BUY", units(q.get("float")) + " " + curTicker);
+      if (q.get("keep")) row("YOU KEEP", q.get("keep"));
+    }
+    if (q.get("cred")) row("PHASE CRED", q.get("cred") + (q.get("band") ? " · " + q.get("band") : ""));
+    row("STATUS", mode === "sketch" ? "Preview — not minted yet" : "● Online");
+  }
+  renderFin();
 
   var app = safeUrl(q.get("app"));
   $("cta").href = app || ("https://phasebro.github.io/?tab=market&coin=" + encodeURIComponent(ticker));
+
+  // ---- Tune-your-coin widgets (sketch snapshots only) ----
+  if (mode === "sketch") {
+    $("tuneWrap").style.display = "block";
+    var inTicker = $("inTicker"), inCap = $("inCap"), inCapRange = $("inCapRange"),
+        inEarn = $("inEarn"), earnSuggest = $("earnSuggest"), taken = $("taken"), credPot = $("credPot");
+    var DOCS = [
+      { id: "id", label: "Government-issued ID", pts: 8 },
+      { id: "licence", label: "Business licence", pts: 12 },
+      { id: "bank", label: "Bank statement", pts: 15 },
+      { id: "ownership", label: "Ownership / registration documents", pts: 0 },
+      { id: "logo", label: "Logo", pts: 4 }
+    ];
+    function fmtNum(n) { return Math.round(n).toLocaleString("en-US"); }
+    function capToSlider(c) { return Math.round(100 * Math.log(Math.max(10000, c) / 10000) / Math.log(1000)); }
+    function sliderToCap(v) { return Math.round(10000 * Math.pow(1000, v / 100) / 1000) * 1000; }
+    function syncUrl() {
+      try {
+        var p = new URLSearchParams(location.search);
+        p.set("ticker", curTicker); p.set("cap", String(Math.round(curCap)));
+        p.set("supply", String(Math.round(curCap / priceNum)));
+        if (inEarn.value) p.set("earn", inEarn.value); else p.delete("earn");
+        var docs = DOCS.filter(function (d) { return d.el && d.el.checked; }).map(function (d) { return d.id; });
+        if (docs.length) p.set("docs", docs.join(",")); else p.delete("docs");
+        history.replaceState(null, "", location.pathname + "?" + p.toString());
+      } catch (e) {}
+      if (!app) $("cta").href = "https://phasebro.github.io/?tab=market&coin=" + encodeURIComponent(curTicker);
+    }
+    function applyCap(c, fromSlider) {
+      curCap = Math.max(1000, Math.min(50000000, Math.round(c) || 100000));
+      if (!fromSlider) inCapRange.value = Math.max(0, Math.min(100, capToSlider(curCap)));
+      inCap.value = fmtNum(curCap);
+      renderFin(); syncUrl();
+    }
+    inCapRange.addEventListener("input", function () { applyCap(sliderToCap(+inCapRange.value), true); });
+    inCap.addEventListener("change", function () { applyCap(parseFloat(inCap.value.replace(/[^0-9.]/g, "")) || curCap); });
+    var coinList = null;
+    function checkTicker(t) {
+      taken.style.display = "none";
+      if (t === ticker) return;
+      var done = function (list) {
+        if (list && list.indexOf(t) >= 0) {
+          taken.textContent = "$" + t + " is already on Phase — try a variation.";
+          taken.style.display = "block";
+        }
+      };
+      if (coinList) { done(coinList); return; }
+      fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          coinList = (d.coins || []).map(function (c) { return (c.ticker || "").toUpperCase(); });
+          done(coinList);
+        }).catch(function () {});
+    }
+    inTicker.value = curTicker;
+    inTicker.addEventListener("input", function () {
+      var t = inTicker.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
+      inTicker.value = t;
+      if (t.length >= 2) {
+        curTicker = t; txt("ticker", t);
+        document.title = name + " (" + t + ") — Phase Snapshot";
+        renderFin(); syncUrl(); checkTicker(t);
+      }
+    });
+    inEarn.addEventListener("input", function () {
+      var e = parseFloat((inEarn.value || "").replace(/[^0-9.]/g, ""));
+      if (isFinite(e) && e > 0) {
+        var sug = Math.round(e * 20);
+        earnSuggest.style.display = "block";
+        earnSuggest.innerHTML = "Earnings × 20 → suggested cap <b>$" + fmtNum(sug) + "</b>";
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = "Use it";
+        b.addEventListener("click", function () { applyCap(sug); });
+        earnSuggest.appendChild(b);
+      } else {
+        earnSuggest.style.display = "none";
+      }
+      syncUrl();
+    });
+    var docList = $("docList");
+    var preDocs = (q.get("docs") || "").split(",");
+    DOCS.forEach(function (d) {
+      var lab = document.createElement("label"); lab.className = "doc";
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = preDocs.indexOf(d.id) >= 0;
+      var sp = document.createElement("span"); sp.textContent = d.label;
+      lab.appendChild(cb); lab.appendChild(sp);
+      if (d.pts) {
+        var pt = document.createElement("span"); pt.className = "pts";
+        pt.textContent = "+" + d.pts + " Cred"; lab.appendChild(pt);
+      }
+      docList.appendChild(lab);
+      d.el = cb;
+      cb.addEventListener("change", function () { renderCred(); syncUrl(); });
+    });
+    function bandFor(s) { return s >= 80 ? "Phase" : s >= 65 ? "Proven" : s >= 40 ? "Established" : s >= 15 ? "Emerging" : "Meme"; }
+    function renderCred() {
+      var pts = DOCS.reduce(function (a, d) { return a + (d.el && d.el.checked ? d.pts : 0); }, 0);
+      var total = 20 + pts;
+      credPot.innerHTML = "Phase Cred potential: <b>" + total + " / 100</b> (" + bandFor(total) + " band) — 20 from your signed agreement at mint"
+        + (pts ? ", plus " + pts + " from the docs you ticked" : "")
+        + ". Cred is granted when each doc is verified — present them now or any time after minting.";
+    }
+    renderCred();
+    applyCap(curCap);
+    // Autopopulate: when the link itself carries an earnings figure (the
+    // agent's researched estimate), the cap arrives already computed from
+    // it — earnings x 20 — with the working shown. The user can retune.
+    if (q.get("earn")) {
+      inEarn.value = q.get("earn");
+      var ev = parseFloat(q.get("earn"));
+      if (isFinite(ev) && ev > 0) {
+        var sugFromLink = Math.round(ev * 20);
+        applyCap(sugFromLink);
+        earnSuggest.style.display = "block";
+        earnSuggest.innerHTML = "Cap set from estimated earnings: $" + fmtNum(ev) + "/yr × 20 → <b>$" + fmtNum(sugFromLink) + "</b> — adjust any time.";
+        syncUrl();
+      }
+    }
+    // The mint button carries the tuned snapshot into the app's Go Live
+    // form, pre-filled — nothing the user tuned gets re-typed.
+    function buildCta() {
+      if (app) return app;
+      var p = new URLSearchParams();
+      p.set("tab", "golive"); p.set("seed", "1");
+      p.set("name", name); p.set("ticker", curTicker); p.set("price", String(priceNum));
+      p.set("supply", String(Math.round(curCap / priceNum)));
+      if (tagline) p.set("tagline", tagline);
+      var site = q.get("website"); if (site) p.set("website", site);
+      ["tiktok", "youtube", "x", "instagram", "facebook"].forEach(function (k) {
+        var v = q.get(k); if (v) p.set(k, v);
+      });
+      if (inEarn.value) p.set("earn", inEarn.value);
+      return "https://phasebro.github.io/?" + p.toString();
+    }
+    $("cta").textContent = "Mint this coin in Phase";
+    $("cta").href = buildCta();
+    var syncCta = syncUrl;
+    syncUrl = function () { syncCta(); $("cta").href = buildCta(); };
+  }
 
   $("share").addEventListener("click", function () {
     var data = { title: document.title, text: name + " (" + ticker + ") on Phase — onchain your dreams", url: location.href };
