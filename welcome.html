@@ -132,7 +132,7 @@
     </div>
   </div>
 
-  <div class="livebar"><span class="dot"></span><b id="lv-coins">—</b>&nbsp;COINS LIVE&nbsp;·&nbsp;<b id="lv-cap">—</b>&nbsp;TOTAL MARKET CAP</div>
+  <div class="livebar"><span class="dot"></span><b id="lv-cap">—</b>&nbsp;TOTAL MARKET CAP</div>
 
   <div class="prompt">
     <div class="plabel">OR JUST TELL YOUR AI AGENT</div>
@@ -146,7 +146,7 @@
     <div class="step"><div class="n">03</div><div class="t">Own It</div><div class="d">Live on your own chain in minutes</div></div>
   </div>
 
-  <p class="foot">Phase Platforms · Onchain your dreams · Vaughan / Toronto, ON<br>
+  <p class="foot">Phase Platforms · Onchain your dreams<br>
   <a href="https://is.gd/mintmycoinbkp" target="_blank" rel="noopener noreferrer" style="color:inherit">Read the agent guide</a> · A Phase coin is a community coin — not a promise of profit or an investment product.</p>
 </div>
 <script>
@@ -181,7 +181,6 @@
         totalCap += cap;
         parts.push('<span class="tk">$' + c.ticker + '</span> ' + money(parseFloat(c.priceUsd)));
       });
-      document.getElementById("lv-coins").textContent = coins.length;
       document.getElementById("lv-cap").textContent = money(totalCap);
       var track = document.getElementById("ticker-track");
       track.innerHTML = parts.join('<span class="sep">Φ</span>') + '<span class="sep">Φ</span>';
