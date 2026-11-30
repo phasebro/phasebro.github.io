@@ -337,7 +337,7 @@
         }
       };
       if (coinList) { done(coinList); return; }
-      fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins")
+      fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r; }).catch(function () { return fetch("marketplace-data.json"); })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           coinList = (d.coins || []).map(function (c) { return (c.ticker || "").toUpperCase(); });

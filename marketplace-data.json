@@ -1,0 +1,2897 @@
+{
+ "network": "sovereign",
+ "chain": "phase",
+ "generatedAt": "2026-11-30T02:08:01.000Z",
+ "coins": [
+  {
+   "id": "c578b9cc-23b2-5f48-9e26-925632523daa",
+   "chainId": "ch_nscf_reviewer_2026-11-28",
+   "name": "Northstar Sample Coffee",
+   "ticker": "NSCF",
+   "category": "smallBusiness",
+   "tagline": "A sample neighbourhood coffee roastery, on its own chain.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "200000",
+   "floatAvailable": "10000",
+   "issuerAddress": null,
+   "websiteUrl": null,
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 26,
+    "band": "emerging",
+    "earned": [
+     "agreement_signed",
+     "full_profile"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-28T00:00:00.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "e944c660-675d-52c1-b6b4-8f38bff3a08e",
+   "chainId": "ch_bfc450e5-953f-49ce-a1bf-d3c72ce97a75",
+   "name": "Aladdin Shawarma House",
+   "ticker": "ALADDPH1",
+   "category": "Business",
+   "tagline": "Middle Eastern shawarma house serving fresh shawarma on Buttermill Ave.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1600000",
+   "floatAvailable": "72033",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://aladdinshawarmahouse.meemup.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/aladdinshawarmahouse"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:58:02.644.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "9657d153-9d56-5a88-86f6-8f691a5d47ab",
+   "chainId": "ch_f444eb27-1104-4d4d-83f9-01c729933fb1",
+   "name": "Pho 128",
+   "ticker": "PHOPH1",
+   "category": "Business",
+   "tagline": "Vietnamese pho house famous for its bone-marrow pho, rich broth and generous portions.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1600000",
+   "floatAvailable": "72980",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://pho128.com",
+   "socialProfiles": [],
+   "googleRating": 4.6,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:57:43.605.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "53a1835d-1523-5773-ace0-51952eed3938",
+   "chainId": "ch_69997ecc-3121-40aa-8132-78d13124e40a",
+   "name": "Giorgio D Caf\u00e9 Italiano",
+   "ticker": "GIORGPH1",
+   "category": "Business",
+   "tagline": "Italian caf\u00e9 serving espresso and caf\u00e9 fare on Edgeley Blvd.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1000000",
+   "floatAvailable": "43172",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/giorgiodcafe"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 12,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:57:24.421.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "9065db35-6e9f-5d1a-b480-d3948ae0d890",
+   "chainId": "ch_652f2ba8-69b2-450f-b34b-961dbc82ebda",
+   "name": "Area Rug Shop",
+   "ticker": "ARUGPH1",
+   "category": "Business",
+   "tagline": "Family-owned since 2010, with in-house designed collections and a 4.9-star showroom.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "4000000",
+   "floatAvailable": "195171",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://arearugshop.ca",
+   "socialProfiles": [],
+   "googleRating": 4.9,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:57:05.841.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "321b7e65-17f3-5cd8-8ed4-b46f41c79a66",
+   "chainId": "ch_98180c86-db39-40d5-b002-a9d5c3d0c842",
+   "name": "Aspire Vision Group",
+   "ticker": "ASPIPH1",
+   "category": "Business",
+   "tagline": "Designing and distributing the eyewear Vaughan sees through.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "12000000",
+   "floatAvailable": "596194",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://aspirevision.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:56:46.753.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "4ae1b2c8-41fc-5fda-98f3-1b16a45f99c5",
+   "chainId": "ch_b30027e8-862a-486a-a44d-7208ba1f4fc0",
+   "name": "Pelvic Health Solutions",
+   "ticker": "PELVPH1",
+   "category": "Business",
+   "tagline": "Since 2010, teaching pelvic-health physiotherapists across Ontario.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "7200000",
+   "floatAvailable": "353831",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://pelvichealthsolutions.ca",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:56:25.167.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "49583a95-8864-5c63-a3a4-31e9b9ff9901",
+   "chainId": "ch_52b12e57-3b7f-4481-bc68-30b1139d93ae",
+   "name": "Anna Maria Trattoria",
+   "ticker": "ANNAPH1",
+   "category": "Business",
+   "tagline": "A family-run hidden gem, #12 of 917 restaurants in Vaughan, known for homemade gnocchi in vodka sauce and family-style pizzas.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "2400000",
+   "floatAvailable": "110035",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://annamariatrattoria.ca",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/annamariatrattoriawoodbridge"
+    }
+   ],
+   "googleRating": 4.6,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:56:05.164.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "6bbb022f-ff0a-5675-b068-f4544eac8ba9",
+   "chainId": "ch_cbd1fe82-a301-4498-bcfb-26e2b4a485ca",
+   "name": "Roselyn T. Pecus",
+   "ticker": "PECUPH1",
+   "category": "Business",
+   "tagline": "Over 30 years at the family-law bar \u2014 mediator, collaborative lawyer, Seneca instructor and children's advocate.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "4400000",
+   "floatAvailable": "209771",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://pecus.ca",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:55:46.399.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "4c4bc64a-b4b7-55d9-9069-344aa8ae5af1",
+   "chainId": "ch_058b0afc-d57b-4ab8-968d-1ac59f26845e",
+   "name": "Cartaya Law",
+   "ticker": "CARTPH1",
+   "category": "Business",
+   "tagline": "Affordable family law from a solo practice that puts people first.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "2400000",
+   "floatAvailable": "111366",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://cartayalaw.ca",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:55:27.716.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "192f297b-772c-51ed-b582-ca55fa330b67",
+   "chainId": "ch_4e28bf11-87e8-4626-9c80-d9e78c835b30",
+   "name": "Sugarhill Desserts",
+   "ticker": "SUGHPH1",
+   "category": "Business",
+   "tagline": "Hand-crafted desserts and slow-batch ice cream, from the Bisky Biscoff waffle to the Bananutella crepe.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1400000",
+   "floatAvailable": "58653",
+   "issuerAddress": "ph14KDZWvGgAghRfuxMDMZPA9yFUxUsCW1YSnJXog6tgK27",
+   "websiteUrl": "https://sugarhilldesserts.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/sugarhill_desserts"
+    }
+   ],
+   "googleRating": 4.6,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:55:09.093.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "d3e04d50-699d-52e0-b8d6-1d91ea02539c",
+   "chainId": "ch_46c13fa6-0c81-42e5-9b20-1fce5131c371",
+   "name": "Back2life Studio",
+   "ticker": "BACKPH1",
+   "category": "Business",
+   "tagline": "Barber shop on Buttermill Ave known for sharp fades and loyal regulars.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1300000",
+   "floatAvailable": "58370",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": null,
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 6,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:54:47.375.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "bcd0dfb0-30ce-5e58-9e90-395f49e4e3fe",
+   "chainId": "ch_c3fa7f73-bcd2-4ff6-ab2b-a85f98637c9e",
+   "name": "Italcan Imports",
+   "ticker": "ITALCPH1",
+   "category": "Business",
+   "tagline": "Importer bringing Italian food products to Vaughan businesses and families.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "9800000",
+   "floatAvailable": "482758",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://italcanimports.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:54:28.711.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "6b856b53-7ba6-5b31-8428-b9c94f0f190b",
+   "chainId": "ch_cb9b5935-06d2-467e-a3bb-21c069125d5c",
+   "name": "Cotto e Crudo Italian Kitchen + Bar",
+   "ticker": "COTTOPH1",
+   "category": "Business",
+   "tagline": "Homestyle Italian kitchen and bar at 357 Edgeley serving daily specials from its tavola calda, grill and pasta stations.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "2400000",
+   "floatAvailable": "109604",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "facebook",
+     "url": "https://facebook.com/cottoecrudo.italianrestaurant"
+    }
+   ],
+   "googleRating": 4.7,
+   "legitimacy": {
+    "score": 12,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:54:09.464.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "120908e7-78e3-5d15-975a-a012393b973d",
+   "chainId": "ch_ca80bfe0-0972-491d-b8c3-664dbd552197",
+   "name": "D'Air Dance Collective",
+   "ticker": "DAIRPH1",
+   "category": "Business",
+   "tagline": "Dancers call D'Air a second family \u2014 confidence, friendships and big dreams one class at a time.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1900000",
+   "floatAvailable": "88853",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://dairdancecollective.com",
+   "socialProfiles": [],
+   "googleRating": 4.9,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:53:50.839.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "057de2ca-8f58-570f-85e9-3777d833eeba",
+   "chainId": "ch_01763373-67ab-4578-87e0-e458572b4389",
+   "name": "Anna Art Academy",
+   "ticker": "ANARPH1",
+   "category": "Business",
+   "tagline": "Small-group art classes in a real gallery, with hundreds of happy artists and paint-and-sip nights.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1900000",
+   "floatAvailable": "88595",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://annaartacademy.com",
+   "socialProfiles": [],
+   "googleRating": 5.0,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:53:31.741.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "9cce09ed-f4a1-5772-8784-ed72d8d5fd38",
+   "chainId": "ch_eddf9d72-5626-4a98-ba63-d8165cf6ba1f",
+   "name": "Track Avenue",
+   "ticker": "TRAKPH1",
+   "category": "Business",
+   "tagline": "Since 2006, building the stages behind Vaughan's live nights \u2014 Hard Rock Cafe, Horseshoe, El Mocambo and Canadian Music Week.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "12000000",
+   "floatAvailable": "594264",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://trackavenue.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:53:13.123.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "b25336ed-771d-5331-8f1f-25712e3a1751",
+   "chainId": "ch_4cfaa9a6-3807-432d-b2d4-1530a4cb6c3b",
+   "name": "J. Wool Law",
+   "ticker": "JWOLPH1",
+   "category": "Business",
+   "tagline": "A brand-new solo practice offering flat-fee real estate closings from $849, free consultations and no-win-no-fee injury work.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "6400000",
+   "floatAvailable": "309769",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://jwlawfirm.ca",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/jwool_law"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:52:54.152.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "0ee84325-b709-5c00-98bf-caeff116f157",
+   "chainId": "ch_46a6adcf-5931-42d9-9bb7-111d736cc124",
+   "name": "Grossi & Associates",
+   "ticker": "GROSPH1",
+   "category": "Business",
+   "tagline": "A Vaughan general practice covering family, civil, employment, wills and corporate law.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "6400000",
+   "floatAvailable": "314234",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://grossilawoffice.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:52:34.925.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "28de28b1-213e-5dda-9460-d9c507ef6122",
+   "chainId": "ch_815d72d9-1a6a-45b7-94b9-045c7334b2e5",
+   "name": "Zeidman Law Offices",
+   "ticker": "ZEIDPH1",
+   "category": "Business",
+   "tagline": "Divorce and family law with the motto \"call us before you wish you did\".",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "9200000",
+   "floatAvailable": "450903",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://zeidmanlaw.com",
+   "socialProfiles": [],
+   "googleRating": 4.5,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:52:16.219.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "c5604349-0894-5845-8ec1-a6a329eb2854",
+   "chainId": "ch_a315cefc-ee10-41b8-8475-b0783beff9a6",
+   "name": "MiMi Foods",
+   "ticker": "MIMIPH1",
+   "category": "Business",
+   "tagline": "Since 2001, the dough behind Vaughan's pizza \u2014 wholesale and cash-and-carry, Caputo '00' and gluten-free too.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "9600000",
+   "floatAvailable": "473488",
+   "issuerAddress": "ph1AiY7xRvZxFGiAuAE8NKhVw9TJR7kUeeuw5zFYVK8ELNq",
+   "websiteUrl": "https://mimifoods.ca",
+   "socialProfiles": [],
+   "googleRating": 4.6,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T07:51:51.412.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "cf6d3dbf-973c-5f3b-8858-2114412faf13",
+   "chainId": "ch_f7287091-1c69-4491-8787-bc27efea218c",
+   "name": "Giro D'Italia Ristorante",
+   "ticker": "GIROPH1",
+   "category": "Business",
+   "tagline": "A menu that tours Italy month by month, with burrata e prosciutto regulars call \"to die for\".",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "3000000",
+   "floatAvailable": "146459",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://giroditalia.ca",
+   "socialProfiles": [],
+   "googleRating": 4.5,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:36:06.203.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "a9d29d98-8cd6-571c-95d5-783e39f30254",
+   "chainId": "ch_e8c597b9-d1e0-45cd-84f6-ee6ad70cd57b",
+   "name": "Botticelli Ristorante",
+   "ticker": "BOTTPH1",
+   "category": "Business",
+   "tagline": "A small family-run Italian table inside the Monte Carlo Inn, 40 years in the business with Via Mercanti roots.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1800000",
+   "floatAvailable": "82851",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://montecarloinns.com/botticelli",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/botticelli_restaurant"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 12,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:35:36.922.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "db5afb02-108c-5887-9d57-a53109daa1a0",
+   "chainId": "ch_dcc6a822-9877-4e2b-a662-d20f8e0cc4a0",
+   "name": "S&F Food Importers Inc.",
+   "ticker": "SANDPH1",
+   "category": "Business",
+   "tagline": "Since 1976, stocking Canada's shelves with the world's finest foods \u2014 40+ brands, 3,000+ stores.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "80000000",
+   "floatAvailable": "3994162",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://sandffoods.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:35:07.358.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "c73c5ff8-fd68-568c-adab-e38b427d69c9",
+   "chainId": "ch_b617ccc1-24ca-40ab-a1d3-0a39084f0560",
+   "name": "Garage Door Beasts",
+   "ticker": "GDBSPH1",
+   "category": "Business",
+   "tagline": "Voted #1 in Vaughan and 100% women-owned.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "4000000",
+   "floatAvailable": "191797",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://garagedoorbeasts.ca",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/garagedoorbeasts"
+    }
+   ],
+   "googleRating": 5.0,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:34:58.219.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "de274ec3-4df4-5ef4-8556-e5e13e23d5dc",
+   "chainId": "ch_6468ecdb-a689-4d8c-bccc-bc5ef48a2752",
+   "name": "Elevate Home and Commercial Services Inc.",
+   "ticker": "ELEVPH1",
+   "category": "Business",
+   "tagline": "Rental customers stay for years, maintenance included.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "12000000",
+   "floatAvailable": "595331",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://elevatehs.ca",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:34:50.345.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "2cb74dcb-0d7f-56f1-9ee4-71fccc25c146",
+   "chainId": "ch_fc158768-6fc3-48b6-9cee-e818a0529c3d",
+   "name": "Rainbow Mechanical Services Ltd",
+   "ticker": "RAINPH1",
+   "category": "Business",
+   "tagline": "In business since 1973, keeping Southern Ontario's homes and buildings running.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "16000000",
+   "floatAvailable": "791115",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://rainbowmechanical.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:34:39.864.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "b97e43d7-aaf8-5953-aeeb-d5cbc6acd7f8",
+   "chainId": "ch_56a829b2-1ced-4014-900d-fe0d461df535",
+   "name": "Bel Marra Health",
+   "ticker": "BELMPH1",
+   "category": "Business",
+   "tagline": "Health eTalk readers and supplement customers trust Bel Marra's doctors.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "9600000",
+   "floatAvailable": "470349",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://belmarrahealth.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:34:31.731.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "984c9f97-c7a0-5ee9-8e4e-e5e653964242",
+   "chainId": "ch_3e277344-1e72-4231-b827-29d678e032bd",
+   "name": "Angelic Pole Dance Studio",
+   "ticker": "ANGLPH1",
+   "category": "Business",
+   "tagline": "Students return week after week, and a $20 trial turns into a community.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1200000",
+   "floatAvailable": "52080",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://angelicpole.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/AngelicPoleDance"
+    }
+   ],
+   "googleRating": 4.9,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:34:23.585.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "a14e3110-a95b-5ba1-89ec-00780ca5eb27",
+   "chainId": "ch_5607ce70-92e1-4004-b12d-18c98bc6ff6f",
+   "name": "Borgata Event Centre",
+   "ticker": "BORGPH1",
+   "category": "Business",
+   "tagline": "Since 1995, hosting Vaughan families' biggest nights, 850 guests at a time.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "24000000",
+   "floatAvailable": "1191987",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://borgataeventcentre.com",
+   "socialProfiles": [],
+   "googleRating": 4.4,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:34:14.896.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "9a99c1a3-5220-58d2-8154-245f40c63039",
+   "chainId": "ch_c6f70daa-7ccc-410a-b971-a46cd5fdaece",
+   "name": "Mapletri Supermarket",
+   "ticker": "MAPLPH1",
+   "category": "Business",
+   "tagline": "The neighbourhood's biggest new family destination \u2014 grocery, food, coffee and a playground under one roof.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "3200000",
+   "floatAvailable": "151883",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://mapletri.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/mapletri_supermarket"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:34:07.085.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "4d3d859e-a1d2-50f0-876b-a9c49f27353c",
+   "chainId": "ch_a3891b43-efbb-4f74-84e8-fa58ba116b18",
+   "name": "Frizz Brands Inc.",
+   "ticker": "FRIZPH1",
+   "category": "Business",
+   "tagline": "One family group behind Perla, Tubbies, Ciao Ragazzi and Medusa \u2014 four rooms full of regulars.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "12000000",
+   "floatAvailable": "591186",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://frizzbrands.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:33:59.297.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "fac2b540-750c-5e0a-9171-99acb45a3787",
+   "chainId": "ch_3f40cdb7-ba52-486b-a732-9965176616dc",
+   "name": "Top Geer Wraps",
+   "ticker": "TGRWPH1",
+   "category": "Business",
+   "tagline": "Customers already show off their cars \u2014 a coin gives that pride a ticker.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "5000000",
+   "floatAvailable": "244356",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://topgeerwraps.ca",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/topgeerwraps; x:https://x.com/topgeerwraps"
+    }
+   ],
+   "googleRating": 5.0,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:33:51.477.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "b247432c-cd1e-52db-8870-7beae9072424",
+   "chainId": "ch_5e975bd3-1ee5-4c74-a61d-01322719dbcc",
+   "name": "Hily's Sparkly Spa",
+   "ticker": "HILYPH1",
+   "category": "Business",
+   "tagline": "Birthday parties create little celebrations every weekend.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "2000000",
+   "floatAvailable": "91725",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://hilysparklyspa.com",
+   "socialProfiles": [],
+   "googleRating": 4.7,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:33:43.330.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "70e27a47-3b41-59a4-a304-e4608ec80e32",
+   "chainId": "ch_dc3f65af-0472-41a2-a3ea-5058445e7a42",
+   "name": "Crossroads Guitar Centre",
+   "ticker": "CROSPH1",
+   "category": "Business",
+   "tagline": "Students return week after week for lessons \u2014 a community built one lesson at a time.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "2000000",
+   "floatAvailable": "92452",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://crossroadsguitarcentre.com",
+   "socialProfiles": [],
+   "googleRating": 4.8,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:33:35.358.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "dcb55688-cd4c-56b1-9b2d-11a9ade92af0",
+   "chainId": "ch_7a29049e-80d3-4fe5-bcb3-c6c640c04697",
+   "name": "Imageon Print Inc.",
+   "ticker": "IMAGPH1",
+   "category": "Business",
+   "tagline": "They make other local businesses look good in print and promo.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "1800000",
+   "floatAvailable": "84494",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://ioprint.ca",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 13,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:33:27.720.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "2cdf7334-ab32-5968-8258-dc46264b4e4b",
+   "chainId": "ch_442402e3-d284-4969-9742-49d4ac22ad91",
+   "name": "NovaLift Equipment Inc",
+   "ticker": "NOVLPH1",
+   "category": "Business",
+   "tagline": "Repeat service and referrals are everything in the equipment business.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "14400000",
+   "floatAvailable": "714145",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://novaliftequipment.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/novaliftinc; facebook:https://facebook.com/NovaLiftEquipment"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:33:19.564.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "81290f06-d439-5568-832e-3bdbcbb58a7d",
+   "chainId": "ch_8e1e2841-47c2-4d9a-8e3d-496084fb8a6e",
+   "name": "Invision Hardwood and Decor",
+   "ticker": "INVSPH1",
+   "category": "Business",
+   "tagline": "Every finished floor is a referral waiting to happen.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "3200000",
+   "floatAvailable": "154327",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://invisionhardwooddecor.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/invisionhardwooddecor"
+    }
+   ],
+   "googleRating": 4.9,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:32:50.924.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "297a21df-c3b9-537f-8d5c-788408c6ef1f",
+   "chainId": "ch_0de09d22-c924-41ae-bde6-6a098be0310d",
+   "name": "Di Manno Bakery",
+   "ticker": "DMANPH1",
+   "category": "Business",
+   "tagline": "A hot table, catering and a morning crowd \u2014 three communities under one name.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "5600000",
+   "floatAvailable": "269778",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://dimannobakery.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/dimannobakery"
+    }
+   ],
+   "googleRating": 4.4,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:32:40.280.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "2736a6ef-01d4-5ff4-85da-e1a21bf1e6b9",
+   "chainId": "ch_757faed8-7f8d-45ee-a977-83dd425445be",
+   "name": "Bartholomew Bakery",
+   "ticker": "BARTHPH1",
+   "category": "Business",
+   "tagline": "A Saturday-morning line forms for their pistachio croissant \u2014 a bakery with a real community around it.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "5600000",
+   "floatAvailable": "273293",
+   "issuerAddress": "ph1qZxao8E2NCQihkani8rLksWQQFRePcJUPTqaDMJkU3K",
+   "websiteUrl": "https://bartholomewbakery.com",
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "https://instagram.com/bartholomewbakery"
+    }
+   ],
+   "googleRating": 4.8,
+   "legitimacy": {
+    "score": 14,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-11-11T03:31:07.858.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "62a03a3a-f881-5290-8bef-6f484fccdcf3",
+   "chainId": "ch_46e4b7ba-44db-460f-a5e8-e403d913c9ce",
+   "name": "Float Test mvsogex4",
+   "ticker": "FLTGEX4",
+   "category": "Creator",
+   "tagline": "Throwaway coin for float-increase verification",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "200000",
+   "floatAvailable": "20000",
+   "issuerAddress": "ph13Vd6ZvUfiCgzWnxmgdj64eu9kFazBiBBVYMg1YsX6h1L",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "link",
+     "url": "https://example.com"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-28T22:19:56.081.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "f215b3b7-dddc-5e9f-bbdc-ede0b87c99cf",
+   "chainId": "ch_0dd34055-f8af-4a44-9b9a-3d78c1c1bd16",
+   "name": "MCP Buy Check",
+   "ticker": "MBCK",
+   "category": "Creator",
+   "tagline": "Test coin for MCP widget buy verification",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "200000",
+   "floatAvailable": "10000",
+   "issuerAddress": "ph1C22okDxD48uE9ZndgMH6os981tLacnvifXUmzPaar9pr",
+   "websiteUrl": null,
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 26,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-24T05:51:21.084.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "816d4061-3409-5a38-b92c-12b061a39ee9",
+   "chainId": "ch_e0edc5bd-de1e-44a6-94fc-a985e33e0435",
+   "name": "True North Supply",
+   "ticker": "TRUN",
+   "category": "Business",
+   "tagline": "The supply co-op your neighbourhood store owns.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "200000",
+   "floatAvailable": "9900",
+   "issuerAddress": "ph19PZAh4EZCddBkQL79FhsSbPG3ZJHPQ5RQbsH33xKLZp1",
+   "websiteUrl": "https://example.com",
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "https://tiktok.com/@truenorthsupply"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 88,
+    "band": "phase",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-23T22:11:15.313.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "c5168f2a-3bc8-5213-a677-e32176e1b4e3",
+   "chainId": "ch_921c9734-5dd7-4efa-8ccc-ade89465b764",
+   "name": "True North Test",
+   "ticker": "TNTX",
+   "category": "Business",
+   "tagline": "Persistence probe.",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "200000",
+   "floatAvailable": "10000",
+   "issuerAddress": "ph19PZAh4EZCddBkQL79FhsSbPG3ZJHPQ5RQbsH33xKLZp1",
+   "websiteUrl": "https://example.com",
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 43,
+    "band": "established",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-23T22:10:14.298.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "8de25b77-5da5-5a2b-955c-84f05d6f6157",
+   "chainId": "ch_9e8d1aac-b7ee-46d3-a6da-8e6268477e82",
+   "name": "Ghhjjsrtv",
+   "ticker": "GHHJ",
+   "category": "Meme",
+   "tagline": "ghhjjsrtv asdf qwer moon soon trust",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "200000",
+   "floatAvailable": "9500",
+   "issuerAddress": "ph1CYS9CXwy7AX2fK5ksyapMinutsFZvnkLKuByubAR89XP",
+   "websiteUrl": "https://www.ghhjjsrtv-official-moon.com",
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "https://tiktok.com/@ghhjjsrtv999"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 12,
+    "band": "meme",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-23T21:02:11.838.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "aab4062a-ca58-5523-a301-47268a3c3844",
+   "chainId": "ch_e8b0f185-ac79-4357-96ce-a170f5107990",
+   "name": "Legit Proof",
+   "ticker": "LGTP9",
+   "category": "Creator",
+   "tagline": "Proof coin for the legitimacy score",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "200000",
+   "floatAvailable": "10000",
+   "issuerAddress": "ph19WwqQC3C7yBrBsaFVJeSN1PPDoQdbb7vuaq35vKNHQfP",
+   "websiteUrl": "https://example.com",
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@tiktok"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 78,
+    "band": "proven",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-23T13:15:38.450.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "8cef12e5-9e23-5a5c-ab05-b62c7f1f3ec4",
+   "chainId": "ch_4c1248c9-9728-41e8-8cef-387338384276",
+   "name": "Supply Proof",
+   "ticker": "SPRF9",
+   "category": "Creator",
+   "tagline": "Proof coin for the supply fix",
+   "valueThesis": "",
+   "priceUsd": 0.25,
+   "supply": "400000",
+   "floatAvailable": "18570",
+   "issuerAddress": "ph16BZxicfa8ed9n3yyDDaNQbYEgh4cAtmkijFfZ2PMhrRE",
+   "websiteUrl": null,
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 26,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.25
+   ],
+   "ghostSeries30d": [
+    0.25
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-23T12:22:21.574.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "fabf11f2-ca96-5536-8e6a-bba1554e51ef",
+   "chainId": "ch_296fc5e9-7ffc-46a7-a6be-8ed2ab1d2d21",
+   "name": "Mic Drop Media",
+   "ticker": "MIC",
+   "category": "Creator",
+   "tagline": "Podcast with an owner community",
+   "valueThesis": "",
+   "priceUsd": 0.42,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph1nSzQR4Czb8YeyHzVEkJE48EcgaaDGdwAt8EVshxR1Tn",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "youtube",
+     "url": "Rae Coleman"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.42
+   ],
+   "ghostSeries30d": [
+    0.42
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:52:44.201.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "58d253ed-c364-58c5-935d-945f826b822a",
+   "chainId": "ch_1de34349-c352-4204-8dcb-87292bb32638",
+   "name": "Greenblock Gardens",
+   "ticker": "GROW",
+   "category": "Creator",
+   "tagline": "Urban farm, owned by the block",
+   "valueThesis": "",
+   "priceUsd": 0.18,
+   "supply": "100000",
+   "floatAvailable": "47206",
+   "issuerAddress": "ph1974PgAb5QhdGuMrEV5CdpmaafHKENvk89m2GATR23Nwt",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Amara Diallo"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.18
+   ],
+   "ghostSeries30d": [
+    0.18
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:51:11.739.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "8a781300-2f19-5b28-857e-c54b3bec2adf",
+   "chainId": "ch_b74e1c99-613e-43b6-9cab-59fcf021fba4",
+   "name": "Sole Canvas",
+   "ticker": "SOLE",
+   "category": "Creator",
+   "tagline": "Custom sneakers, fan funded",
+   "valueThesis": "",
+   "priceUsd": 0.7,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph17bREmTayXUZE6hPrPChyx5eJgjys4jSDWDc4P2kWYuY1",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Devon Park"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.7
+   ],
+   "ghostSeries30d": [
+    0.7
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:49:39.665.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "54eb1922-3742-581f-b209-14e17a152ea0",
+   "chainId": "ch_a2cf1c62-0e17-4494-bc04-f205c9d078c1",
+   "name": "Kiln and Kin",
+   "ticker": "KILN",
+   "category": "Creator",
+   "tagline": "Handmade pottery, community owned",
+   "valueThesis": "",
+   "priceUsd": 0.3,
+   "supply": "100000",
+   "floatAvailable": "48691",
+   "issuerAddress": "ph1C1tj9tzSBeCJLStVvqMjWzvgak8AfzfXSSiz8xRMmKAQ",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Jonas Lindqvist"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.3
+   ],
+   "ghostSeries30d": [
+    0.3
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:48:07.402.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "248ed300-6511-507a-a23f-d96c145649fc",
+   "chainId": "ch_3be6924a-1e30-40cb-95ef-313d49870579",
+   "name": "Novel Nook",
+   "ticker": "NOVEL",
+   "category": "Creator",
+   "tagline": "Stories funded by readers",
+   "valueThesis": "",
+   "priceUsd": 0.25,
+   "supply": "100000",
+   "floatAvailable": "48382",
+   "issuerAddress": "ph12recn6GptHLmd8hkUSMnygFX8bZwQt5ETZmW1n2Zr9We",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Priya Nair"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.25
+   ],
+   "ghostSeries30d": [
+    0.25
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:46:34.940.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "6d68d7e4-025a-5d32-b2c6-2898f20846d4",
+   "chainId": "ch_d346d279-e0f1-474c-bccc-93654250ce1e",
+   "name": "Ink Atlas",
+   "ticker": "INK",
+   "category": "Creator",
+   "tagline": "Tattoos with a community behind them",
+   "valueThesis": "",
+   "priceUsd": 0.55,
+   "supply": "100000",
+   "floatAvailable": "49877",
+   "issuerAddress": "ph1AS1xvK6Fvdv4p9m6CWniKReSq6sqbqfmYKBNwyCVxRcn",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Tomas Vega"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.55
+   ],
+   "ghostSeries30d": [
+    0.55
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:46:06.681.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "852617d2-5a4e-5574-b6ca-d86a30b26698",
+   "chainId": "ch_513a2352-5c2d-4731-902a-d0d2a79218a1",
+   "name": "Iron Iris",
+   "ticker": "IRON",
+   "category": "Creator",
+   "tagline": "Train with Iris, onchain",
+   "valueThesis": "",
+   "priceUsd": 0.45,
+   "supply": "100000",
+   "floatAvailable": "49797",
+   "issuerAddress": "ph158mMALEMpftHyev3QFgvaR44YrTSQwW2BhWmfDvFxxEG",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Iris Duarte"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.45
+   ],
+   "ghostSeries30d": [
+    0.45
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:46:03.124.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "577abd50-31aa-5d35-98ed-45e17e1c716d",
+   "chainId": "ch_97c05787-5d1a-4424-aa05-302f729e2892",
+   "name": "Lens by Lila",
+   "ticker": "LILA",
+   "category": "Creator",
+   "tagline": "Portraits, tokenized",
+   "valueThesis": "",
+   "priceUsd": 0.35,
+   "supply": "100000",
+   "floatAvailable": "49186",
+   "issuerAddress": "ph1GqxcjMoREoA41CfN9Us6axCMGp1AV9mQhXMqtjUR3AUk",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Lila Haddad"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.35
+   ],
+   "ghostSeries30d": [
+    0.35
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:45:59.700.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "736b052b-600f-5878-be87-afd38b9d52e3",
+   "chainId": "ch_4b671223-4cf1-4e1c-be71-bd22ba67429f",
+   "name": "Golden Crust Bakery",
+   "ticker": "CRUST",
+   "category": "Creator",
+   "tagline": "Sourdough with a stake in it",
+   "valueThesis": "",
+   "priceUsd": 0.65,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph12uFpfcRukd3etAzXbJ7pfAc7p7TP5uXECEdE3MXFNxKD",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Elena Petrova"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.65
+   ],
+   "ghostSeries30d": [
+    0.65
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:45:56.279.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "464c4453-5447-51a4-b33d-d80f38798b52",
+   "chainId": "ch_9d68474c-ca31-4c34-87a2-bc66ff756d53",
+   "name": "Fade King Barbers",
+   "ticker": "FADE",
+   "category": "Creator",
+   "tagline": "Fresh cuts, community owned",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "100000",
+   "floatAvailable": "49791",
+   "issuerAddress": "ph1Hvc8t9BpZkVmzr6BEjQnrMj47UYZUGQv9zDBZ2McrRSM",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Marcus Bell"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-22T18:45:52.836.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "4cec295b-fc17-5369-91a5-f2fbb79be5f3",
+   "chainId": "ch_703c129a-aa87-480c-a3d7-507185b76dd7",
+   "name": "Brew Bros Coffee",
+   "ticker": "BREW",
+   "category": "Creator",
+   "tagline": "Neighborhood coffee, community owned",
+   "valueThesis": "",
+   "priceUsd": 0.2,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph14SzgY6bkxuX6M2xyhGVbGMdU5RRxtfhhZCiAvniQGS1N",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Sam Osei"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.2
+   ],
+   "ghostSeries30d": [
+    0.2
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T20:33:05.887.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "c88f65d9-3cc2-5d15-9d79-7b48c2176bf8",
+   "chainId": "ch_f4e2e65e-1cdc-418d-8de6-8c2091378eba",
+   "name": "Neon District",
+   "ticker": "NEON",
+   "category": "Creator",
+   "tagline": "Indie band, fan powered",
+   "valueThesis": "",
+   "priceUsd": 0.9,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph18ZDwtznGXYhNkprksUSndvUPJMr1jY1fBUUDpeQ334Hj",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Neon District"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.9
+   ],
+   "ghostSeries30d": [
+    0.9
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T20:32:33.718.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "1e4b50b2-cf7f-51db-8873-6a47ca8eb7d6",
+   "chainId": "ch_e1460b5d-2560-4f76-9a0c-0cbeb2cee3f6",
+   "name": "Canvas Cleo",
+   "ticker": "CLEO",
+   "category": "Creator",
+   "tagline": "Paintings with a stake in them",
+   "valueThesis": "",
+   "priceUsd": 0.3,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph13wkT4HmVdhsXRR3x8GTV4zGvhoq4zfokHRZs8zRoprne",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Cleo Bennett"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.3
+   ],
+   "ghostSeries30d": [
+    0.3
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T20:31:05.392.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "2484e920-a44c-5f1e-b59a-f1add542b10a",
+   "chainId": "ch_41f97896-8588-40d1-8d50-855a1f555ef4",
+   "name": "Pixel Pete",
+   "ticker": "PIXEL",
+   "category": "Creator",
+   "tagline": "Speedruns and streams, tokenized",
+   "valueThesis": "",
+   "priceUsd": 0.15,
+   "supply": "100000",
+   "floatAvailable": "45811",
+   "issuerAddress": "ph122BsyQ7cFvXdutfwNzY4x6WpEuMr1Cs4FbhGBocamnv9",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "youtube",
+     "url": "Pete Alvarez"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.15
+   ],
+   "ghostSeries30d": [
+    0.15
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T20:31:02.076.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "ea0ccf96-bac0-5132-826c-e02072c7c195",
+   "chainId": "ch_4bf4159d-8d65-4efb-bb7d-5696f1763fc9",
+   "name": "Runway Ren",
+   "ticker": "REN",
+   "category": "Creator",
+   "tagline": "High fashion, community owned",
+   "valueThesis": "",
+   "priceUsd": 0.6,
+   "supply": "100000",
+   "floatAvailable": "49807",
+   "issuerAddress": "ph18GVgY2r265bFRdhesZt5fjmjsBeFJNpiCq5W61XgaZ9t",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Ren Okafor"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.6
+   ],
+   "ghostSeries30d": [
+    0.6
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T20:30:58.729.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "a0b3269d-91b9-57b7-ae65-e66d5645c5ec",
+   "chainId": "ch_917e54c3-9046-4bca-914b-df532b4aba04",
+   "name": "Street King Kai",
+   "ticker": "KAI",
+   "category": "Creator",
+   "tagline": "Streetball grind, onchain",
+   "valueThesis": "",
+   "priceUsd": 0.4,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph1AwZYswf1gqvSd2AYHveFopDNxX1zJH35StwNDKgCV82j",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Kai Thompson"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.4
+   ],
+   "ghostSeries30d": [
+    0.4
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T20:30:55.499.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "de14b056-083c-5615-a3e7-0eae79f2b6e6",
+   "chainId": "ch_456ea585-96da-4b2e-a7bc-a8534429968c",
+   "name": "Chef Marco Rossi",
+   "ticker": "MARCO",
+   "category": "Creator",
+   "tagline": "Street food recipes, fan funded",
+   "valueThesis": "",
+   "priceUsd": 0.75,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph12tBnSKv7fMwuaF2KKybkfhBFhFesLrRcxZWUvKTgtc6o",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Marco Rossi"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.75
+   ],
+   "ghostSeries30d": [
+    0.75
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T20:30:52.279.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "12d19a90-d8c2-53b4-8c8d-674c611dbcc6",
+   "chainId": "ch_d50723dd-a524-4fec-b52c-5b5e4e51e5e2",
+   "name": "Wizard Test Coin",
+   "ticker": "WIZT",
+   "category": "Creator",
+   "tagline": "A test coin from the landing wizard",
+   "valueThesis": "",
+   "priceUsd": 1.0,
+   "supply": "100000",
+   "floatAvailable": "49787",
+   "issuerAddress": "ph16iEorFeR32g7vegghx4vdFFsoFCaU22XwrBviFFA62uN",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "https://tiktok.com/@wizardtest"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    1.0
+   ],
+   "ghostSeries30d": [
+    1.0
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-21T01:15:07.903.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "593f0f3e-634f-507b-a8fa-c866560d92ea",
+   "chainId": "ch_d1328b61-8ce3-4768-8692-cd6e8802d34a",
+   "name": "Backpack Ben",
+   "ticker": "BEN",
+   "category": "Creator",
+   "tagline": "Budget travel, onchain",
+   "valueThesis": "",
+   "priceUsd": 0.05,
+   "supply": "100000",
+   "floatAvailable": "47330",
+   "issuerAddress": "ph1V4kBeeMTGrcvkFsQPB5ZXY62wCKbiic7us3kono8q2R",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "youtube",
+     "url": "Ben Walker"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.05
+   ],
+   "ghostSeries30d": [
+    0.05
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:47:14.933.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "98ff7339-5494-582b-af93-820a8beba120",
+   "chainId": "ch_eae067be-b20d-4722-b51d-c491d01ed532",
+   "name": "Globe Trotter Gabby",
+   "ticker": "GABBY",
+   "category": "Creator",
+   "tagline": "Adventure content, community funded",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph1EPPyFY5VNNwNnooXRibgkbR1TwdK2ZiePFvs2Q7Mx1KE",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Gabby Torres"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:46:58.036.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "a324613f-d0c2-5a3b-bc3e-b540a7f963a2",
+   "chainId": "ch_20b71b59-bf7f-4b21-a8bb-29abeb43447c",
+   "name": "Wander With Will",
+   "ticker": "WANDER",
+   "category": "Creator",
+   "tagline": "Travel the world, own the journey",
+   "valueThesis": "",
+   "priceUsd": 1.0,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph19GryVYyp1qM3aSaqqJSEP2azT5XQQrD6Q6w17NXCuUCV",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "youtube",
+     "url": "Will Carter"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    1.0
+   ],
+   "ghostSeries30d": [
+    1.0
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:46:41.071.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "71fb5fbc-0df3-51a6-8ead-a31f5104c8ad",
+   "chainId": "ch_1ae81cf2-e8fb-4183-94dd-285d4d4b9316",
+   "name": "Sofia Reyes",
+   "ticker": "SOFIA",
+   "category": "Creator",
+   "tagline": "Fitness journey, tokenized",
+   "valueThesis": "",
+   "priceUsd": 0.1,
+   "supply": "100000",
+   "floatAvailable": "48220",
+   "issuerAddress": "ph14EVxxcaZeetybuKBbQSGc3B2EGP2itWXZZeaqiLtD8tz",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Sofia Reyes"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.1
+   ],
+   "ghostSeries30d": [
+    0.1
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:46:24.195.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "0932f1a3-629e-52fb-9fab-b8b91c4aea90",
+   "chainId": "ch_166cc6c0-3fc2-472b-8529-57405da4540c",
+   "name": "Chris Dalton",
+   "ticker": "CHRIS",
+   "category": "Creator",
+   "tagline": "Tech reviews, holder perks",
+   "valueThesis": "",
+   "priceUsd": 0.25,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph1835Sk4uLU43mEWFSNGzes1xPRcTV7tZfpXakrv32pR6e",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "youtube",
+     "url": "Chris Dalton"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.25
+   ],
+   "ghostSeries30d": [
+    0.25
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:46:06.797.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "c54df5e5-9061-53d5-9524-b7d991ed413f",
+   "chainId": "ch_4a36486f-5273-445b-b384-ed276296d4a4",
+   "name": "Maya Chen",
+   "ticker": "MAYA",
+   "category": "Creator",
+   "tagline": "Beauty reviews, community trusted",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph14FPiYVnpJxuFjUJvuzVTEGYuqzb3q7fRjXyZiWKNgfpj",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "Maya Chen"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:45:42.868.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "838a3714-8cc5-58b8-a316-28daa895356e",
+   "chainId": "ch_f1e3b3a3-ceab-4b8c-9d6f-4100c8d60fd2",
+   "name": "Tyler Brooks",
+   "ticker": "TYLER",
+   "category": "Creator",
+   "tagline": "Pranks and challenges, onchain",
+   "valueThesis": "",
+   "priceUsd": 0.1,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph1FBuLjVc7AeTTD8bMcGXetRmSEDTySS91kH2qavCFYC85",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "youtube",
+     "url": "Tyler Brooks"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.1
+   ],
+   "ghostSeries30d": [
+    0.1
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:45:25.713.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "faab08ee-69ca-50e4-9782-21768af99262",
+   "chainId": "ch_faf5cdd6-1caa-4a79-8c66-e8aaa1ce3fe5",
+   "name": "Luna Ray",
+   "ticker": "LUNA",
+   "category": "Creator",
+   "tagline": "Dance moves, tokenized fandom",
+   "valueThesis": "",
+   "priceUsd": 0.25,
+   "supply": "100000",
+   "floatAvailable": "49462",
+   "issuerAddress": "ph1F15fbHEWGNKMKUq6kxoyNnZKFKyrmPuEytJpniLdfe7E",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Luna Ray"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.25
+   ],
+   "ghostSeries30d": [
+    0.25
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:45:08.707.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "5870ba59-bfb0-528a-a30b-ff04544f9caf",
+   "chainId": "ch_10294328-f89f-43fe-976c-389342ccc753",
+   "name": "Jake Morrison",
+   "ticker": "JAKE",
+   "category": "Creator",
+   "tagline": "Comedy sketches, community backed",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "100000",
+   "floatAvailable": "49562",
+   "issuerAddress": "ph17MLcZsmw1bkUEtLzvQMjPgDdRBow4PsugGJC7nUsUurg",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Jake Morrison"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:44:51.355.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "c320caea-caa0-5c4e-bbb9-5f10b21dd639",
+   "chainId": "ch_06635f08-9ed6-4158-a3a1-d71aeaa79817",
+   "name": "Stacy Adams",
+   "ticker": "STACY",
+   "category": "Creator",
+   "tagline": "Lifestyle content, fan owned",
+   "valueThesis": "",
+   "priceUsd": 1.0,
+   "supply": "100000",
+   "floatAvailable": "49860",
+   "issuerAddress": "ph16TSsD364PNgcHrppx8ZQF4VqCau9ViiXL6P6DqJJW85s",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "Stacy Adams"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    1.0
+   ],
+   "ghostSeries30d": [
+    1.0
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:44:34.313.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "3a07adae-254c-55b9-bf1c-cec4918362b2",
+   "chainId": "ch_28564b8b-91bd-4724-9987-e8b993d6195b",
+   "name": "DJ Bassline",
+   "ticker": "BASS",
+   "category": "Creator",
+   "tagline": "Heavy bass, community powered",
+   "valueThesis": "",
+   "priceUsd": 0.05,
+   "supply": "100000",
+   "floatAvailable": "44320",
+   "issuerAddress": "ph1GS4jHapPqsX94qsjv21RERybzJ3zRE3Qm5PfGBsxS7aq",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "DJ Bassline"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.05
+   ],
+   "ghostSeries30d": [
+    0.05
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:42:50.127.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "f2ec1acc-8115-5c2a-9d0e-42b380e7edde",
+   "chainId": "ch_b153f55a-e117-4f5e-be42-a43b07250006",
+   "name": "DJ Velvet Spin",
+   "ticker": "VELVET",
+   "category": "Creator",
+   "tagline": "Smooth mixes, smooth tokenomics",
+   "valueThesis": "",
+   "priceUsd": 0.1,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph13mnVnPNrWiCmP3hQe9ja3WL2H1NreACWkudpciowt6JF",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "instagram",
+     "url": "DJ Velvet Spin"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.1
+   ],
+   "ghostSeries30d": [
+    0.1
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:42:46.799.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "374b2af9-3d54-5f9b-94d0-0a881e99d26c",
+   "chainId": "ch_638d1ccf-bdf9-449e-924c-6f9e8dcc4c2f",
+   "name": "DJ Midnight Oil",
+   "ticker": "MIDNIGHT",
+   "category": "Creator",
+   "tagline": "Late night sets, tokenized",
+   "valueThesis": "",
+   "priceUsd": 0.25,
+   "supply": "100000",
+   "floatAvailable": "50000",
+   "issuerAddress": "ph1F4TfmQroNRPJQKBW1fZ4q9PNydzgn8TMQ9bcmtsx4Yk2",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "DJ Midnight Oil"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.25
+   ],
+   "ghostSeries30d": [
+    0.25
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:42:43.505.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "29abccc3-882d-58f4-9ffa-d9f65c18acbc",
+   "chainId": "ch_9b5396ca-3813-4ffe-acb4-9b5030a5370a",
+   "name": "DJ Pulsewave",
+   "ticker": "PULSE",
+   "category": "Creator",
+   "tagline": "Electronic beats, community owned",
+   "valueThesis": "",
+   "priceUsd": 0.5,
+   "supply": "100000",
+   "floatAvailable": "49798",
+   "issuerAddress": "ph1ELezkZjnbhj1QKayjGs267t9HntbhGZMTGNt1iqNxiZ",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "DJ Pulsewave"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.5
+   ],
+   "ghostSeries30d": [
+    0.5
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:42:40.189.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "b0ce012c-0ecc-5d7b-95cc-9f4a17cdf0bf",
+   "chainId": "ch_60f6ad44-5f1c-46cb-b0df-d41ad2fd4d05",
+   "name": "DJ Frequency",
+   "ticker": "DJFREQ",
+   "category": "Creator",
+   "tagline": "The sound of the underground, onchain",
+   "valueThesis": "",
+   "priceUsd": 1.0,
+   "supply": "100000",
+   "floatAvailable": "49792",
+   "issuerAddress": "ph16izUiUpFKNAsjHCMRUTk99PYESqDU3mTtiPT2e9WdU1n",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "DJ Frequency"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    1.0
+   ],
+   "ghostSeries30d": [
+    1.0
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-10-19T20:42:36.730.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "37c57c13-9bb8-5001-b57a-5c8b11979e53",
+   "chainId": "ch_ab83374a-c8b9-476e-ace9-13c34c211c2a",
+   "name": "Oh yeah",
+   "ticker": "OHYEA",
+   "category": "socialMedia",
+   "tagline": "Marketing agent",
+   "valueThesis": "",
+   "priceUsd": 1.0,
+   "supply": "1000000",
+   "floatAvailable": "9992",
+   "issuerAddress": "ph16V8RMnwGyuvHBxBBwjWzYN2e6YdaXn18i3eerVFzH26g",
+   "websiteUrl": null,
+   "socialProfiles": [],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 26,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    1.0
+   ],
+   "ghostSeries30d": [
+    1.0
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-09-30T11:44:35.823.000Z",
+   "source": "legacy"
+  },
+  {
+   "id": "2d11735e-6864-5269-8f2b-71176767ad06",
+   "chainId": "ch_0a6eac71-3ebe-4d3b-a39f-d76057b29dd2",
+   "name": "Phasebro",
+   "ticker": "QNTBRO01",
+   "category": "socialMedia",
+   "tagline": "Architect of flow state.",
+   "valueThesis": "",
+   "priceUsd": 0.35,
+   "supply": "15000000000",
+   "floatAvailable": "149999972",
+   "issuerAddress": "ph17MYMmvrgjbUrkqKygKrxhEqfM6ZCXE1jkqc5cGD3NZa7",
+   "websiteUrl": null,
+   "socialProfiles": [
+    {
+     "platform": "tiktok",
+     "url": "https://www.tiktok.com/@aetherisawake"
+    }
+   ],
+   "googleRating": null,
+   "legitimacy": {
+    "score": 32,
+    "band": "emerging",
+    "earned": [
+     "legacy_snapshot"
+    ]
+   },
+   "priceSeries30d": [
+    0.35
+   ],
+   "ghostSeries30d": [
+    0.35
+   ],
+   "volumeTier": "legacy",
+   "createdAt": "2026-09-29T11:17:47.682.000Z",
+   "source": "legacy"
+  }
+ ]
+}

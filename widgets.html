@@ -145,9 +145,9 @@
       '<div style="font-size:12px;color:var(--mut)"><span style="color:var(--goldtxt)">—</span> cash price &nbsp; <span style="color:#94a3b8">···</span> swap-implied (ghost)</div>';
   }
 
-  fetch(API).then(function (r) { return r.json(); }).then(function (d) {
+  fetch(API).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r; }).catch(function () { window.__FEED_SNAPSHOT = true; return fetch("marketplace-data.json"); }).then(function (r) { return r.json(); }).then(function (d) {
     var coins = (d.coins || []).filter(function (c) { return c.online !== false; });
-    $("liveline").textContent = "● LIVE — " + coins.length + " COINS ON THE MARKETPLACE";
+    $("liveline").textContent = window.__FEED_SNAPSHOT ? "● SNAPSHOT — " + coins.length + " COINS (BACKUP FEED)" : "● LIVE — " + coins.length + " COINS ON THE MARKETPLACE";
     coins.sort(function (a, b) { return (b.volumePctFloat || 0) - (a.volumePctFloat || 0); });
 
     // ---- Marketplace widget

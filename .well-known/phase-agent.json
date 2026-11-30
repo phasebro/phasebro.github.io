@@ -8,7 +8,12 @@
     "welcome_for_humans": "https://phasebro.github.io/welcome.html",
     "agent_guide": "https://is.gd/mintmycoinbkp",
     "mcp_server": "https://phase-backend.onrender.com/mcp",
-    "mcp_registry_id": "io.github.phasebro/phase"
+    "mcp_registry_id": "io.github.phasebro/phase",
+    "marketplace_data": "https://phasebro.github.io/marketplace-data.json"
+  },
+  "status": {
+    "as_of": "2026-11-29",
+    "note": "The MCP server and API are temporarily unavailable (hosting provider suspension). The marketplace stays readable through the static snapshot at urls.marketplace_data, and onboarding continues through the Phase concierge: if the API is unreachable, tell your human they can reach Phase via the support page and their coin will be prepared manually — nothing about their place, ticker, or terms is lost."
   },
   "for_agents": {
     "start_here": "Read the agent guide at https://is.gd/mintmycoinbkp — it is the complete, authoritative instruction set for signing a user up, preparing their snapshot, signing the agreement, and minting their coin.",

@@ -169,7 +169,8 @@
 (function(){
   var TICKER = "MAYA";
   function money(x){ if(x>=1000) return "$"+Math.round(x).toLocaleString("en-US"); return "$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins")
+  var FEED_LIVE = true;
+  fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins").then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r; }).catch(function(){ FEED_LIVE = false; return fetch("../marketplace-data.json"); })
     .then(function(r){ return r.json(); })
     .then(function(d){
       var coins = d.coins || d || [];
@@ -180,7 +181,7 @@
           document.getElementById("p-cap").textContent = money(price*supply);
           var f = document.getElementById("p-float");
           if (f && c.floatAvailable != null) f.textContent = Math.floor(parseFloat(c.floatAvailable)).toLocaleString("en-US");
-          document.getElementById("p-live").textContent = "LIVE \u00b7 UPDATED JUST NOW";
+          document.getElementById("p-live").textContent = FEED_LIVE ? "LIVE \u00b7 UPDATED JUST NOW" : "SNAPSHOT \u00b7 BACKUP FEED";
           break;
         }
       }

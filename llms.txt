@@ -13,6 +13,7 @@
 ## Live data
 
 - Marketplace API: GET https://phase-backend.onrender.com/api/v1/marketplace/coins — all live coins with price, supply, float, and Phase Cred score
+- Marketplace snapshot (backup feed): GET https://phasebro.github.io/marketplace-data.json — the same directory as static JSON; served when the API is unavailable (status as of 2026-11-29: API temporarily down, snapshot is the current read path)
 - Coin pages: https://phasebro.github.io/coin/<TICKER>.html — a shareable page per coin
 
 ## The standard deal

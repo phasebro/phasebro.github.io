@@ -170,7 +170,7 @@
 /* PHASE LIVE TICKER */
 (function () {
   function money(x) { if (x >= 1000) return "$" + Math.round(x).toLocaleString("en-US"); return "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins")
+  fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r; }).catch(function () { return fetch("marketplace-data.json"); })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var coins = d.coins || d || [];

@@ -235,6 +235,7 @@
     </div>
   </div>
 
+  <div id="feednote" style="display:none;text-align:center;font-size:12px;opacity:.72;padding:4px 10px 0"></div>
   <div id="featured-wrap" style="display:none">
     <h2 class="sec"><span class="gold">★</span> FEATURED — HIGHEST PHASE CRED</h2>
     <div class="grid featured" id="featured"></div>
@@ -277,6 +278,7 @@
 /* PHASE MARKETPLACE — SHOWCASE (Attempt B prototype) */
 (function () {
   var API = "https://phase-backend.onrender.com/api/v1/marketplace/coins";
+  var SNAPSHOT = "marketplace-data.json"; // backup-backend snapshot (2026-11-29): rendered when the live API is unreachable
   var COIN_BASE = "https://phasebro.github.io/coin/";
   var ALL = [], activeCat = "all", attempts = 0;
 
@@ -416,7 +418,19 @@
     document.getElementById("skel").innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
     fetch(API)
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function (d) {
+      .then(renderData)
+      .catch(function () {
+        if (attempts < 3) { setTimeout(load, 3500); }
+        else {
+          fetch(SNAPSHOT)
+            .then(function (r) { window.__FEED_SNAPSHOT = true; if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+            .then(renderData)
+            .catch(showError);
+        }
+      });
+  }
+
+  function renderData(d) {
         var coins = d.coins || d || [];
         if (!coins.length) throw new Error("empty");
         ALL = coins;
@@ -439,11 +453,13 @@
         grid.style.display = "grid";
         buildChips();
         render();
-      })
-      .catch(function () {
-        if (attempts < 3) { setTimeout(load, 3500); }
-        else { showError(); }
-      });
+        if (window.__FEED_SNAPSHOT) {
+          var fn = document.getElementById("feednote");
+          if (fn) {
+            fn.textContent = "Showing the backup snapshot of the marketplace while the live feed is being restored" + (d.generatedAt ? " · snapshot " + new Date(d.generatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
+            fn.style.display = "block";
+          }
+        }
   }
 
   document.getElementById("q").addEventListener("input", render);
