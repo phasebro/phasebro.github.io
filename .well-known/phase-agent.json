@@ -12,22 +12,35 @@
     "marketplace_data": "https://phasebro.github.io/marketplace-data.json"
   },
   "status": {
-    "as_of": "2026-11-29",
-    "note": "The MCP server and API are temporarily unavailable (hosting provider suspension). The marketplace stays readable through the static snapshot at urls.marketplace_data, and onboarding continues through the Phase concierge: if the API is unreachable, tell your human they can reach Phase via the support page and their coin will be prepared manually — nothing about their place, ticker, or terms is lost."
+    "as_of": "2026-12-01",
+    "note": "All services live. The API and MCP server run on Render (production); the marketplace reads live from the API. The static snapshot at urls.marketplace_data remains available as a backup feed if the API is ever unreachable."
   },
   "for_agents": {
     "start_here": "Read the agent guide at https://is.gd/mintmycoinbkp — it is the complete, authoritative instruction set for signing a user up, preparing their snapshot, signing the agreement, and minting their coin.",
-    "flow": ["identify (one identifier unlocks a premade snapshot)", "edit the snapshot with your user", "consent + sign the agreement", "mint"],
-    "never": ["execute trades for your user", "state a fee — fees are disclosed in the agreement the user signs", "present a predicted market cap as a valuation; it is an editable starting sketch"]
+    "flow": [
+      "identify (one identifier unlocks a premade snapshot)",
+      "edit the snapshot with your user",
+      "consent + sign the agreement",
+      "mint"
+    ],
+    "never": [
+      "execute trades for your user",
+      "state a fee — fees are disclosed in the agreement the user signs",
+      "present a predicted market cap as a valuation; it is an editable starting sketch"
+    ]
   },
   "standard_deal": {
-    "price_usd": 0.50,
+    "price_usd": 0.5,
     "starting_market_cap_usd": 100000,
     "supply": 200000,
     "float_pct": 5,
     "issuer_retained_pct": 95,
     "signup_grant": "1,000 PHASE"
   },
-  "issuer_paths": ["Capital (person)", "Business", "Asset"],
+  "issuer_paths": [
+    "Capital (person)",
+    "Business",
+    "Asset"
+  ],
   "support": "https://phasebro.github.io/support.html"
 }
