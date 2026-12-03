@@ -145,6 +145,10 @@
     <label class="tlabel" for="inCapRange">Market cap — slide or type</label>
     <input id="inCapRange" type="range" min="0" max="100" step="1">
     <input id="inCap" class="tin" inputmode="numeric">
+    <label class="tlabel" for="inKeepRange">You keep — slide or type (%)</label>
+    <input id="inKeepRange" type="range" min="50" max="99" step="1" value="95">
+    <input id="inKeep" class="tin" inputmode="numeric">
+    <div class="suggest" id="keepSplit"></div>
     <label class="tlabel" for="inEarn">Projected earnings / year (optional)</label>
     <input id="inEarn" class="tin" inputmode="numeric" placeholder="e.g. 85000">
     <div class="suggest" id="earnSuggest" style="display:none"></div>
@@ -271,14 +275,24 @@
   var priceNum = parseFloat(q.get("price")) || 0.5;
   var curTicker = ticker;
   var curCap = parseFloat(q.get("cap")) || Math.round(priceNum * (parseFloat(q.get("supply")) || 200000));
+  var curKeep = 95;
+  (function () {
+    var k = parseFloat((q.get("keep") || "").replace(/[^0-9.]/g, ""));
+    if (isFinite(k) && k >= 50 && k <= 99) { curKeep = Math.round(k); return; }
+    var f = parseFloat(q.get("float")), s = parseFloat(q.get("supply"));
+    if (isFinite(f) && isFinite(s) && s > 0) {
+      var derived = Math.round(100 - (f / s) * 100);
+      if (derived >= 50 && derived <= 99) curKeep = derived;
+    }
+  })();
   function renderFin() {
     fin.innerHTML = "";
     row("PRICE PER COIN", "$" + priceNum.toFixed(2));
     row("MARKET CAP", money(curCap));
     row("TOTAL SUPPLY", units(curCap / priceNum));
     if (mode === "sketch") {
-      row("AVAILABLE TO BUY", units(curCap / priceNum * 0.05) + " " + curTicker);
-      row("YOU KEEP", "95%");
+      row("AVAILABLE TO BUY", units(curCap / priceNum * (100 - curKeep) / 100) + " " + curTicker);
+      row("YOU KEEP", curKeep + "%");
     } else {
       if (q.get("float")) row("AVAILABLE TO BUY", units(q.get("float")) + " " + curTicker);
       if (q.get("keep")) row("YOU KEEP", q.get("keep"));
@@ -295,7 +309,8 @@
   if (mode === "sketch") {
     $("tuneWrap").style.display = "block";
     var inTicker = $("inTicker"), inCap = $("inCap"), inCapRange = $("inCapRange"),
-        inEarn = $("inEarn"), earnSuggest = $("earnSuggest"), taken = $("taken"), credPot = $("credPot");
+        inEarn = $("inEarn"), earnSuggest = $("earnSuggest"), taken = $("taken"), credPot = $("credPot"),
+        inKeep = $("inKeep"), inKeepRange = $("inKeepRange"), keepSplit = $("keepSplit");
     var DOCS = [
       { id: "id", label: "Government-issued ID", pts: 8 },
       { id: "licence", label: "Business licence", pts: 12 },
@@ -311,6 +326,8 @@
         var p = new URLSearchParams(location.search);
         p.set("ticker", curTicker); p.set("cap", String(Math.round(curCap)));
         p.set("supply", String(Math.round(curCap / priceNum)));
+        p.set("float", String(Math.round(curCap / priceNum * (100 - curKeep) / 100)));
+        p.set("keep", curKeep + "%");
         if (inEarn.value) p.set("earn", inEarn.value); else p.delete("earn");
         var docs = DOCS.filter(function (d) { return d.el && d.el.checked; }).map(function (d) { return d.id; });
         if (docs.length) p.set("docs", docs.join(",")); else p.delete("docs");
@@ -326,6 +343,18 @@
     }
     inCapRange.addEventListener("input", function () { applyCap(sliderToCap(+inCapRange.value), true); });
     inCap.addEventListener("change", function () { applyCap(parseFloat(inCap.value.replace(/[^0-9.]/g, "")) || curCap); });
+    function applyKeep(k, fromSlider) {
+      curKeep = Math.max(50, Math.min(99, Math.round(k) || 95));
+      if (!fromSlider) inKeepRange.value = curKeep;
+      inKeep.value = curKeep;
+      keepSplit.style.display = "block";
+      keepSplit.innerHTML = "You keep <b>" + curKeep + "%</b> · <b>" + (100 - curKeep) + "%</b> available to buy — "
+        + fmtNum(curCap / priceNum * (100 - curKeep) / 100) + " " + curTicker;
+      renderFin(); syncUrl();
+    }
+    inKeepRange.addEventListener("input", function () { applyKeep(+inKeepRange.value, true); });
+    inKeep.addEventListener("change", function () { applyKeep(parseFloat(inKeep.value.replace(/[^0-9.]/g, "")) || curKeep); });
+    applyKeep(curKeep);
     var coinList = null;
     function checkTicker(t) {
       taken.style.display = "none";
@@ -417,6 +446,8 @@
       p.set("tab", "golive"); p.set("seed", "1");
       p.set("name", name); p.set("ticker", curTicker); p.set("price", String(priceNum));
       p.set("supply", String(Math.round(curCap / priceNum)));
+      p.set("float", String(Math.round(curCap / priceNum * (100 - curKeep) / 100)));
+      p.set("keep", curKeep + "%");
       if (tagline) p.set("tagline", tagline);
       var site = q.get("website"); if (site) p.set("website", site);
       ["tiktok", "youtube", "x", "instagram", "facebook"].forEach(function (k) {
