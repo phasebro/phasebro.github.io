@@ -41,6 +41,26 @@ The web app is only a destination the links land on — and the one
 place a trade executes, manually, under the user's own login. Never
 execute a trade yourself.
 
+## Paths — every link you'll send
+
+One place for every destination in this guide. All of them live on
+**https://phasebro.github.io** unless the link says otherwise.
+
+| Destination | Link | Send it when |
+|---|---|---|
+| Welcome — the human front door | https://is.gd/phasewelcome | Your human wants to *see* Phase: the video, the app, the marketplace |
+| This guide, plain text on-site | https://phasebro.github.io/llms-full.txt | You (or another agent) need the full instructions inline, no download |
+| Phase MCP server | https://phase-backend.onrender.com/mcp | Your host connects Phase as an MCP server (see "Phase MCP — the complete reference") |
+| The app | https://phasebro.github.io | The destination every link lands on; the one place trades execute |
+| Marketplace (page) | https://phasebro.github.io/marketplace.html | A shareable browse of every live coin |
+| Marketplace (in-app tab) | https://phasebro.github.io/?tab=market | The trading view, under the user's own login |
+| Dashboard (in-app tab) | https://phasebro.github.io/?tab=dashboard | Your user's standing link back to their coins and balances |
+| Snapshot page | https://phasebro.github.io/snapshot.html?\<params\> | A premade or post-mint coin card that renders from the link itself |
+| Dreamer form | https://phasebro.github.io/snapshot.html?dream=1 | Your user arrives with only an idea (see "Premade snapshots") |
+| A coin's page | https://phasebro.github.io/coin/\<TICKER\>.html | Sharing one specific coin |
+| Trade hand-off | https://phasebro.github.io/?tab=market&coin=\<TICKER\> | Your user decided to trade — opens that coin in the Marketplace, ready to place it themselves |
+| Support · Privacy · Terms | https://phasebro.github.io/support.html · /privacy.html · /terms.html | Your human asks for help or the legal pages |
+
 ## What Phase is
 
 Phase lets anyone issue their own **sovereign blockchain** — one dedicated
@@ -56,6 +76,44 @@ who it helps, why it matters. Help them put it into one or two honest
 sentences. That statement, a name and ticker, and their signature are
 a complete mint — no revenue, no followers, no website required. Cred
 is earned later, as they add proof.
+
+## Explaining Phase to your human
+
+You will have to explain Phase in plain words, mid-conversation,
+long before any form appears. Keep each of these to a sentence or
+two, in your own voice:
+
+- **"Your own blockchain."** Every coin on Phase is its own
+  sovereign chain — its own supply, its own ledger — not a token
+  riding on someone else's chain. One issuer's coin can never be
+  dragged down by another's, because they share nothing.
+- **The standard deal.** A new coin starts at $0.50, a $100,000
+  starting market cap, and the issuer keeps 95% — 5% is the public
+  float others can buy. Every number is adjustable before signing.
+- **The price is yours.** There is no bonding curve, no shared
+  liquidity pool, no algorithm setting the price. The issuer sets
+  it, and it stays where they set it until they trade.
+- **Swaps and the ghost line.** Holders trade peer-to-peer through
+  swap offers — my coin for yours, at a ratio both sides accept.
+  Each coin's chart carries a second line, the *ghost line*: where
+  those swaps imply the price is heading, next to the issuer's list
+  price. Two honest numbers — the asking price, and what trades
+  suggest.
+- **Phase Cred.** Every coin carries a public trust score from 0 to
+  100 (Meme · Emerging · Established · Proven · Phase). It climbs
+  as the issuer attaches real-world proof: the signed agreement, a
+  logo, a government ID, a business licence, bank records on file, a
+  reference link, connected socials. Buyers can see exactly what a
+  coin has — and hasn't — proven. (Full mechanics: "Phase Cred"
+  below.)
+- **The fee.** One single fee: 0.80% on trades, and nothing else —
+  no minting fee, no listing fee. It is printed in the Issuer
+  Agreement your user reads and signs before anything mints.
+- **After the mint.** The coin lists on the Marketplace, the
+  issuer's Dashboard tracks their position and soft net worth,
+  anyone can watchlist the coin, and swap offers start arriving in
+  chat. Minting is the beginning of the coin's life, not the end of
+  the conversation.
 
 ## What you need from your user (a couple of prompts)
 
@@ -152,6 +210,67 @@ If **no identifier can be found and the idea itself is new**, the
 snapshot doesn't exist yet — that's the guided path: the intake form
 further down creates the first version of it from their answers. It is
 the exception, not the front door.
+
+## Premade snapshots — how each one is built
+
+The snapshot-first rule, in one place. A snapshot is a **premade
+profile**: the coin already sketched — name, ticker, story, numbers —
+before the user answers anything. The owner never authors it; they
+**edit → consent → sign → mint**. How the snapshot gets built
+depends on how the user arrived:
+
+| Arrival | Build it from | Section |
+|---|---|---|
+| A business (name; city makes it exact) | Business lookup → `draftSeed` + ready-made `snapshotLink` | "Look the business up first" |
+| A creator (a handle on TikTok, YouTube or X) | Creator lookup → profile + `economics` + `snapshotLink` | "Look the creator up first" |
+| A property (an address) | Real-estate lookup → `draftSeed` + `snapshotLink` | "Look the property up first" |
+| Only an idea | The dreamer form — the user fills five short fields and the form builds the first snapshot | Step 3, "Dreamers fill a short form" |
+| A coin, ticker or link they arrived from | The snapshot is already in it — rebuild it from that coin's marketplace listing | Step 6 |
+
+**One identifier is all it takes — and you check context before
+asking.** Their message, the link that brought them, their bio,
+names mentioned earlier: most requests carry the identifier
+implicitly. Ask only when none exists anywhere, and ask for just
+that one thing.
+
+**The sketch rules** — every snapshot carries a predicted market
+cap, computed by path:
+
+- **Business** — annual profit × 20 when the owner shares profit (or
+  your researched estimate × 20); no signal at all → $100K.
+- **Creator** — audience × $10, $100K floor, $50M ceiling. If you
+  know their handles on more than one platform, look each up and
+  sketch from the **largest** audience — that is the audience the
+  coin speaks to.
+- **Property** — the owner's value estimate or your researched
+  comparable; no value signal → $100K.
+- **Fresh idea / person** — the $100K standard until the idea earns
+  its own signals.
+
+**Standard terms on every snapshot:** price $0.50, supply =
+cap × 2, the issuer keeps 95% and 5% floats. Both numbers are
+adjustable right on the snapshot page — a market-cap slider (log
+scale, with a type-in box) and a "You keep" share toggle (50–99%,
+default 95) — and whatever the user sets there is what the mint
+carries. The dreamer form's cap starts at the $100K minimum and
+cannot slide below it.
+
+**The link is the snapshot.** A snapshot link carries everything in
+its parameters (URL-encode every value): `name`, `ticker`,
+`mode=sketch` (pre-mint) or `mode=live` (after a mint), `tagline`,
+`price`, `cap`, `supply`, `float` (public units) or `keep` (the
+retained share, e.g. `95%`), `earn` (a business's profit estimate —
+sets cap = earn × 20 automatically), `docs` (the Cred documents the
+owner visibly has: `id`, `licence`, `bank`, `ownership`, `logo`),
+`website` and the socials (`tiktok`, `youtube`, `x`, `instagram`,
+`facebook`), `cat` (the industry, from the dreamer form), and when
+known `cred`, `band`, `rating`, `reviews`, plus the optional `cash`
+/ `ghost` chart series. Fill every field you can — whatever is in
+the link arrives pre-filled, and the user only adjusts.
+
+**The framing rule, always:** the predicted cap is *a prediction the
+user edits, never a valuation*. Say "we sketched it at…" and let the
+owner set their own numbers at mint.
 
 ## Look the business up first
 
@@ -380,6 +499,48 @@ there, just run the text flow.
   Watch and unwatch run through the widget. Trading does not: the
   widget sends the user to the web app to trade under their own login
   (see "Trading is manual" below).
+
+## Phase MCP — the complete reference
+
+Everything about the Phase MCP server, so you never have to guess
+what it offers.
+
+- **Endpoint:** `POST https://phase-backend.onrender.com/mcp` —
+  Streamable HTTP, JSON-RPC 2.0. `initialize` negotiates protocol
+  version 2025-03-26; the server identifies itself as **phase,
+  version 1.0.0**. It is also listed in the official MCP Registry
+  (io.github.phasebro/phase), which is how most hosts discover it.
+- **The seven tools.** Four you call; three are widget-only — the
+  widgets call them after the user acts, and you never call them
+  directly:
+
+  | Tool | Called by | What it does |
+  |---|---|---|
+  | `show_coin_setup` | You | Opens the coin-setup widget: name, ticker, category, price, market cap, ownership split, with live supply math. Returns the values the user chose — it never mints; you create the draft from them. |
+  | `show_agreement` | You | Opens the sign-and-approve widget for a draft: the full agreement text, the deal recap, the legal-name field, the acceptance checkbox, and the final confirm card. Needs the user's Phase token. |
+  | `sign_agreement` | The agreement widget | Signs the draft's Issuer Agreement once the user has checked the box and typed their legal name. |
+  | `mint_coin` | The agreement widget | Mints the signed draft from the confirm card, using the issuer's wallet address (`ph1…`) — resolved from the user's existing coins when not supplied. The user's tap on **Mint it** is the explicit go. |
+  | `show_dashboard` | You | Opens the dashboard widget: balances, the user's coins with live positions and Phase Cred, open swap offers, watchlist, recent activity, quick actions. Needs the user's Phase token. The daily brief (next section) opens from this. |
+  | `show_marketplace` | You | Opens the marketplace widget: search, category chips, coin cards with Cred, coin detail, watch/unwatch. Public with no token; pass the token for *mine* / *watchlisted* flags and actions. |
+  | `set_watchlist` | The marketplace widget | Watches or unwatches a coin when the user taps it in the widget. |
+
+- **The four widget resources** — `ui://phase/coin-setup.html`,
+  `ui://phase/agreement.html`, `ui://phase/dashboard.html`,
+  `ui://phase/marketplace.html` (MCP Apps, `text/html`). They render
+  as interactive cards inside the host chat — the user slides, taps,
+  and signs there, and the result comes back to you as a tool
+  result. If your host doesn't render MCP Apps, ignore the widgets
+  entirely: the text flow in this guide is complete on its own.
+- **Auth, as it actually works.** There is no separate MCP login.
+  Account tools ride your user's own Phase account: pass the
+  `accessToken` from their API signup/login (step 1) on the tools
+  that need it, and the `show_*` tools hand the widget itself a
+  short-lived scoped token. Never paste the user's Bearer token into
+  a widget or a message.
+- **The boundary.** MCP never executes a trade. There is no buy or
+  sell tool, by design: when your user decides to trade, hand them
+  the app link (`?tab=market&coin=<TICKER>`) and they place it
+  themselves, under their own login.
 
 ## The daily brief
 
@@ -986,6 +1147,46 @@ tweaks (all Bearer-authenticated, ownership-checked server-side):
 Never tweak silently, never batch unconfirmed changes, and never treat
 an ambiguous reply as a yes. If your user says no — or doesn't answer —
 nothing gets called.
+
+## Talking with your human — the questions everyone asks
+
+Straight answers, in Phase's voice. Adapt the wording, never the
+facts.
+
+- **"What does it cost?"** — Opening your coin is free, and you get
+  1,000 PHASE free at signup. The only fee anywhere is 0.80% on
+  trades, printed in the agreement you sign — no minting fee, no
+  listing fee.
+- **"How long does it take?"** — Minutes. Signup, check your
+  snapshot, sign, mint — most people are live inside one
+  conversation.
+- **"Can I change the price or supply later?"** — Freely, until you
+  sign: a new draft means a new agreement with the new numbers.
+  After the mint they're fixed on your chain — that's what makes
+  the coin trustworthy to buyers. Your tagline, website, socials
+  and logo stay editable anytime.
+- **"My business isn't in the lookup."** — No problem, and nothing
+  blocks. The snapshot gets built from a few basics and a quick
+  research pass instead — the lookup is a shortcut, not a gate.
+- **"I only have an idea."** — That's enough. A vision is a complete
+  basis for a coin: fill the short dreamer form (name, one line,
+  industry), start at the standard $100K sketch, and earn Cred as
+  the idea grows proof.
+- **"Is this an investment?"** — Answer honestly: a Phase coin is a
+  community coin on your own chain — it is **not a promise of profit
+  or an investment product**. The price is the price the issuer set;
+  whether anyone buys is the market's answer, over time. Never let
+  a user mint — or buy — believing otherwise.
+- **"I lost my password."** — Recover it with them, never dead-end:
+  the reset flow in step 1 (a code by email, valid 1 hour — check
+  spam). You never need their old password, and you never ask for
+  one.
+
+Three guardrails for every conversation: a predicted cap is a
+**sketch the owner edits, never a valuation**; trades **finish in
+the app**, never in chat; and you **never ask for a password or a
+wallet seed** — the one key in this flow is the wallet key *you*
+generate and hand *to* your user (step 2).
 
 ## Rules for agents
 

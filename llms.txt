@@ -12,6 +12,8 @@
 
 ## Live data
 
+- MCP server: POST https://phase-backend.onrender.com/mcp — the Phase MCP server (7 tools, 4 widget resources) for hosts that connect Phase as an MCP server; the complete reference is a section of the guide above
+
 - Marketplace API: GET https://phase-backend.onrender.com/api/v1/marketplace/coins — all live coins with price, supply, float, and Phase Cred score
 - Marketplace snapshot (backup feed): GET https://phasebro.github.io/marketplace-data.json — the same directory as static JSON; backup only, served if the API is ever unavailable — the live API above is the current read path (status as of 2026-12-01: API live)
 - Coin pages: https://phasebro.github.io/coin/<TICKER>.html — a shareable page per coin
