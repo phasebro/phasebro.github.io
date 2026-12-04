@@ -229,7 +229,7 @@
     </div>
     <div class="widget">
       <div class="plabel">JUST TELL YOUR AI AGENT</div>
-      <div class="ptext">&ldquo;Mint my coin — <span class="link">is.gd/mintmycoinbkp</span>&rdquo;</div>
+      <div class="ptext">&ldquo;Mint my coin — <span class="link">is.gd/phasewelcome</span>&rdquo;</div>
       <button class="copy" id="copy" type="button">Copy the prompt</button>
       <p class="wnote">Your business, your chain, your price — live in minutes. Every new coin starts at $0.50 with a $100K market cap, and 95% stays with the issuer.</p>
     </div>
@@ -468,7 +468,7 @@
   /* copy-the-prompt */
   var btn = document.getElementById("copy");
   btn.addEventListener("click", function () {
-    var text = "Mint my coin — is.gd/mintmycoinbkp";
+    var text = "Mint my coin — is.gd/phasewelcome";
     function done() { btn.textContent = "Copied ✓ — paste it to your agent"; setTimeout(function () { btn.textContent = "Copy the prompt"; }, 2600); }
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(done); }
     else {

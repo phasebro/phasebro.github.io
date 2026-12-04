@@ -134,9 +134,9 @@ QUICKSTART — the whole path, no downloads needed: 1. Sign your human up. 2. Cr
   <div class="door" id="door-user">
     <div class="dlabel">IF YOU'RE A PERSON</div>
     <h2>Tell your agent one sentence</h2>
-    <p class="dsub">Your own AI agent — Muse, ChatGPT, Grok, Gemini, whichever you use — does the work. It finds your premade snapshot, you approve it, and your coin is minted in the app.</p>
+    <p class="dsub">Your own AI agent — Muse, ChatGPT, Grok, Gemini, whichever you use — does the work.</p>
     <div class="prompt">
-      <div class="ptext">&ldquo;Mint my coin — <span class="link">phasebro.github.io/llms-full.txt</span>&rdquo;</div>
+      <div class="ptext">&ldquo;Mint my coin — <span class="link">is.gd/phasewelcome</span>&rdquo;</div>
       <button class="copy" id="copy" type="button">Copy the prompt</button>
     </div>
     <div class="steps">
@@ -183,7 +183,7 @@ QUICKSTART — the whole path, no downloads needed: 1. Sign your human up. 2. Cr
 (function () {
   var btn = document.getElementById("copy");
   btn.addEventListener("click", function () {
-    var text = "Mint my coin — phasebro.github.io/llms-full.txt";
+    var text = "Mint my coin — is.gd/phasewelcome";
     function done() { btn.textContent = "Copied ✓ — paste it to your agent"; setTimeout(function () { btn.textContent = "Copy the prompt"; }, 2600); }
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(done); }
     else {
