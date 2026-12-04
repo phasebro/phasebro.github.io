@@ -1,5 +1,7 @@
 # Phase Platforms
 
+This is the documentation index for Phase Platforms. Everything linked here is read online — nothing is a download.
+
 > Phase — "Onchain your dreams." Every person, business, or asset gets its own sovereign blockchain and coin on Phase, with its own supply and an issuer-set price. Users engage with Phase through their own AI agents: an agent follows the Phase guide to sign a user up, open their wallet, and mint their coin; trades happen peer-to-peer inside the Phase app.
 
 ## Start here
