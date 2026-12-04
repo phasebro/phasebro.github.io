@@ -97,6 +97,9 @@
   .credpot { margin-top:12px; font-size:13.5px; color:var(--mut); line-height:1.55; }
   .credpot b { color:var(--head); }
   .taken { font-size:12.5px; color:#d92d20; margin-top:6px; display:none; }
+  #dreamPanel .tin { font-family:'Outfit',sans-serif; }
+  #dreamPanel .tin.num { font-family:'IBM Plex Mono',monospace; }
+  .doc .later { margin-left:8px; font-size:11.5px; color:var(--faint); white-space:nowrap; }
   @media (prefers-reduced-motion: reduce) { .coin, .card { animation:none; } }
 </style>
 <style>
@@ -127,6 +130,41 @@
   <p class="kicker" id="kicker">● LIVE ON PHASE</p>
   <h1><span id="name">Your Coin</span><span class="ticker" id="ticker">COIN</span></h1>
   <p class="sub" id="subline">Sovereign chain · Phase Platforms</p>
+  <div id="dreamPanel" style="display:none">
+    <h2>START YOUR COIN</h2>
+    <label class="tlabel" for="dName">Name</label>
+    <input id="dName" class="tin" maxlength="60" autocomplete="off" placeholder="Your coin's name">
+    <label class="tlabel" for="dTicker">Ticker</label>
+    <input id="dTicker" class="tin num" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Suggested from your name">
+    <div class="taken" id="dTaken"></div>
+    <label class="tlabel" for="dTagline">Value proposition — one line</label>
+    <input id="dTagline" class="tin" maxlength="120" autocomplete="off" placeholder="What it is, and who it's for">
+    <label class="tlabel" for="dIndustry">Industry</label>
+    <select id="dIndustry" class="tin">
+      <option value="stocks">Technology &amp; Stocks</option>
+      <option value="privateStocks">Private Companies</option>
+      <option value="realEstate">Real Estate</option>
+      <option value="energy">Energy</option>
+      <option value="finance">Finance</option>
+      <option value="smallBusiness">Small Business</option>
+      <option value="socialMedia">Creator &amp; Social</option>
+      <option value="arts">Arts &amp; Entertainment</option>
+      <option value="collectibles">Collectibles</option>
+      <option value="sportsTalent">Sports &amp; Talent</option>
+      <option value="intellectualProperty">Ideas &amp; IP</option>
+      <option value="vision" selected>Pure Vision</option>
+    </select>
+    <label class="tlabel" for="dCapRange">Market cap — starts at $100K, slide or type</label>
+    <input id="dCapRange" type="range" min="0" max="100" step="1">
+    <input id="dCap" class="tin num" inputmode="numeric">
+    <label class="tlabel" for="dKeepRange">Your share — you keep (%)</label>
+    <input id="dKeepRange" type="range" min="50" max="99" step="1" value="95">
+    <input id="dKeep" class="tin num" inputmode="numeric">
+    <div class="suggest" id="dKeepSplit"></div>
+    <label class="tlabel">Boost your Phase Cred — optional, now or later</label>
+    <div id="dDocList"></div>
+    <div class="credpot" id="dCredPot"></div>
+  </div>
   <div class="chartwrap" id="chartwrap" style="display:none">
     <div class="price-row"><span class="price-label" id="chartlabel">PRICE · LAST 30 DAYS</span><span class="price" id="chartprice"></span></div>
     <svg id="chart" width="100%" height="92" preserveAspectRatio="none" style="display:block;margin-top:6px"></svg>
@@ -185,10 +223,17 @@
   var name = q.get("name") || "Your Coin";
   var ticker = (q.get("ticker") || "COIN").toUpperCase();
   var mode = (q.get("mode") || "live").toLowerCase();
+  var dream = q.get("dream") === "1";
+  if (dream) mode = "sketch";
   txt("name", name); txt("ticker", ticker);
   document.title = name + " (" + ticker + ") — Phase Snapshot";
   $("kicker").textContent = mode === "sketch" ? "SNAPSHOT · PREVIEW" : "● LIVE ON PHASE";
   if (mode === "sketch") txt("subline", "Preview — adjust any number, then mint it for real");
+  if (dream) {
+    $("kicker").textContent = "● START YOUR COIN";
+    txt("subline", "Your dream, on its own chain — a few quick answers, then mint it");
+    $("dreamPanel").style.display = "block";
+  }
 
   var tagline = q.get("tagline");
   if (tagline) { $("tagline").style.display = "block"; txt("tagline", tagline); }
@@ -311,6 +356,8 @@
     var inTicker = $("inTicker"), inCap = $("inCap"), inCapRange = $("inCapRange"),
         inEarn = $("inEarn"), earnSuggest = $("earnSuggest"), taken = $("taken"), credPot = $("credPot"),
         inKeep = $("inKeep"), inKeepRange = $("inKeepRange"), keepSplit = $("keepSplit");
+    var curCat = q.get("cat") || (dream ? "vision" : "");
+    var CAPMIN = dream ? 100000 : 10000;
     var DOCS = [
       { id: "id", label: "Government-issued ID", pts: 8 },
       { id: "licence", label: "Business licence", pts: 12 },
@@ -319,8 +366,8 @@
       { id: "logo", label: "Logo", pts: 4 }
     ];
     function fmtNum(n) { return Math.round(n).toLocaleString("en-US"); }
-    function capToSlider(c) { return Math.round(100 * Math.log(Math.max(10000, c) / 10000) / Math.log(1000)); }
-    function sliderToCap(v) { return Math.round(10000 * Math.pow(1000, v / 100) / 1000) * 1000; }
+    function capToSlider(c) { return Math.round(100 * Math.log(Math.max(CAPMIN, c) / CAPMIN) / Math.log(1000)); }
+    function sliderToCap(v) { return Math.round(CAPMIN * Math.pow(1000, v / 100) / 1000) * 1000; }
     function syncUrl() {
       try {
         var p = new URLSearchParams(location.search);
@@ -329,6 +376,12 @@
         p.set("float", String(Math.round(curCap / priceNum * (100 - curKeep) / 100)));
         p.set("keep", curKeep + "%");
         if (inEarn.value) p.set("earn", inEarn.value); else p.delete("earn");
+        if (dream) {
+          var dnEl = $("dName");
+          if (dnEl && dnEl.value.trim()) p.set("name", name); else if (dnEl) p.delete("name");
+          if (tagline) p.set("tagline", tagline); else p.delete("tagline");
+          if (curCat) p.set("cat", curCat); else p.delete("cat");
+        }
         var docs = DOCS.filter(function (d) { return d.el && d.el.checked; }).map(function (d) { return d.id; });
         if (docs.length) p.set("docs", docs.join(",")); else p.delete("docs");
         history.replaceState(null, "", location.pathname + "?" + p.toString());
@@ -336,9 +389,12 @@
       if (!app) $("cta").href = "https://phasebro.github.io/?tab=market&coin=" + encodeURIComponent(curTicker);
     }
     function applyCap(c, fromSlider) {
-      curCap = Math.max(1000, Math.min(50000000, Math.round(c) || 100000));
+      curCap = Math.max(dream ? CAPMIN : 1000, Math.min(50000000, Math.round(c) || 100000));
       if (!fromSlider) inCapRange.value = Math.max(0, Math.min(100, capToSlider(curCap)));
       inCap.value = fmtNum(curCap);
+      var dCapEl = $("dCap"), dCapRangeEl = $("dCapRange");
+      if (dCapEl) dCapEl.value = fmtNum(curCap);
+      if (dCapRangeEl && !fromSlider) dCapRangeEl.value = Math.max(0, Math.min(100, capToSlider(curCap)));
       renderFin(); syncUrl();
     }
     inCapRange.addEventListener("input", function () { applyCap(sliderToCap(+inCapRange.value), true); });
@@ -350,6 +406,10 @@
       keepSplit.style.display = "block";
       keepSplit.innerHTML = "You keep <b>" + curKeep + "%</b> · <b>" + (100 - curKeep) + "%</b> available to buy — "
         + fmtNum(curCap / priceNum * (100 - curKeep) / 100) + " " + curTicker;
+      var dKeepEl = $("dKeep"), dKeepRangeEl = $("dKeepRange"), dKeepSplitEl = $("dKeepSplit");
+      if (dKeepEl) dKeepEl.value = curKeep;
+      if (dKeepRangeEl && !fromSlider) dKeepRangeEl.value = curKeep;
+      if (dKeepSplitEl) { dKeepSplitEl.style.display = "block"; dKeepSplitEl.innerHTML = keepSplit.innerHTML; }
       renderFin(); syncUrl();
     }
     inKeepRange.addEventListener("input", function () { applyKeep(+inKeepRange.value, true); });
@@ -358,11 +418,14 @@
     var coinList = null;
     function checkTicker(t) {
       taken.style.display = "none";
+      var dTakenEl = $("dTaken"); if (dTakenEl) dTakenEl.style.display = "none";
       if (t === ticker) return;
       var done = function (list) {
         if (list && list.indexOf(t) >= 0) {
           taken.textContent = "$" + t + " is already on Phase — try a variation.";
           taken.style.display = "block";
+          var dTakenEl2 = $("dTaken");
+          if (dTakenEl2) { dTakenEl2.textContent = taken.textContent; dTakenEl2.style.display = "block"; }
         }
       };
       if (coinList) { done(coinList); return; }
@@ -421,6 +484,7 @@
       credPot.innerHTML = "Phase Cred potential: <b>" + total + " / 100</b> (" + bandFor(total) + " band) — 20 from your signed agreement at mint"
         + (pts ? ", plus " + pts + " from the docs you ticked" : "")
         + ". Cred is granted when each doc is verified — present them now or any time after minting.";
+      var dCredPotEl = $("dCredPot"); if (dCredPotEl) dCredPotEl.innerHTML = credPot.innerHTML;
     }
     renderCred();
     applyCap(curCap);
@@ -449,6 +513,7 @@
       p.set("float", String(Math.round(curCap / priceNum * (100 - curKeep) / 100)));
       p.set("keep", curKeep + "%");
       if (tagline) p.set("tagline", tagline);
+      if (dream && curCat) p.set("cat", curCat);
       var site = q.get("website"); if (site) p.set("website", site);
       ["tiktok", "youtube", "x", "instagram", "facebook"].forEach(function (k) {
         var v = q.get(k); if (v) p.set(k, v);
@@ -460,6 +525,86 @@
     $("cta").href = buildCta();
     var syncCta = syncUrl;
     syncUrl = function () { syncCta(); $("cta").href = buildCta(); };
+
+    // ---- Dreamer intake panel (dream=1) ----
+    // The tune controls above stay the single source of truth for cap,
+    // keep, ticker and docs; the panel mirrors them so the form's values
+    // are exactly the snapshot's values.
+    if (dream) {
+      $("tuneWrap").style.display = "none";
+      var dName = $("dName"), dTicker = $("dTicker"), dTagline = $("dTagline"), dIndustry = $("dIndustry"),
+          dCap = $("dCap"), dCapRange = $("dCapRange"), dKeep = $("dKeep"), dKeepRange = $("dKeepRange");
+      dName.value = q.get("name") || "";
+      dTicker.value = q.get("ticker") || "";
+      dTagline.value = tagline || "";
+      var catOk = false;
+      for (var oi = 0; oi < dIndustry.options.length; oi++) if (dIndustry.options[oi].value === curCat) catOk = true;
+      dIndustry.value = catOk ? curCat : "vision";
+      if (!catOk) { curCat = "vision"; syncUrl(); }
+      var tickerAuto = !q.get("ticker");
+      dName.addEventListener("input", function () {
+        name = dName.value.trim() || "Your Coin";
+        txt("name", name);
+        document.title = name + " (" + curTicker + ") — Phase Snapshot";
+        if (tickerAuto) {
+          var s = dName.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
+          if (s.length >= 2) {
+            dTicker.value = s; inTicker.value = s;
+            inTicker.dispatchEvent(new Event("input"));
+            dTicker.value = inTicker.value;
+          }
+        }
+        renderFin(); syncUrl();
+      });
+      dTicker.addEventListener("input", function () {
+        tickerAuto = false;
+        inTicker.value = dTicker.value;
+        inTicker.dispatchEvent(new Event("input"));
+        dTicker.value = inTicker.value;
+      });
+      dTagline.addEventListener("input", function () {
+        tagline = dTagline.value.trim();
+        if (tagline) { $("tagline").style.display = "block"; txt("tagline", tagline); }
+        else $("tagline").style.display = "none";
+        syncUrl();
+      });
+      dIndustry.addEventListener("change", function () { curCat = dIndustry.value; syncUrl(); });
+      dCapRange.addEventListener("input", function () { applyCap(sliderToCap(+dCapRange.value), true); });
+      dCap.addEventListener("change", function () { applyCap(parseFloat(dCap.value.replace(/[^0-9.]/g, "")) || curCap); });
+      dKeepRange.addEventListener("input", function () { applyKeep(+dKeepRange.value, true); });
+      dKeep.addEventListener("change", function () { applyKeep(parseFloat(dKeep.value.replace(/[^0-9.]/g, "")) || curKeep); });
+      // Cred boosters: the wired ones drive the existing docs= mechanics;
+      // the rest are listed as dashboard add-ons, not faked uploads.
+      var dDocList = $("dDocList");
+      [{ id: "logo", label: "Logo", pts: 4 },
+       { id: "id", label: "Government-issued ID", pts: 8 },
+       { id: "licence", label: "Business licence", pts: 12 },
+       { id: "bank", label: "Bank linked", pts: 15 }].forEach(function (dd) {
+        var target = null;
+        DOCS.forEach(function (d) { if (d.id === dd.id) target = d; });
+        var lab = document.createElement("label"); lab.className = "doc";
+        var cb = document.createElement("input"); cb.type = "checkbox";
+        cb.checked = !!(target && target.el && target.el.checked);
+        var sp = document.createElement("span"); sp.textContent = dd.label;
+        var pt = document.createElement("span"); pt.className = "pts"; pt.textContent = "+" + dd.pts + " Cred";
+        lab.appendChild(cb); lab.appendChild(sp); lab.appendChild(pt);
+        dDocList.appendChild(lab);
+        cb.addEventListener("change", function () {
+          if (target && target.el) {
+            target.el.checked = cb.checked;
+            target.el.dispatchEvent(new Event("change"));
+          }
+        });
+      });
+      [["Reference link", 7], ["Social profiles", 6]].forEach(function (rr) {
+        var rowEl = document.createElement("div"); rowEl.className = "doc"; rowEl.style.cursor = "default";
+        var sp = document.createElement("span"); sp.textContent = rr[0];
+        var pt = document.createElement("span"); pt.className = "pts"; pt.textContent = "+" + rr[1] + " Cred";
+        var lt = document.createElement("span"); lt.className = "later"; lt.textContent = "Add after minting in your dashboard";
+        rowEl.appendChild(sp); rowEl.appendChild(pt); rowEl.appendChild(lt);
+        dDocList.appendChild(rowEl);
+      });
+    }
   }
 
   $("share").addEventListener("click", function () {
