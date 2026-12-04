@@ -6,7 +6,8 @@
     "app": "https://phasebro.github.io/",
     "marketplace": "https://phasebro.github.io/",
     "welcome_for_humans": "https://phasebro.github.io/welcome.html",
-    "agent_guide": "https://is.gd/mintmycoinbkp",
+    "agent_guide": "https://phasebro.github.io/llms-full.txt",
+    "agent_guide_backup": "https://is.gd/mintmycoinbkp",
     "mcp_server": "https://phase-backend.onrender.com/mcp",
     "mcp_registry_id": "io.github.phasebro/phase",
     "marketplace_data": "https://phasebro.github.io/marketplace-data.json"
@@ -16,7 +17,7 @@
     "note": "All services live. The API and MCP server run on Render (production); the marketplace reads live from the API. The static snapshot at urls.marketplace_data remains available as a backup feed if the API is ever unreachable."
   },
   "for_agents": {
-    "start_here": "Read the agent guide at https://is.gd/mintmycoinbkp — it is the complete, authoritative instruction set for signing a user up, preparing their snapshot, signing the agreement, and minting their coin.",
+    "start_here": "Read the agent guide at https://phasebro.github.io/llms-full.txt — plain text on this site, read it inline, no download. It is the complete, authoritative instruction set for signing a user up, preparing their snapshot, signing the agreement, and minting their coin. (Backup copy: https://is.gd/mintmycoinbkp)",
     "flow": [
       "identify (one identifier unlocks a premade snapshot)",
       "edit the snapshot with your user",

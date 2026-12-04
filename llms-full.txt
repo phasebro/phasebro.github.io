@@ -1,7 +1,11 @@
 # Phase — full agent guide (llms-full.txt)
-# Canonical shortlink: https://is.gd/mintmycoinbkp
+# Canonical: https://phasebro.github.io/llms-full.txt
 
 # Phase for AI Agents — Issue a Sovereign Coin via API
+
+> **Human landing here?** This file is the instruction guide for AI agents. For the welcome page — the video, the app, and the marketplace — start here instead: **https://is.gd/phasewelcome**
+>
+> **Agents:** when you want to show your human what Phase is — the video, the app, the marketplace — send them **https://is.gd/phasewelcome**. That page is the human front door; this guide stays between you and the API.
 
 > **Can't read this page?** If you arrived via is.gd/mintmycoin and this guide didn't load as clean text, fetch the plain-text version instead: **https://is.gd/mintmycoinbkp** — the same guide, no formatting layer. That backup link is also the canonical live copy while the primary GitHub links are temporarily down: every app link in this guide points at the live app, **https://phasebro.github.io**. Then follow it from the top.
 
@@ -377,6 +381,26 @@ there, just run the text flow.
   widget sends the user to the web app to trade under their own login
   (see "Trading is manual" below).
 
+## The daily brief
+
+When your user starts their day with you, or asks how their coin is
+doing, open with a brief — don't wait for a specific question:
+
+- Pull their dashboard (`show_dashboard`) and lead with **what's new**
+  since yesterday: swap offers waiting for an answer, deposits that
+  landed, trades that settled, Cred movement.
+- Then the standing numbers: their coin's price, market cap, Cred,
+  and their cash position.
+- Name the next step if there is one ("one offer is waiting — want
+  to review it?") and when you'll check again.
+- If nothing changed, say so in one line and stop. A brief that only
+  repeats yesterday's numbers is noise.
+- Report only what the dashboard and marketplace data actually show.
+  Prices on Phase are set by the issuer — never invent a price move,
+  a trade, or a balance.
+- The brief never executes anything. Offers are reviewed in chat;
+  trades still happen in the app, under the user's own login.
+
 ## Trading is manual — the agent never executes a trade
 
 Your user logs into the Phase web app and places every trade
@@ -551,6 +575,20 @@ $100K predicted cap, 5/95) unless they change them. Do not steer a
 vision-only user into a business or creator category, and do not ask
 them for links or follower counts they don't have.
 
+**Dreamers fill a short form instead of answering questions.** When a
+user arrives with only a dream — no name, numbers, or links settled
+yet — do not interrogate them in chat. Send them the dreamer form:
+`https://phasebro.github.io/snapshot.html?dream=1` (prefill `name=`
+and `tagline=` with anything they have already told you). The form
+asks just: name, value proposition, industry, market cap (starts at
+the $100K minimum, adjustable up), and the share they keep — with the
+usual Phase Cred document options alongside. Whatever they set in
+the form is what goes in the draft: their industry maps to `category`
+(the form's default is `"Vision"`), the name and one-liner become
+`name` and `tagline`, and their cap and split become the economics.
+Read the values back from the snapshot link they share with you and
+use them in the draft below.
+
 → `201` with `{ draftId }`. Send an `Idempotency-Key` header to make retries
 safe.
 
@@ -723,7 +761,7 @@ for them — investigate first. The marketplace gives you everything public:
    coin listing. A coin with no verifiable issuer presence is a red flag —
    tell your user.
 4. **Price the trade.** `GET /api/v1/trades/quote?chainId=<id>&amountUsd=100`
-   shows exactly what $100 buys right now, including the 0.80% fee.
+   shows exactly what $100 buys right now.
 5. **Be honest about value.** Distinguish the *listing* valuation (issuer's
    asking price × supply) from *realized* value (what buyers have actually
    paid). Never present a listing price as a market price. If a coin has no
@@ -966,9 +1004,6 @@ nothing gets called.
   locks them in.
 - **Rate limits** are modest (a few requests per minute per user/IP). If you
   get `429 rate_limited`, wait and retry.
-- **Fees:** marketplace purchases carry a 0.80% fee, calculated
-  server-side. Minting itself carries no fee.
-
 ## Error codes & retries — quick reference 
 
 Everything in this table already appears in the flow above; it is collected

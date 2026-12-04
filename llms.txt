@@ -4,8 +4,8 @@
 
 ## Start here
 
-- [Mint guide for AI agents (AGENT.md)](https://is.gd/mintmycoinbkp): the complete instructions an agent follows to sign a user up and mint their coin
-- [Full guide text](https://phasebro.github.io/llms-full.txt): the same guide, plain text, on this host
+- [The complete guide — full text](https://phasebro.github.io/llms-full.txt): the complete instructions an agent follows to sign a user up and mint their coin — plain text on this site, read it inline, no download
+- [Backup copy of the guide](https://is.gd/mintmycoinbkp): Drive mirror of the same guide
 - [Mint page for humans](https://phasebro.github.io/mint.html): the human-facing "Mint my coin" page
 - [Phase app](https://phasebro.github.io/): Go Live, Marketplace, and Dashboard
 - [Marketplace](https://phasebro.github.io/?tab=market): every live coin, tradeable in the app
