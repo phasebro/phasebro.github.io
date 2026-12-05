@@ -25,7 +25,12 @@ agent to act outside its conversation with its user.
 
 A note on capabilities: the flows in this guide assume an agent that
 can fetch web pages and make live HTTPS calls — the API and the MCP
-server are both live services. An agent without those capabilities
+server are both live services. The wallet step (step 2) needs one
+capability more: local code execution with a real Ed25519 library,
+because the keypair is generated on the agent's side. An agent that
+can browse and call the API but cannot run code will stall at wallet
+creation, mid-flow — at that step it hands the user to the app,
+which creates the wallet in-app. An agent without those capabilities
 can still explain Phase from this document and hand its user the app
 link (https://phasebro.github.io); the app carries the same signup,
 mint, and marketplace the API flow does.
@@ -737,12 +742,20 @@ calls follow:
 
 ### 2. Generate a sovereign wallet (locally, no API call)
 
-The mint needs an `issuerAddress`. Generate an **Ed25519** keypair locally
-(any standard library), then:
+The mint needs an `issuerAddress`. The keypair is generated locally,
+on the agent's side, with a vetted **Ed25519** implementation — a
+standard, maintained crypto library (libsodium, or the platform's
+built-in crypto) — and a cryptographically secure random source.
+That is what a Phase wallet requires: improvised randomness or
+hand-rolled key generation does not meet it. Then:
 
 ```
 address = "ph1" + base58(public_key_bytes)
 ```
+
+An agent that cannot run code cannot make this step. It hands the
+user to the app at this point, where the wallet is created in-app
+(see "When a step can't be completed").
 
 **The private key is handed to the user, with a backup instruction.**
 Whoever holds this key controls the issuer's stake.
@@ -755,6 +768,20 @@ Save it somewhere safe (a password manager, or written down offline)
 before we mint."* An explicit confirmation — an "I've saved it" tap
 or message — comes before the draft is created. The flow does not
 proceed on silence, and the key is not stored beyond the mint.
+
+One exposure sits with the conversation itself. The backup step
+places the private key in the chat so the user can save it. Phase
+never receives or retains it — but the host platform retains the
+conversation: it is synced across the user's devices, stored, and
+sometimes screenshotted, and a key sitting in a transcript carries
+that exposure with it. The handling is part of the step. The key is
+shown once, in its own clearly marked message. The user saves it
+offline — a password manager, or on paper — and deletes that
+message afterwards. Where the host provides a secure or private
+display surface, such as a widget, that surface carries the key
+instead of plain text. And a wallet created in the Phase app never
+puts a key in a transcript at all — the clean alternative, always
+available.
 
 ### 3. Create a draft
 
