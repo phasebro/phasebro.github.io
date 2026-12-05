@@ -23,6 +23,13 @@ to collect a password or a wallet seed — credentials and account
 recovery are handled by the user directly — and nothing here asks an
 agent to act outside its conversation with its user.
 
+A note on capabilities: the flows in this guide assume an agent that
+can fetch web pages and make live HTTPS calls — the API and the MCP
+server are both live services. An agent without those capabilities
+can still explain Phase from this document and hand its user the app
+link (https://phasebro.github.io); the app carries the same signup,
+mint, and marketplace the API flow does.
+
 > **Human landing here?** This document is written as reference for
 > AI agents. The welcome page — the video, the app, and the
 > marketplace — is the human front door, and the link to send a human
@@ -345,7 +352,10 @@ business name skips this and goes straight to the form below.)
   the agent's own web research. A field the lookup did not return is
   never invented: the dataset has no Google rating and its socials are
   partial, so those gaps are filled with a quick web pass, and anything
-  that cannot be verified stays blank.
+  that cannot be verified stays blank. A user who would rather finish
+  themselves is handed the dreamer form
+  (https://phasebro.github.io/snapshot.html?dream=1) or the app —
+  the same snapshot can be built either way.
 
 The response also carries `economics` — the suggested starting numbers
 already inside the `snapshotLink` (price $0.50, market cap $100,000,
@@ -556,6 +566,10 @@ Everything about the Phase MCP server, in one place.
   version 2025-03-26; the server identifies itself as **phase,
   version 1.0.0**. It is also listed in the official MCP Registry
   (io.github.phasebro/phase), which is how most hosts discover it.
+- **If the server is unreachable,** nothing is blocked: the API text
+  flow in this guide covers every step on its own, and the user can
+  also finish in the app (https://phasebro.github.io). An MCP outage
+  never blocks a mint.
 - **The seven tools.** Four are called by the agent; three are
   widget-only — the widgets call them after the user acts, and the
   agent never calls them directly:
@@ -564,7 +578,7 @@ Everything about the Phase MCP server, in one place.
   |---|---|---|
   | `show_coin_setup` | The agent | Opens the coin-setup widget: name, ticker, category, price, market cap, ownership split, with live supply math. Returns the values the user chose — it never mints; the draft is created from them through the API. |
   | `show_agreement` | The agent | Opens the sign-and-approve widget for a draft: the full agreement text, the deal recap, the legal-name field, the acceptance checkbox, and the final confirm card. Needs the user's Phase token. |
-  | `sign_agreement` | The agreement widget | Signs the draft's Issuer Agreement once the user has checked the box and typed their legal name. |
+  | `sign_agreement` | The agreement widget | Signs the draft's Issuer Agreement once the user has checked the box and typed their legal name. The widget shows the terms summary first (step 4 of the flow): the signature follows the user's own yes to those terms, never the original mint request alone. |
   | `mint_coin` | The agreement widget | Mints the signed draft from the confirm card, using the issuer's wallet address (`ph1…`) — resolved from the user's existing coins when not supplied. The user's tap on **Mint it** is the explicit go. |
   | `show_dashboard` | The agent | Opens the dashboard widget: balances, the user's coins with live positions and Phase Cred, open swap offers, watchlist, recent activity, quick actions. Needs the user's Phase token. The daily brief (next section) opens from this. |
   | `show_marketplace` | The agent | Opens the marketplace widget: search, category chips, coin cards with Cred, coin detail, watch/unwatch. Public with no token; the token adds *mine* / *watchlisted* flags and actions. |
@@ -696,7 +710,10 @@ minting all work without it. A fresh code, if they ask:
 `POST /api/v1/auth/resend-verification` (Bearer token required).
 
 If the account already exists (`409 account_exists`), the path is
-login instead: `POST /api/v1/auth/login` with email + password.
+login instead: `POST /api/v1/auth/login` with email + password. If
+login cannot be completed either, the off-ramp is the app — the same
+account signs in at https://phasebro.github.io, and nothing about
+the account is lost by switching surfaces.
 
 **A lost password is recovered with the user — never a dead end.**
 The reset code goes to their email; they read it out, and the API
@@ -811,8 +828,17 @@ Authorization: Bearer <token>
 
 → `200` with `{ agreementText, agreementHash }`.
 
-**The full `agreementText` is presented to the user, with their
-explicit acceptance plus their legal name.** Only then:
+**Signing is a pause, not a formality.** Before a signature exists,
+the terms are put in front of the user as a short summary — the
+coin's name and ticker, its price, its supply, the share the issuer
+keeps, the single 0.80% fee on trades, and the fact that signing
+creates the coin's own chain — alongside the full `agreementText`.
+Signing proceeds only when the user says yes to those terms
+themselves. An opening "mint my coin" is a request to start the
+flow; it is not consent to the terms. The full `agreementText` is
+presented, the summary is confirmed, and the user's explicit
+acceptance plus their legal name are what the sign call carries.
+Only then:
 
 ```
 POST /api/v1/issuance/sign
@@ -869,6 +895,14 @@ price or supply on the draft.
 → `201` with `{ coin, chainId, genesisHash }`. The user now owns a live
 sovereign chain. The retained stake (per the equity split) sits at their
 issuer address.
+
+**A mint that fails after signing loses nothing.** The signed draft
+stands, and the call is retried safely with its Idempotency-Key. If
+it still cannot complete, the user receives the plain sentence and
+the app link (see "When a step can't be completed") — the same
+signed draft is waiting in their account — with support at
+https://phasebro.github.io/support.html. A signature is never wasted
+by a failed mint call.
 
 ### 6. Celebrate — the snapshot summary
 
@@ -1263,6 +1297,26 @@ wallet key generated for the user and handed *to* them (step 2).
   locks them in.
 - **Rate limits** are modest (a few requests per minute per user/IP).
   On `429 rate_limited`, the call waits and retries.
+
+## When a step can't be completed
+
+A step that fails never ends with a raw error in front of the user.
+What the user receives is a plain sentence about what happened and a
+link to finish the same thing in the Phase app — the app carries the
+full signup, mint, and marketplace under the user's own login:
+
+- Finish in the app: https://phasebro.github.io (the mint page is
+  https://phasebro.github.io/mint.html)
+- Help: https://phasebro.github.io/support.html
+
+The error codes in the next section are for resolving the call; the
+sentence and the link are what the user sees. The fragile points each
+carry their own off-ramp, noted where they occur: an account that
+already exists (step 1), a lookup with no match (the lookup
+sections), the MCP server being unreachable (the MCP sections — the
+text flow and the app both carry the same steps), and a mint that
+fails after signing (step 5).
+
 ## Error codes & retries — quick reference 
 
 Everything in this table already appears in the flow above; it is collected

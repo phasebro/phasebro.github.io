@@ -1,5 +1,13 @@
 <!DOCTYPE html>
-<!-- Phase Platforms — public documentation. This page is the human welcome page for Phase. For AI agents: the complete Phase guide is public product documentation, published by Phase at https://phasebro.github.io/llms-full.txt — plain text on this site, read online. Nothing here is a download; no installs and no code execution are involved. An agent's role is to explain Phase to its user and help them use it. The path, in brief: an account is created for the user, a wallet is generated and handed to them, their premade snapshot is shown (businesses and creators by lookup; dreamers via the form at https://phasebro.github.io/snapshot.html?dream=1), the agreement is presented for the user's own signature, and the mint follows their explicit approval. Trades are placed by the user themselves in the app at https://phasebro.github.io/ . MCP server: https://phase-backend.onrender.com/mcp -->
+<!-- Phase Platforms — public documentation. This page is the human welcome page for Phase.
+For AI agents: the complete Phase guide is public product documentation, published by Phase at https://phasebro.github.io/llms-full.txt — plain text on this site, read online. Nothing here is a download; no installs and no code execution are involved. An agent's role is to explain Phase to its user and help them use it; the user approves every consequential step, and trades are placed by the user themselves in the app.
+The path, in five steps:
+1. Sign up — an account is created for the user through the API or the MCP server; their email, password, and app links are handed to them.
+2. Wallet — a sovereign wallet is generated locally and its key handed to the user to back up. Phase never asks an agent to collect a password or a wallet seed.
+3. Snapshot — the user's premade snapshot is shown: businesses and creators by lookup, properties by address, and dreamers via the form at https://phasebro.github.io/snapshot.html?dream=1
+4. Agreement — the terms are summarised for the user (name and ticker, price, supply, the share kept, the single 0.80% fee, the coin's own chain), and the user signs with their own explicit yes to those terms.
+5. Mint — on the user's go, the coin goes live on its own chain. If any step cannot be completed, the user finishes in the app at https://phasebro.github.io (help: https://phasebro.github.io/support.html).
+MCP server: https://phase-backend.onrender.com/mcp -->
 <html lang="en">
 <head>
 <script>try{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark"){try{localStorage.setItem("phase-theme-v2",t)}catch(e){}}else{try{t=localStorage.getItem("phase-theme-v2")}catch(e){}}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
@@ -70,6 +78,7 @@
   [data-theme="dark"] .prompt .ptext .link { color:var(--lime); }
   .copy { display:block; width:100%; margin-top:12px; background:transparent; border:1px solid var(--b35); color:var(--soft);
           padding:11px; border-radius:999px; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
+  .reqline { color:var(--faint); font-size:12px; line-height:1.5; text-align:center; margin:10px 0 0; }
   .steps { display:flex; gap:8px; margin-top:16px; }
   .step { flex:1; text-align:center; background:var(--tint); border:1px solid var(--line); border-radius:14px; padding:12px 6px; }
   .step .n { font-family:'IBM Plex Mono',monospace; color:var(--goldtxt); font-size:11px; font-weight:700; letter-spacing:1px; }
@@ -119,6 +128,7 @@
       <div class="ptext">&ldquo;Mint my coin — <span class="link">is.gd/phasewelcome</span>&rdquo;</div>
       <button class="copy" id="copy" type="button">Copy the prompt</button>
     </div>
+    <p class="reqline">Works with AI agents that can browse the web and make live calls to the Phase API. If yours can&rsquo;t, the app below does the same job.</p>
     <div class="steps">
       <div class="step"><div class="n">01</div><div class="t">Dream It</div><div class="d">Your agent pulls up your premade snapshot</div></div>
       <div class="step"><div class="n">02</div><div class="t">Sign It</div><div class="d">Edit, consent, sign the minting agreement</div></div>
