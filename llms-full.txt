@@ -591,7 +591,7 @@ Everything about the Phase MCP server, in one place.
 
 - **The four widget resources** — `ui://phase/coin-setup.html`,
   `ui://phase/agreement.html`, `ui://phase/dashboard.html`,
-  `ui://phase/marketplace.html` (MCP Apps, `text/html`). They render
+  `ui://phase/marketplace.html` (MCP Apps, `text/html;profile=mcp-app`). They render
   as interactive cards inside the host chat — the user slides, taps,
   and signs there, and the result comes back to you as a tool
   result. If your host doesn't render MCP Apps, ignore the widgets
