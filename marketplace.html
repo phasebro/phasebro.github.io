@@ -22,19 +22,16 @@
 <style>
   * { box-sizing: border-box; }
   :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044;
-          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
-          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#4c6656; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#6d5600; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
           --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
           --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
           --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30); --b25:rgba(0,166,81,.27); --b20:rgba(0,166,81,.22);
           --bar:rgba(255,255,255,.94);
           --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
-  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#8a9c90; --foot:#5f7266; --soft:#cfe6d7;
           --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96)); --card-border:var(--b35);
           --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px var(--line) inset;
-          --panel:var(--panel); --line:var(--line); --tint:var(--tint);
-          --b35:var(--b35); --b30:var(--b30); --b28:var(--b28); --b25:var(--b25); --b20:var(--b20);
-          --bar:var(--bar);
           --bg:radial-gradient(700px 420px at 15% -5%, var(--b20), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
   body { margin:0; min-height:100vh; font-family:'Outfit',system-ui,sans-serif; color:var(--ink);
          background:var(--bg); background-attachment:fixed; padding:0 16px 84px; }
@@ -46,7 +43,8 @@
   .topbar .brandmark { display:flex; align-items:center; gap:10px; text-decoration:none; }
   .topbar .brandmark img { width:40px; height:40px; filter:drop-shadow(0 0 10px rgba(0,230,118,.45)); }
   .topbar .brandmark .bn { font-weight:800; letter-spacing:4px; font-size:15px; color:var(--head); }
-  .topbar .brandmark .bn span { color:var(--lime); }
+  .topbar .brandmark .bn span { color:#006b34; }
+  [data-theme="dark"] .topbar .brandmark .bn span { color:var(--lime); }
   .topbar .spacer { flex:1; }
   .pill { display:flex; border:1px solid var(--b30); border-radius:999px; overflow:hidden; }
   .pill button { border:0; background:transparent; color:var(--mut); font-family:inherit; font-weight:700; font-size:12.5px;
@@ -77,7 +75,8 @@
             display:flex; flex-direction:column; justify-content:center; }
   .widget .plabel { font-size:10.5px; letter-spacing:2.5px; color:var(--faint); font-weight:700; text-align:center; }
   .widget .ptext { font-family:'IBM Plex Mono',monospace; font-size:16.5px; line-height:1.5; color:var(--head); text-align:center; margin-top:10px; }
-  .widget .ptext .link { color:var(--lime); }
+  .widget .ptext .link { color:#006b34; }
+  [data-theme="dark"] .widget .ptext .link { color:var(--lime); }
   .copy { display:block; width:100%; margin-top:14px; background:transparent; border:1px solid var(--b35); color:var(--soft);
           padding:11px; border-radius:999px; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
   .widget .wnote { text-align:center; color:var(--faint); font-size:12.5px; line-height:1.5; margin:14px 0 0; }
@@ -147,12 +146,12 @@
   .cbadges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
   .cred { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.4px;
           border-radius:999px; padding:5px 10px; border:1px solid; }
-  .cred-meme        { color:#71806f; border-color:rgba(120,130,120,.45); background:rgba(120,130,120,.10); }
-  .cred-emerging    { color:#0e7c9c; border-color:rgba(14,140,180,.45); background:rgba(14,160,200,.10); }
-  .cred-established { color:#00a651; border-color:rgba(0,166,81,.5);  background:rgba(0,166,81,.10); }
-  .cred-proven      { color:#9c7a00; border-color:rgba(201,162,39,.6); background:rgba(201,162,39,.13); }
+  .cred-meme        { color:#55665c; border-color:rgba(120,130,120,.45); background:rgba(120,130,120,.10); }
+  .cred-emerging    { color:#0a5e77; border-color:rgba(14,140,180,.45); background:rgba(14,160,200,.10); }
+  .cred-established { color:#006b34; border-color:rgba(0,166,81,.5);  background:rgba(0,166,81,.10); }
+  .cred-proven      { color:#6d5600; border-color:rgba(201,162,39,.6); background:rgba(201,162,39,.13); }
   .cred-phase       { color:#04140a; border-color:transparent; background:linear-gradient(135deg,#00e676,#00c853 55%,#c9a227); }
-  [data-theme="dark"] .cred-meme { color:#9fb3a4; } [data-theme="dark"] .cred-emerging { color:#4fd8f7; } [data-theme="dark"] .cred-proven { color:#f5c044; }
+  [data-theme="dark"] .cred-meme { color:#9fb3a4; } [data-theme="dark"] .cred-emerging { color:#4fd8f7; } [data-theme="dark"] .cred-proven { color:#f5c044; } [data-theme="dark"] .cred-established { color:#00e676; }
   .rating { font-size:12.5px; color:var(--goldtxt); font-weight:700; }
   .floatlab { margin-left:auto; font-size:11px; color:var(--faint); font-family:'IBM Plex Mono',monospace; }
 
@@ -172,7 +171,7 @@
 
   /* PHASE LIVE TICKER */
   .ticker { position:fixed; left:0; right:0; bottom:0; z-index:50; overflow:hidden; white-space:nowrap;
-            background:var(--bar); border-top:1px solid var(--b30); padding:9px 0;
+            background:#04140a; color:#cfe6d7; border-top:1px solid var(--b30); padding:9px 0;
             font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--soft); backdrop-filter: blur(6px); }
   .ticker .track { display:inline-block; padding-left:100%; animation:tickmove 70s linear infinite; }
   .ticker .tk { color:var(--lime); font-weight:700; }
@@ -201,7 +200,7 @@
 </head>
 
 <body>
-<div class="wrap">
+<main class="wrap">
 
   <div class="topbar">
     <a class="brandmark" href="https://phasebro.github.io/">
@@ -270,9 +269,9 @@
   <p class="foot">Phase Platforms · Onchain your dreams<br>
   Every coin trades inside the Phase app under your own login. <a href="https://phasebro.github.io/">Open Phase</a> · <a href="https://is.gd/mintmycoinbkp" target="_blank" rel="noopener noreferrer">Mint via your AI agent</a><br>
   A Phase coin is a community coin — not a promise of profit or an investment product.</p>
-</div>
-
 <div class="ticker" id="ticker" style="display:none"><span class="track" id="ticker-track"></span></div>
+</main>
+
 
 <script>
 /* PHASE MARKETPLACE — SHOWCASE (Attempt B prototype) */

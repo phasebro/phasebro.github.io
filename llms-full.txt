@@ -1,5 +1,5 @@
 # Phase — full agent guide (llms-full.txt)
-# Canonical: https://phasebro.github.io/llms-full.txt
+# Canonical shortlink: https://is.gd/mintmycoinbkp
 
 # Phase for AI Agents — Issue a Sovereign Coin via API
 

@@ -24,19 +24,16 @@
 <style>
   * { box-sizing: border-box; }
   :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044;
-          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
-          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#4c6656; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#6d5600; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
           --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
           --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
           --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30); --b25:rgba(0,166,81,.27); --b20:rgba(0,166,81,.22);
           --bar:rgba(255,255,255,.94);
           --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
-  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#8a9c90; --foot:#5f7266; --soft:#cfe6d7;
           --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96)); --card-border:var(--b35);
           --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px var(--line) inset;
-          --panel:var(--panel); --line:var(--line); --tint:var(--tint);
-          --b35:var(--b35); --b30:var(--b30); --b28:var(--b28); --b25:var(--b25); --b20:var(--b20);
-          --bar:var(--bar);
           --bg:radial-gradient(700px 420px at 15% -5%, var(--b20), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
   body { margin:0; min-height:100vh; font-family:'Outfit',system-ui,sans-serif; color:var(--ink);
          background:var(--bg);
@@ -71,7 +68,8 @@
   .ask { margin-top:22px; background:var(--panel); border:1px solid var(--b28); border-radius:16px; padding:16px; text-align:center; }
   .ask .a1 { font-size:10.5px; letter-spacing:2.5px; color:var(--faint); font-weight:700; }
   .ask .a2 { font-family:'IBM Plex Mono',monospace; font-size:14.5px; color:var(--head); margin-top:8px; line-height:1.5; }
-  .ask .a2 .link { color:var(--lime); }
+  .ask .a2 .link { color:#006b34; }
+  [data-theme="dark"] .ask .a2 .link { color:var(--lime); }
   .foot { text-align:center; color:var(--foot); font-size:12px; margin-top:20px; line-height:1.6; }
   .center { text-align:center; }
 
@@ -101,7 +99,7 @@
 </style>
 </head>
 <body>
-<div class="card">
+<main class="card">
   <div class="center"><img src="/logo.png" alt="Phase" style="width:76px;height:76px;filter:drop-shadow(0 0 14px rgba(0,230,118,.45))"></div>
   <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
   <div class="center"><span class="tick">$ANGLPH1</span></div>
@@ -113,7 +111,7 @@
 <tr><td class="k">PRICE PER COIN</td><td class="v"><span id="p-price">$0.50</span></td></tr>
 <tr><td class="k">MARKET CAP</td><td class="v"><span id="p-cap">$600,000</span></td></tr>
 <tr><td class="k">TOTAL SUPPLY</td><td class="v">1,200,000</td></tr>
-<tr><td class="k">FLOAT AVAILABLE</td><td class="v"><span id="p-float">51,272</span></td></tr>
+<tr><td class="k">FLOAT AVAILABLE</td><td class="v"><span id="p-float">50,042</span></td></tr>
 <tr><td class="k">PHASE CRED</td><td class="v">14 / 100 · Meme</td></tr>
   </table>
   <a class="cta" href="https://phasebro.github.io/?tab=market&coin=ANGLPH1">Trade $ANGLPH1 in Phase</a>
@@ -126,7 +124,7 @@
     <div class="a2">&ldquo;Show me $ANGLPH1 on Phase — <span class="link">is.gd/mintmycoinbkp</span>&rdquo;</div>
   </div>
   <p class="foot">Phase Platforms · Onchain your dreams<br>A Phase coin is a community coin — not a promise of profit or an investment product.</p>
-</div>
+</main>
 
 <div id="phase-splash" aria-hidden="true">
   <canvas id="phase-matrix"></canvas>
@@ -169,8 +167,7 @@
 (function(){
   var TICKER = "ANGLPH1";
   function money(x){ if(x>=1000) return "$"+Math.round(x).toLocaleString("en-US"); return "$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  var FEED_LIVE = true;
-  fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins").then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r; }).catch(function(){ FEED_LIVE = false; return fetch("../marketplace-data.json"); })
+  fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins")
     .then(function(r){ return r.json(); })
     .then(function(d){
       var coins = d.coins || d || [];
@@ -181,7 +178,7 @@
           document.getElementById("p-cap").textContent = money(price*supply);
           var f = document.getElementById("p-float");
           if (f && c.floatAvailable != null) f.textContent = Math.floor(parseFloat(c.floatAvailable)).toLocaleString("en-US");
-          document.getElementById("p-live").textContent = FEED_LIVE ? "LIVE \u00b7 UPDATED JUST NOW" : "SNAPSHOT \u00b7 BACKUP FEED";
+          document.getElementById("p-live").textContent = "LIVE \u00b7 UPDATED JUST NOW";
           break;
         }
       }

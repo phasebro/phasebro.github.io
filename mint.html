@@ -19,19 +19,16 @@
 <style>
   * { box-sizing: border-box; }
   :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227; --gold2:#f5c044;
-          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
-          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#4c6656; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#6d5600; --card:linear-gradient(165deg,#ffffff,#eef7f0); --card-border:rgba(0,166,81,.38);
           --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
           --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
           --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30); --b25:rgba(0,166,81,.27); --b20:rgba(0,166,81,.22);
           --bar:rgba(255,255,255,.94);
           --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
-  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#8a9c90; --foot:#5f7266; --soft:#cfe6d7;
           --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96)); --card-border:var(--b35);
           --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px var(--line) inset;
-          --panel:var(--panel); --line:var(--line); --tint:var(--tint);
-          --b35:var(--b35); --b30:var(--b30); --b28:var(--b28); --b25:var(--b25); --b20:var(--b20);
-          --bar:var(--bar);
           --bg:radial-gradient(700px 420px at 15% -5%, var(--b20), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
   body { margin:0; min-height:100vh; font-family:'Outfit',system-ui,sans-serif; color:var(--ink);
          background:var(--bg);
@@ -78,7 +75,7 @@
   .livebar b { color:var(--head); font-family:'IBM Plex Mono',monospace; }
   @keyframes lpulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   .ticker { position:fixed; left:0; right:0; bottom:0; z-index:50; overflow:hidden; white-space:nowrap;
-            background:var(--bar); border-top:1px solid var(--b30); padding:9px 0;
+            background:#04140a; color:#cfe6d7; border-top:1px solid var(--b30); padding:9px 0;
             font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--soft); backdrop-filter: blur(6px); }
   .ticker .track { display:inline-block; padding-left:100%; animation:tickmove 60s linear infinite; }
   .ticker .tk { color:var(--lime); font-weight:700; }
@@ -108,7 +105,7 @@
 </head>
 
 <body>
-<div class="card">
+<main class="card">
   <div style="text-align:center;margin-bottom:10px"><img src="logo.png" alt="Phase Φ" style="width:76px;height:76px;filter:drop-shadow(0 0 14px rgba(0,230,118,.45))"></div>
   <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
   <h1>Mint my coin <span class="phi">Φ</span></h1>
@@ -145,7 +142,8 @@
   </div>
 
   <p class="foot">Phase Platforms · Onchain your dreams<br>A Phase coin is a community coin — not a promise of profit or an investment product.</p>
-</div>
+<div class="ticker" id="ticker" style="display:none"><span class="track" id="ticker-track"></span></div>
+</main>
 <script>
 (function () {
   var btn = document.getElementById("copy");
@@ -161,7 +159,6 @@
 })();
 </script>
 
-<div class="ticker" id="ticker" style="display:none"><span class="track" id="ticker-track"></span></div>
 
 <script>
 /* PHASE LIVE TICKER */

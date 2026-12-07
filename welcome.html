@@ -28,13 +28,13 @@ MCP server: https://phase-backend.onrender.com/mcp -->
 <style>
   * { box-sizing: border-box; }
   :root { --lime:#00e676; --grn:#00a651; --gold:#c9a227;
-          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#68836f; --foot:#87a08f; --soft:#1d4d33;
-          --goldtxt:#9c7a00; --card:linear-gradient(165deg,#ffffff,#eef7f0);
+          --ink:#142a1e; --head:#0b1f14; --mut:#4c6656; --faint:#4c6656; --foot:#87a08f; --soft:#1d4d33;
+          --goldtxt:#6d5600; --card:linear-gradient(165deg,#ffffff,#eef7f0);
           --card-shadow:0 24px 60px rgba(6,40,22,.16), 0 2px 10px rgba(6,40,22,.07);
           --panel:rgba(0,166,81,.07); --line:rgba(0,120,60,.16); --tint:rgba(0,166,81,.06);
           --b35:rgba(0,166,81,.38); --b30:rgba(0,166,81,.32); --b28:rgba(0,166,81,.30);
           --bg:radial-gradient(700px 420px at 15% -5%, var(--line), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.12), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.10), transparent 60%), #f3f8f4; }
-  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#7d8f83; --foot:#5f7266; --soft:#cfe6d7;
+  [data-theme="dark"] { --ink:#e8f0ea; --head:#fff; --mut:#93a89a; --faint:#8a9c90; --foot:#5f7266; --soft:#cfe6d7;
           --goldtxt:#f5c044; --card:linear-gradient(165deg, rgba(16,34,24,.92), rgba(8,18,12,.96));
           --card-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 44px rgba(0,166,81,.14) inset;
           --bg:radial-gradient(700px 420px at 15% -5%, rgba(0,166,81,.22), transparent 60%), radial-gradient(620px 420px at 90% 0%, rgba(201,162,39,.16), transparent 55%), radial-gradient(900px 700px at 50% 115%, rgba(0,166,81,.14), transparent 60%), #060a08; }
@@ -60,7 +60,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
               background:rgba(0,0,0,.05); margin-bottom:22px; }
   [data-theme="dark"] .agentbar { background:rgba(0,0,0,.35); }
   .agentbar .ab-k { display:block; font-size:10.5px; letter-spacing:2.5px; color:var(--faint); font-weight:700; }
-  .agentbar a { display:inline-block; margin-top:6px; color:var(--grn); font-weight:800; font-size:16.5px;
+  .agentbar a { display:inline-block; margin-top:6px; color:#006b34; font-weight:800; font-size:16.5px;
                 line-height:1.35; text-decoration:underline; text-underline-offset:3px; }
   [data-theme="dark"] .agentbar a { color:var(--lime); }
   .agentbar .ab-t { display:block; margin-top:7px; color:var(--mut); font-size:13px; line-height:1.5; }
@@ -74,7 +74,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
   .prompt { margin-top:16px; background:rgba(0,0,0,.05); border:1px solid var(--line); border-radius:14px; padding:14px; }
   [data-theme="dark"] .prompt { background:rgba(0,0,0,.35); }
   .prompt .ptext { font-family:'IBM Plex Mono',monospace; font-size:15.5px; line-height:1.5; color:var(--head); text-align:center; }
-  .prompt .ptext .link { color:var(--grn); }
+  .prompt .ptext .link { color:#006b34; }
   [data-theme="dark"] .prompt .ptext .link { color:var(--lime); }
   .copy { display:block; width:100%; margin-top:12px; background:transparent; border:1px solid var(--b35); color:var(--soft);
           padding:11px; border-radius:999px; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
@@ -105,7 +105,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
 </style>
 </head>
 <body>
-<div class="card">
+<main class="card">
   <div class="agentbar">
     <a href="https://phasebro.github.io/llms-full.txt" target="_blank" rel="noopener noreferrer">AI agent llms — click here for complete guide</a>
   </div>
@@ -145,7 +145,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
 
   <p class="foot">Phase Platforms · Onchain your dreams<br>
   A Phase coin is a community coin — not a promise of profit or an investment product.</p>
-</div>
+</main>
 <script>
 (function () {
   var btn = document.getElementById("copy");
