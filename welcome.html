@@ -108,57 +108,6 @@ MCP server: https://phase-backend.onrender.com/mcp -->
   .proof h2 { font-size:22px; margin:8px 0 0; color:var(--head); font-weight:800; text-align:left; }
   .proof .plead { color:var(--mut); font-size:14px; line-height:1.55; margin:8px 0 0; }
   .proof .pnote { color:var(--faint); font-size:12px; line-height:1.5; margin:10px 0 0; }
-  /* 1. Before / after divider */
-  .ba { position:relative; height:250px; margin-top:16px; border-radius:18px; overflow:hidden; border:1px solid var(--b35); background:#040805; }
-  .ba-layer { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:18px 20px; }
-  .ba-after { background:linear-gradient(160deg,#0b2e1c,#04140a 70%); color:#e8f0ea; }
-  .ba-before { background:linear-gradient(165deg,#ffffff,#eef7f0); color:var(--ink); clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0); }
-  [data-theme="dark"] .ba-before { background:linear-gradient(165deg,#101a13,#0a120c); color:var(--ink); }
-  .ba-tag { position:absolute; top:10px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; font-weight:700; padding:4px 8px; border-radius:999px; }
-  .ba-after .ba-tag { right:10px; background:rgba(0,230,118,.18); color:#00e676; }
-  .ba-before .ba-tag { left:10px; background:rgba(0,0,0,.08); color:var(--mut); }
-  .ba-name { font-weight:800; font-size:19px; }
-  .ba-sub { font-size:13px; opacity:.85; margin-top:2px; }
-  .ba-rows { margin-top:12px; display:grid; gap:6px; font-size:13px; }
-  .ba-rows .r { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed rgba(127,127,127,.25); padding-bottom:5px; }
-  .ba-rows .r b { font-family:'IBM Plex Mono',monospace; }
-  .ba-div { position:absolute; top:0; bottom:0; left:var(--pos,50%); width:2px; margin-left:-1px; background:#00e676; box-shadow:0 0 12px rgba(0,230,118,.8); pointer-events:none; }
-  .ba-grip { position:absolute; top:50%; left:var(--pos,50%); transform:translate(-50%,-50%); width:38px; height:38px; border-radius:50%; background:#00e676; color:#04140a; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; box-shadow:0 4px 16px rgba(0,0,0,.35); pointer-events:none; }
-  .ba-range { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; }
-  .ba-range:focus-visible ~ .ba-div { outline:2px solid #fff; outline-offset:2px; }
-  /* 2. Exploded view — snapshot anatomy (no pinning: position:sticky
-     does not hold inside main.card's overflow:hidden, so the stage
-     sits in normal flow and the parts separate as it crosses the
-     viewport, then reassemble). */
-  .xview { position:relative; }
-  .xview-stage { position:relative; height:340px; margin-top:16px; border:1px solid var(--line); border-radius:18px; background:var(--panel); overflow:hidden; }
-  .xview-ghost { position:absolute; left:50%; top:50%; width:240px; height:210px; transform:translate(-50%,-50%); border:1px dashed var(--b35); border-radius:16px; opacity:calc(1 - var(--s,0)); pointer-events:none; }
-  .xpart { position:absolute; left:var(--lx); top:var(--ly); transform:translate(-50%,-50%) translate(calc(var(--dx)*var(--s,0)), calc(var(--dy)*var(--s,0))); background:var(--card); border:1px solid var(--b35); border-radius:14px; padding:10px 12px; text-align:center; min-width:96px; box-shadow:0 8px 24px rgba(6,40,22,.12); cursor:pointer; font-family:inherit; color:var(--ink); -webkit-appearance:none; appearance:none; }
-  .xpart .xl { display:block; font-size:9.5px; letter-spacing:2px; color:var(--faint); font-weight:700; }
-  .xpart .xv { display:block; margin-top:3px; font-weight:800; color:var(--head); font-size:15px; }
-  .xpart .xd { display:block; font-size:11px; color:var(--mut); margin-top:2px; }
-  .xpart:focus-visible { outline:3px solid var(--lime); outline-offset:2px; }
-  .xpart.active { box-shadow:0 0 0 2px var(--lime), 0 12px 30px rgba(6,40,22,.2); }
-  .xview-stage[data-active] .xpart:not(.active) { opacity:.55; }
-  .xp-coin { --lx:50%; --ly:36%; --dx:0px; --dy:-46px; min-width:0; width:88px; height:88px; border-radius:50%; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .xp-coin .xv { font-size:30px; }
-  .xp-chain { --lx:50%; --ly:64%; --dx:0px; --dy:48px; }
-  .xp-price { --lx:28%; --ly:76%; --dx:-70px; --dy:26px; }
-  .xp-supply { --lx:72%; --ly:76%; --dx:70px; --dy:26px; }
-  .xp-cred { --lx:74%; --ly:20%; --dx:56px; --dy:-14px; }
-  .xblocks i { display:inline-block; width:12px; height:12px; border:2px solid var(--grn); border-radius:3px; margin:0 2px; }
-  @media (max-width:560px) {
-    .xview-stage { height:300px; }
-    .xp-price { --dx:-46px; } .xp-supply { --dx:46px; } .xp-cred { --dx:40px; } .xp-chain { --dy:44px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .xview-stage { --s:1; }
-  }
-  /* 3. ASCII video */
-  .ascii-wrap { margin-top:16px; border-radius:18px; overflow:hidden; border:1px solid var(--b35); background:#040805; position:relative; }
-  .ascii-wrap canvas { display:block; width:100%; height:auto; }
-  .ascii-src { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
-  .ascii-wrap video.fallback { position:static; width:100%; opacity:1; display:block; max-height:480px; object-fit:cover; }
   /* 4. Image accordion — issuer paths */
   .acc { display:flex; gap:8px; margin-top:16px; min-height:210px; }
   .acc-panel { flex:1; text-align:left; border:1px solid var(--b35); border-radius:16px; padding:16px 12px; background:linear-gradient(160deg, rgba(0,166,81,.16), rgba(0,166,81,.04)); color:var(--ink); font-family:inherit; cursor:pointer; overflow:hidden; transition:flex-grow .45s cubic-bezier(.2,.8,.25,1); display:flex; flex-direction:column; justify-content:flex-end; min-width:0; -webkit-appearance:none; appearance:none; }
@@ -176,16 +125,6 @@ MCP server: https://phase-backend.onrender.com/mcp -->
     .acc-panel.open { flex-grow:1; }
   }
   @media (prefers-reduced-motion: reduce) { .acc-panel { transition:none; } }
-  /* 5. 3D parallax — layered 2D (precomputed depth map ruled impractical here) */
-  .px { position:relative; height:260px; margin-top:16px; border-radius:18px; overflow:hidden; border:1px solid var(--b35); background:#040805; }
-  .px img.px-base { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .px-layer { position:absolute; will-change:transform; }
-  .px-logo { left:8%; top:12%; width:74px; height:74px; filter:drop-shadow(0 0 16px rgba(0,230,118,.6)); }
-  .px-chip { background:rgba(4,8,5,.82); border:1px solid rgba(0,230,118,.5); color:#e8f0ea; border-radius:999px; padding:8px 12px; font-family:'IBM Plex Mono',monospace; font-size:12px; white-space:nowrap; }
-  .px-chip b { color:#00e676; }
-  .px-coin { right:10%; top:18%; }
-  .px-cap { left:10%; bottom:14%; }
-  @media (prefers-reduced-motion: reduce) { .px-layer, .px img.px-base { transform:none !important; } }
   @media (prefers-reduced-motion: reduce) { .card { animation:none; } }
 </style>
 </head>
@@ -228,65 +167,8 @@ MCP server: https://phase-backend.onrender.com/mcp -->
 
   </div>
 
-  <section class="proof" aria-labelledby="ba-h">
-    <div class="pk">Proof · Before / After</div>
-    <h2 id="ba-h">One business. Before — and onchain.</h2>
-    <p class="plead">Drag the divider. Anna and Lucio&rsquo;s Trattoria, Vaughan — a real business Phase sketched from a lookup. The sketch values come from the Phase model; the business sets its own price and cap.</p>
-    <div class="ba" id="ba">
-      <div class="ba-layer ba-after">
-        <span class="ba-tag">AFTER · ONCHAIN</span>
-        <div class="ba-name">Anna and Lucio&rsquo;s <span aria-hidden="true">Φ</span></div>
-        <div class="ba-sub">ANNA · sketch · own chain</div>
-        <div class="ba-rows">
-          <div class="r"><span>Price</span><b>$0.50</b></div>
-          <div class="r"><span>Supply</span><b>200,000</b></div>
-          <div class="r"><span>Market cap</span><b>$100,000</b></div>
-          <div class="r"><span>Kept by the business</span><b>95%</b></div>
-        </div>
-      </div>
-      <div class="ba-layer ba-before">
-        <span class="ba-tag">BEFORE</span>
-        <div class="ba-name">Anna and Lucio&rsquo;s Trattoria</div>
-        <div class="ba-sub">Italian trattoria · Vaughan</div>
-        <div class="ba-rows">
-          <div class="r"><span>Coin</span><b>none</b></div>
-          <div class="r"><span>Chain</span><b>none</b></div>
-          <div class="r"><span>Price</span><b>not set</b></div>
-          <div class="r"><span>Phase Cred</span><b>—</b></div>
-        </div>
-      </div>
-      <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare the business before and after minting its coin">
-      <div class="ba-div" aria-hidden="true"></div>
-      <div class="ba-grip" aria-hidden="true">&#8249; &#8250;</div>
-    </div>
-    <p class="pnote">Sketch from a Phase lookup — the numbers are the model&rsquo;s starting point, editable before anything is signed.</p>
-  </section>
 
-  <section class="proof xview" id="xview" aria-labelledby="xv-h">
-    <div class="pk">The snapshot, taken apart</div>
-    <h2 id="xv-h">Five parts. One coin.</h2>
-    <p class="plead">Scroll — the premade snapshot breaks into its labelled parts, then comes back together as the coin. Select any part to hold it up.</p>
-    <div class="xview-stage" id="xv-stage">
-      <div class="xview-ghost" aria-hidden="true"></div>
-      <button type="button" class="xpart xp-coin" data-part="coin"><span class="xl">COIN</span><span class="xv" aria-hidden="true">Φ</span><span class="xd">your coin</span></button>
-      <button type="button" class="xpart xp-chain" data-part="chain"><span class="xl">OWN CHAIN</span><span class="xv xblocks" aria-hidden="true"><i></i><i></i><i></i></span><span class="xd">sovereign</span></button>
-      <button type="button" class="xpart xp-price" data-part="price"><span class="xl">ISSUER PRICE</span><span class="xv">$0.50</span><span class="xd">set by you</span></button>
-      <button type="button" class="xpart xp-supply" data-part="supply"><span class="xl">SUPPLY</span><span class="xv">200,000</span><span class="xd">cap × 2</span></button>
-      <button type="button" class="xpart xp-cred" data-part="cred"><span class="xl">PHASE CRED</span><span class="xv">0–100</span><span class="xd">earned, not bought</span></button>
-    </div>
-    <p class="pnote">Sketch values from the Phase model. Reduced motion shows the diagram assembled with every part labelled.</p>
-  </section>
 
-  <section class="proof" aria-labelledby="ascii-h">
-    <div class="pk">The brand, in characters</div>
-    <h2 id="ascii-h">QFS, redrawn in text</h2>
-    <p class="plead">The same fifteen-second film, drawn one frame at a time in neon-green characters — because Phase itself is built from text. The real video is the fallback; reduced motion shows it instead.</p>
-    <div class="ascii-wrap" id="ascii-wrap">
-      <canvas id="ascii-canvas" aria-hidden="true"></canvas>
-      <video id="ascii-video" class="ascii-src" src="qfs-is-here.mp4" poster="qfs-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
-      <p class="sr-only">Decorative ASCII rendering of the Phase film: a person photographing mountains, drawn in green text characters.</p>
-    </div>
-  </section>
 
   <section class="proof" aria-labelledby="acc-h">
     <div class="pk">Three ways in</div>
@@ -312,18 +194,6 @@ MCP server: https://phase-backend.onrender.com/mcp -->
     <p class="pnote">Every path ends at the same place: sign the agreement, mint in minutes.</p>
   </section>
 
-  <section class="proof" aria-labelledby="px-h">
-    <div class="pk">In depth</div>
-    <h2 id="px-h">A flat photo, in 3D</h2>
-    <p class="plead">Move your cursor across the frame — the layers drift at different depths. Decorative only; nothing here carries information. Still on touch, still under reduced motion.</p>
-    <div class="px" id="px" aria-hidden="true">
-      <img class="px-base" src="qfs-poster.jpg" alt="">
-      <img class="px-layer px-logo" data-depth="18" src="logo.png" alt="">
-      <div class="px-layer px-chip px-coin" data-depth="34"><b>Φ</b> YOUR COIN · $0.50</div>
-      <div class="px-layer px-chip px-cap" data-depth="26">MKT CAP · <b id="px-cap">—</b></div>
-    </div>
-    <p class="sr-only">Decorative layered image: the Phase film poster with a floating Phi coin and market-cap chip that drift with the cursor.</p>
-  </section>
 
   <p class="foot">Phase Platforms · Onchain your dreams<br>
   A Phase coin is a community coin — not a promise of profit or an investment product.</p>
@@ -354,7 +224,6 @@ MCP server: https://phase-backend.onrender.com/mcp -->
       coins.forEach(function (c) { totalCap += parseFloat(c.priceUsd) * parseFloat(c.supply); });
       document.getElementById("lv-cap").textContent = money(totalCap);
       var pc = document.getElementById("phud-cap"); if (pc) { pc.textContent = money(totalCap); }
-      var pxc = document.getElementById("px-cap"); if (pxc) { pxc.textContent = money(totalCap); }
     })
     .catch(function () {});
 })();
@@ -497,113 +366,11 @@ MCP server: https://phase-backend.onrender.com/mcp -->
 })();
 </script>
 <script>
-/* Third-wave proof sections (2026-12-07): before/after divider, exploded
-   snapshot, ASCII video, issuer-path accordion, layered 2D parallax.
-   All five sit below the door and never touch the agent-first order.
-   Each effect is guarded — a failure in one never breaks the others. */
+/* Issuer-path accordion (2026-12-07): the only third-wave section kept,
+   per Jamie's call after the mobile screenshots — the before/after
+   divider, exploded snapshot, ASCII video and 3D parallax were removed
+   the same day. Sits below the door, never touches agent-first order. */
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
-
-  /* 1. Before / after — native range input drives a clip-path divider. */
-  try {
-    var ba = document.getElementById('ba'), range = document.getElementById('ba-range');
-    if (ba && range) {
-      var setPos = function (v) { ba.style.setProperty('--pos', v + '%'); };
-      range.addEventListener('input', function () { setPos(range.value); });
-      setPos(range.value);
-    }
-  } catch (e) {}
-
-  /* 2. Exploded view — as the stage crosses the viewport the parts
-     separate, then reassemble (s = sin(progress * PI)); reduced motion
-     shows the diagram statically separated with every part labelled
-     (CSS). No pinning: position:sticky does not hold inside
-     main.card's overflow:hidden. */
-  try {
-    var xv = document.getElementById('xview'), stage = document.getElementById('xv-stage');
-    if (xv && stage && !reduce) {
-      var ticking = false;
-      var update = function () {
-        ticking = false;
-        var r = stage.getBoundingClientRect(), vh = window.innerHeight;
-        var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-        stage.style.setProperty('--s', Math.sin(p * Math.PI).toFixed(3));
-      };
-      var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      update();
-    }
-    if (stage) {
-      var parts = stage.querySelectorAll('.xpart');
-      parts.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var was = btn.classList.contains('active');
-          parts.forEach(function (b) { b.classList.remove('active'); });
-          if (!was) { btn.classList.add('active'); stage.setAttribute('data-active', btn.getAttribute('data-part')); }
-          else { stage.removeAttribute('data-active'); }
-        });
-      });
-    }
-  } catch (e) {}
-
-  /* 3. ASCII video — the QFS film redrawn as neon-green characters,
-     one frame at a time (vanilla canvas, written from scratch).
-     The real video is the fallback; reduced motion shows it instead. */
-  try {
-    var wrap = document.getElementById('ascii-wrap'), cv = document.getElementById('ascii-canvas'),
-        vid = document.getElementById('ascii-video');
-    if (wrap && cv && vid) {
-      var fallback = function () {
-        if (cv) { cv.style.display = 'none'; }
-        vid.classList.remove('ascii-src'); vid.classList.add('fallback');
-        vid.setAttribute('controls', ''); vid.removeAttribute('tabindex');
-      };
-      if (reduce) { fallback(); }
-      else {
-        var ctx = cv.getContext('2d');
-        if (!ctx) { fallback(); }
-        else {
-          var COLS = 120, CELLW = 7, CELLH = 13, RAMP = ' .:-=+*#%@';
-          var off = document.createElement('canvas'); off.width = COLS; off.height = 48;
-          var octx = off.getContext('2d');
-          var started = false, timer = null;
-          var draw = function () {
-            if (vid.readyState < 2 || vid.videoWidth === 0) { return; }
-            var rows = Math.max(20, Math.round(COLS * (vid.videoHeight / vid.videoWidth) * (CELLW / CELLH)));
-            if (off.height !== rows) { off.height = rows; }
-            octx.drawImage(vid, 0, 0, COLS, rows);
-            var data = octx.getImageData(0, 0, COLS, rows).data;
-            cv.width = COLS * CELLW; cv.height = rows * CELLH;
-            ctx.fillStyle = '#040805'; ctx.fillRect(0, 0, cv.width, cv.height);
-            ctx.font = 'bold 11px "IBM Plex Mono", monospace';
-            for (var y = 0; y < rows; y++) {
-              for (var x = 0; x < COLS; x++) {
-                var o = (y * COLS + x) * 4;
-                var lum = (data[o] * 0.299 + data[o + 1] * 0.587 + data[o + 2] * 0.114) / 255;
-                if (lum < 0.04) { continue; }
-                var ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lum * RAMP.length))];
-                ctx.fillStyle = lum > 0.72
-                  ? 'rgba(201,162,39,' + (0.35 + 0.65 * lum).toFixed(2) + ')'
-                  : 'rgba(0,230,118,' + (0.25 + 0.75 * lum).toFixed(2) + ')';
-                ctx.fillText(ch, x * CELLW + 1, (y + 1) * CELLH - 2);
-              }
-            }
-          };
-          var start = function () {
-            if (started) { return; } started = true;
-            timer = setInterval(function () { if (!document.hidden) { draw(); } }, 90);
-          };
-          vid.addEventListener('playing', start);
-          vid.addEventListener('error', function () { clearInterval(timer); fallback(); });
-          setTimeout(function () { if (!started) { fallback(); } }, 3500);
-          if (vid.readyState >= 2) { start(); }
-        }
-      }
-    }
-  } catch (e) {}
-
   /* 4. Accordion — one issuer path open at a time. Click/tap/focus open;
      hover opens only on hover-capable pointers; leaving restores the
      sticky (clicked) panel. aria-expanded stays in sync. */
@@ -633,37 +400,6 @@ MCP server: https://phase-backend.onrender.com/mcp -->
     }
   } catch (e) {}
 
-  /* 5. 3D parallax — layered 2D: poster + floating layers drift at
-     different depths with the cursor (pointer:fine only; static on
-     touch and under reduced motion). A precomputed depth map was
-     impractical for the QFS poster without an offline depth model,
-     so this is the layered substitution — no live depth engine. */
-  try {
-    var px = document.getElementById('px');
-    if (px && finePointer && !reduce) {
-      var layers = px.querySelectorAll('[data-depth]');
-      var base = px.querySelector('.px-base');
-      var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-      var frame = function () {
-        cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
-        layers.forEach(function (l) {
-          var d = parseFloat(l.getAttribute('data-depth')) || 0;
-          l.style.transform = 'translate3d(' + (cx * d).toFixed(1) + 'px,' + (cy * d * 0.7).toFixed(1) + 'px,0)';
-        });
-        if (base) { base.style.transform = 'translate3d(' + (-cx * 6).toFixed(1) + 'px,' + (-cy * 4).toFixed(1) + 'px,0) scale(1.06)'; }
-        if (Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) { raf = requestAnimationFrame(frame); }
-        else { raf = null; }
-      };
-      var kick = function () { if (!raf) { raf = requestAnimationFrame(frame); } };
-      px.addEventListener('mousemove', function (ev) {
-        var r = px.getBoundingClientRect();
-        tx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
-        ty = ((ev.clientY - r.top) / r.height - 0.5) * 2;
-        kick();
-      });
-      px.addEventListener('mouseleave', function () { tx = 0; ty = 0; kick(); });
-    }
-  } catch (e) {}
 })();
 </script>
 </body>
