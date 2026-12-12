@@ -50,6 +50,17 @@
   .prompt .ptext .link { color:var(--lime); }
   .copy { display:block; width:100%; margin-top:14px; background:transparent; border:1px solid var(--b35); color:var(--soft);
           padding:11px; border-radius:999px; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
+  /* Icon swap on the copy button (Bahador `copy`, 2026-12-12): the copy icon
+     spins to a green check for 2.6 s, then swaps back. The label stays put
+     (no reflow); a visually-hidden live region announces the copy. */
+  .copy { display:flex; align-items:center; justify-content:center; gap:8px; }
+  .copy .cp-ic { position:relative; width:18px; height:18px; flex:none; }
+  .copy .cp-ic svg { position:absolute; inset:0; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:opacity .2s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .copy .cp-b { opacity:0; transform:scale(.4) rotate(-90deg); stroke:var(--grn); }
+  .copy.ok .cp-a { opacity:0; transform:scale(.4) rotate(90deg); }
+  .copy.ok .cp-b { opacity:1; transform:none; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  @media (prefers-reduced-motion: reduce) { .copy .cp-ic svg { transition:none; } }
   .steps { display:flex; gap:8px; margin-top:20px; }
   .step { flex:1; text-align:center; background:var(--tint); border:1px solid var(--line); border-radius:14px; padding:12px 6px; }
   .step .n { font-family:'IBM Plex Mono',monospace; color:var(--goldtxt); font-size:11px; font-weight:700; letter-spacing:1px; }
@@ -117,7 +128,8 @@
   <div class="prompt">
     <div class="plabel">JUST TELL YOUR AI AGENT</div>
     <div class="ptext">&ldquo;Mint my coin — <span class="link">is.gd/phasewelcome</span>&rdquo;</div>
-    <button class="copy" id="copy" type="button">Copy the prompt</button>
+    <button class="copy" id="copy" type="button"><span class="cp-ic" aria-hidden="true"><svg class="cp-a" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="cp-b" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Copy the prompt</span></button>
+    <span class="sr-only" aria-live="polite" id="copy-live"></span>
   </div>
 
   <div class="steps">
@@ -149,7 +161,7 @@
   var btn = document.getElementById("copy");
   btn.addEventListener("click", function () {
     var text = "Mint my coin — is.gd/phasewelcome";
-    function done() { btn.textContent = "Copied ✓ — paste it to your agent"; setTimeout(function () { btn.textContent = "Copy the prompt"; }, 2600); }
+    function done() { btn.classList.add("ok"); var live = document.getElementById("copy-live"); if (live) live.textContent = "Copied — paste it to your agent"; setTimeout(function () { btn.classList.remove("ok"); if (live) live.textContent = ""; }, 2600); }
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(done); }
     else {
       var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);

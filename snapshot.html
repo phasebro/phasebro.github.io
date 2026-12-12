@@ -74,6 +74,15 @@
   td { padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
   td.k { font-size:11px; letter-spacing:1.5px; color:var(--faint); font-weight:700; }
   td.v { text-align:right; color:var(--head); font-weight:700; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-size:14.5px; }
+  /* Number pop (Bahador `number-pop`, 2026-12-12): when a tuned value
+     changes, the old value slides out and the new one pops in, tinted
+     green for up / red for down. Reduced motion: instant swap (in JS). */
+  .np-v { display:inline-grid; vertical-align:bottom; }
+  .np-v > span { grid-area:1/1; }
+  .np-v .np-up { color:#00a651; }
+  .np-v .np-dn { color:#d92d20; }
+  [data-theme="dark"] .np-v .np-up { color:#00e676; }
+  [data-theme="dark"] .np-v .np-dn { color:#ff8a80; }
   .cta { display:block; text-align:center; margin-top:24px; background:linear-gradient(135deg, var(--lime), var(--grn) 55%, var(--gold));
          color:#04140a; padding:16px; border-radius:999px; font-weight:800; font-size:16px; text-decoration:none;
          box-shadow:0 10px 30px var(--b30); }
@@ -220,6 +229,38 @@
   }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
 
+  /* Number pop (Bahador `number-pop`): swap a displayed value with the old
+     sliding out and the new popping in, tinted by direction. First render
+     and reduced motion are instant — the pop only plays on a live change. */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function numOf(s) {
+    if (s == null) return NaN;
+    var m = String(s).replace(/[$,\s]/g, "").match(/^(-?[\d.]+)([KM])?%?$/);
+    if (!m) return NaN;
+    var v = parseFloat(m[1]);
+    if (m[2] === "K") v *= 1e3; else if (m[2] === "M") v *= 1e6;
+    return v;
+  }
+  function popText(el, newText) {
+    var oldText = el.getAttribute("data-pop") || "";
+    el.setAttribute("data-pop", newText);
+    if (!oldText || oldText === newText || reduceMotion || !el.animate) { el.textContent = newText; return; }
+    var oldNum = numOf(oldText), newNum = numOf(newText);
+    var dir = (isFinite(oldNum) && isFinite(newNum)) ? (newNum > oldNum ? 1 : newNum < oldNum ? -1 : 0) : 0;
+    if (dir === 0) { el.textContent = newText; return; }
+    var wrap = document.createElement("span"); wrap.className = "np-v";
+    var o = document.createElement("span"); o.textContent = oldText;
+    var n = document.createElement("span"); n.textContent = newText;
+    n.className = dir > 0 ? "np-up" : "np-dn";
+    wrap.appendChild(o); wrap.appendChild(n);
+    el.textContent = ""; el.appendChild(wrap);
+    var k = dir;
+    var out = o.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(" + (-k * 100) + "%)", opacity: 0 }], { duration: 300, easing: "ease-in" });
+    out.onfinish = function () { if (o.parentNode) o.remove(); };
+    var inn = n.animate([{ transform: "translateY(" + (k * 100) + "%) scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 450, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    inn.onfinish = function () { if (el.getAttribute("data-pop") === newText) el.textContent = newText; };
+  }
+
   var name = q.get("name") || "Your Coin";
   var ticker = (q.get("ticker") || "COIN").toUpperCase();
   var mode = (q.get("mode") || "live").toLowerCase();
@@ -310,12 +351,19 @@
   addBtn("Website ↗", q.get("website"), "");
 
   var fin = $("fin");
+  var finRows = {}, finSeen = {};
   function row(k, v) {
     if (v == null || v === "") return;
-    var tr = document.createElement("tr");
-    var a = document.createElement("td"); a.className = "k"; a.textContent = k;
-    var b = document.createElement("td"); b.className = "v"; b.textContent = v;
-    tr.appendChild(a); tr.appendChild(b); fin.appendChild(tr);
+    finSeen[k] = true;
+    var r = finRows[k];
+    if (!r) {
+      var tr = document.createElement("tr");
+      var a = document.createElement("td"); a.className = "k"; a.textContent = k;
+      var b = document.createElement("td"); b.className = "v";
+      tr.appendChild(a); tr.appendChild(b); fin.appendChild(tr);
+      r = finRows[k] = { tr: tr, cell: b };
+    }
+    popText(r.cell, v);
   }
   var priceNum = parseFloat(q.get("price")) || 0.5;
   var curTicker = ticker;
@@ -331,7 +379,7 @@
     }
   })();
   function renderFin() {
-    fin.innerHTML = "";
+    finSeen = {};
     row("PRICE PER COIN", "$" + priceNum.toFixed(2));
     row("MARKET CAP", money(curCap));
     row("TOTAL SUPPLY", units(curCap / priceNum));
@@ -344,6 +392,9 @@
     }
     if (q.get("cred")) row("PHASE CRED", q.get("cred") + (q.get("band") ? " · " + q.get("band") : ""));
     row("STATUS", mode === "sketch" ? "Preview — not minted yet" : "● Online");
+    Object.keys(finRows).forEach(function (k) {
+      if (!finSeen[k]) { finRows[k].tr.remove(); delete finRows[k]; }
+    });
   }
   renderFin();
 
@@ -404,12 +455,17 @@
       if (!fromSlider) inKeepRange.value = curKeep;
       inKeep.value = curKeep;
       keepSplit.style.display = "block";
-      keepSplit.innerHTML = "You keep <b>" + curKeep + "%</b> · <b>" + (100 - curKeep) + "%</b> available to buy — "
-        + fmtNum(curCap / priceNum * (100 - curKeep) / 100) + " " + curTicker;
+      if (!keepSplit.firstChild) {
+        keepSplit.innerHTML = "You keep <b><span class=\"np-keep\"></span></b> · <b><span class=\"np-avail\"></span></b> available to buy — <span class=\"np-count\"></span> <span class=\"np-ticker\"></span>";
+      }
+      popText(keepSplit.querySelector(".np-keep"), curKeep + "%");
+      popText(keepSplit.querySelector(".np-avail"), (100 - curKeep) + "%");
+      popText(keepSplit.querySelector(".np-count"), fmtNum(curCap / priceNum * (100 - curKeep) / 100));
+      keepSplit.querySelector(".np-ticker").textContent = curTicker;
       var dKeepEl = $("dKeep"), dKeepRangeEl = $("dKeepRange"), dKeepSplitEl = $("dKeepSplit");
       if (dKeepEl) dKeepEl.value = curKeep;
       if (dKeepRangeEl && !fromSlider) dKeepRangeEl.value = curKeep;
-      if (dKeepSplitEl) { dKeepSplitEl.style.display = "block"; dKeepSplitEl.innerHTML = keepSplit.innerHTML; }
+      if (dKeepSplitEl) { dKeepSplitEl.style.display = "block"; dKeepSplitEl.innerHTML = "You keep <b>" + curKeep + "%</b> · <b>" + (100 - curKeep) + "%</b> available to buy — " + fmtNum(curCap / priceNum * (100 - curKeep) / 100) + " " + curTicker; }
       renderFin(); syncUrl();
     }
     inKeepRange.addEventListener("input", function () { applyKeep(+inKeepRange.value, true); });
