@@ -100,8 +100,16 @@
   .suggest { font-size:13px; color:var(--mut); margin-top:8px; line-height:1.5; }
   .suggest button { margin-left:8px; background:transparent; border:1px solid var(--b30); color:var(--soft);
                     border-radius:999px; padding:4px 12px; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer; }
-  .doc { display:flex; align-items:center; gap:10px; padding:9px 11px; border:1px solid var(--line); border-radius:12px; margin-top:8px; cursor:pointer; font-size:14px; color:var(--ink); }
-  .doc input { width:17px; height:17px; accent-color:var(--grn); flex:0 0 auto; }
+  .doc { display:flex; align-items:center; gap:10px; padding:9px 11px; border:1px solid var(--line); border-radius:12px; margin-top:8px; cursor:pointer; font-size:14px; color:var(--ink); position:relative; }
+  .doc input { position:absolute; opacity:0; pointer-events:none; width:22px; height:22px; margin:0; }
+  /* Checkbox check (Bahador `checkbox`, 2026-12-12): the box fills green, then the check draws itself in. Native input stays focusable; the box is decoration only. */
+  .doc .ph-cb-b { width:22px; height:22px; border-radius:6px; border:1.5px solid rgba(0,230,118,.45); display:grid; place-items:center; flex:0 0 auto; transition:background .2s ease, border-color .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .doc .ph-cb-b svg { width:14px; height:14px; fill:none; stroke:#04140a; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:16; stroke-dashoffset:16; transition:stroke-dashoffset .35s ease .05s; }
+  .doc input:checked + .ph-cb-b { background:#00e676; border-color:#00e676; transform:scale(1.08); }
+  .doc input:checked + .ph-cb-b svg { stroke-dashoffset:0; }
+  .doc:hover input:not(:checked) + .ph-cb-b svg, .doc input:focus-visible + .ph-cb-b svg { stroke-dashoffset:6; opacity:.45; }
+  .doc input:focus-visible + .ph-cb-b { outline:2px solid #00e676; outline-offset:2px; }
+  .doc:active .ph-cb-b { transform:scale(.9); }
   .doc .pts { margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--goldtxt); font-weight:700; white-space:nowrap; }
   .credpot { margin-top:12px; font-size:13.5px; color:var(--mut); line-height:1.55; }
   .credpot b { color:var(--head); }
@@ -109,7 +117,7 @@
   #dreamPanel .tin { font-family:'Outfit',sans-serif; }
   #dreamPanel .tin.num { font-family:'IBM Plex Mono',monospace; }
   .doc .later { margin-left:8px; font-size:11.5px; color:var(--faint); white-space:nowrap; }
-  @media (prefers-reduced-motion: reduce) { .coin, .card { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .coin, .card { animation:none; } .doc .ph-cb-b, .doc .ph-cb-b svg { transition:none; } }
 </style>
 <style>
 /* PHASE GLOSS — prototype theme layer (additive overrides only, 2026-11-24) */
@@ -523,8 +531,10 @@
       var lab = document.createElement("label"); lab.className = "doc";
       var cb = document.createElement("input");
       cb.type = "checkbox"; cb.checked = preDocs.indexOf(d.id) >= 0;
+      var bx = document.createElement("span"); bx.className = "ph-cb-b"; bx.setAttribute("aria-hidden", "true");
+      bx.innerHTML = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>';
       var sp = document.createElement("span"); sp.textContent = d.label;
-      lab.appendChild(cb); lab.appendChild(sp);
+      lab.appendChild(cb); lab.appendChild(bx); lab.appendChild(sp);
       if (d.pts) {
         var pt = document.createElement("span"); pt.className = "pts";
         pt.textContent = "+" + d.pts + " Cred"; lab.appendChild(pt);
@@ -641,9 +651,11 @@
         var lab = document.createElement("label"); lab.className = "doc";
         var cb = document.createElement("input"); cb.type = "checkbox";
         cb.checked = !!(target && target.el && target.el.checked);
+        var bx = document.createElement("span"); bx.className = "ph-cb-b"; bx.setAttribute("aria-hidden", "true");
+        bx.innerHTML = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>';
         var sp = document.createElement("span"); sp.textContent = dd.label;
         var pt = document.createElement("span"); pt.className = "pts"; pt.textContent = "+" + dd.pts + " Cred";
-        lab.appendChild(cb); lab.appendChild(sp); lab.appendChild(pt);
+        lab.appendChild(cb); lab.appendChild(bx); lab.appendChild(sp); lab.appendChild(pt);
         dDocList.appendChild(lab);
         cb.addEventListener("change", function () {
           if (target && target.el) {

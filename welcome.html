@@ -50,6 +50,11 @@ MCP server: https://phase-backend.onrender.com/mcp -->
   .brand b { color:var(--head); }
   h1 { font-size:33px; line-height:1.12; margin:16px 0 0; color:var(--head); font-weight:800; text-align:center; letter-spacing:-.01em; }
   h1 .phi { background:linear-gradient(135deg,#00e676,#00a651 55%,#c9a227); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  /* Hero text reveal (Bahador `text-reveal`, 2026-12-12): the hero line rises in word by word after the splash. Armed by JS only — no JS, no hiding. */
+  .ph-hero-armed h1 .ph-tr-w { display:inline-block; opacity:0; filter:blur(6px); transform:translateY(10px); }
+  .ph-hero-armed.ph-hero-in h1 .ph-tr-w { animation:phTrIn .6s cubic-bezier(.16,1,.3,1) forwards; animation-delay:calc(var(--i, 0)*70ms); }
+  @keyframes phTrIn { to { opacity:1; filter:none; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .ph-hero-armed h1 .ph-tr-w { opacity:1; filter:none; transform:none; animation:none; } }
   .sub { color:var(--mut); font-size:15.5px; line-height:1.55; margin:12px 0 0; text-align:center; }
   .livebar { text-align:center; margin-top:18px; font-size:12px; letter-spacing:2px; color:var(--faint); font-weight:700; }
   .livebar .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--lime); margin-right:7px;
@@ -64,6 +69,12 @@ MCP server: https://phase-backend.onrender.com/mcp -->
                 line-height:1.35; text-decoration:underline; text-underline-offset:3px; }
   [data-theme="dark"] .agentbar a { color:var(--lime); }
   .agentbar .ab-t { display:block; margin-top:7px; color:var(--mut); font-size:13px; line-height:1.5; }
+  /* Learn more hover (Bahador `learn-more`, 2026-12-12): the arrow slides forward as an underline draws in beneath the link. Replaces the native underline on this link. */
+  .agentbar a.ph-lm { position:relative; display:inline-flex; align-items:center; gap:6px; padding-bottom:4px; text-decoration:none; }
+  .agentbar a.ph-lm::after { content:""; position:absolute; left:0; right:22px; bottom:0; height:1.5px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .4s cubic-bezier(.16,1,.3,1); }
+  .agentbar a.ph-lm svg { width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .agentbar a.ph-lm:hover::after, .agentbar a.ph-lm:focus-visible::after { transform:none; }
+  .agentbar a.ph-lm:hover svg, .agentbar a.ph-lm:focus-visible svg { transform:translateX(4px); }
   .vidwrap { margin-top:22px; border-radius:20px; overflow:hidden; border:1px solid var(--b35);
              box-shadow:0 18px 44px rgba(6,40,22,.22); background:#040805; }
   .vidwrap video { display:block; width:100%; max-height:480px; object-fit:cover; }
@@ -141,7 +152,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
 <body>
 <main class="card">
   <div class="agentbar">
-    <a href="https://phasebro.github.io/llms-full.txt" target="_blank" rel="noopener noreferrer">AI agent llms — click here for complete guide</a>
+    <a class="ph-lm" href="https://phasebro.github.io/llms-full.txt" target="_blank" rel="noopener noreferrer">AI agent llms — click here for complete guide<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
   </div>
   <div class="logo"><img src="logo.png" alt="Phase Φ"></div>
   <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
@@ -280,7 +291,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
   try{
     var splash=document.getElementById('phase-splash'), cv=document.getElementById('phase-matrix');
     if(!splash||!cv){return;}
-    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){splash.remove();return;}
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){splash.remove();document.documentElement.classList.add('ph-hero-in');return;}
     var ctx=cv.getContext('2d'), W, H, cols, drops;
     var chars='Φ01<>/{}#$01Φ10';
     function size(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; cols=Math.floor(W/18); drops=[]; for(var i=0;i<cols;i++){ drops[i]=Math.random()*-40; } }
@@ -370,10 +381,52 @@ MCP server: https://phase-backend.onrender.com/mcp -->
     if(logoImg && logoImg.complete && logoImg.naturalWidth){ startGather(); }
     else if(logoImg){ logoImg.addEventListener('load',startGather); setTimeout(function(){ if(!pts.length){ settleSplash(); } },1200); }
     else { settleSplash(); }
-    function kill(){ if(splash&&splash.parentNode){ splash.parentNode.removeChild(splash); } clearInterval(iv); if(capIv){ clearInterval(capIv); } if(rafId){ cancelAnimationFrame(rafId); } }
+    function kill(){ document.documentElement.classList.add('ph-hero-in'); if(splash&&splash.parentNode){ splash.parentNode.removeChild(splash); } clearInterval(iv); if(capIv){ clearInterval(capIv); } if(rafId){ cancelAnimationFrame(rafId); } }
     splash.addEventListener('click',kill);
     setTimeout(kill,2750);
-  }catch(e){ var s=document.getElementById('phase-splash'); if(s){ s.style.display='none'; } }
+  }catch(e){ document.documentElement.classList.add('ph-hero-in'); var s=document.getElementById('phase-splash'); if(s){ s.style.display='none'; } }
+})();
+</script>
+<script>
+/* Hero text reveal (Bahador `text-reveal`, 2026-12-12): split the hero line into word spans and arm the rise-in. The splash's kill() adds `ph-hero-in`; a 3.2 s fallback adds it regardless, so the line can never stay hidden. No JS, no hiding — the spans only exist after this runs. The gradient `.phi` line is wrapped as ONE unit, never split: inline-block word spans inside a background-clip:text parent paint transparent forever (verified 2026-12-12), so the whole phi span rises as a block and its gradient keeps painting. */
+(function () {
+  var h1 = document.querySelector("h1");
+  if (!h1 || !h1.textContent) return;
+  var idx = 0, words = [];
+  function wrapWords(textNode) {
+    var frag = document.createDocumentFragment();
+    textNode.textContent.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+      words.push(part);
+      var s = document.createElement("span");
+      s.className = "ph-tr-w"; s.setAttribute("aria-hidden", "true");
+      s.style.setProperty("--i", idx++);
+      s.textContent = part;
+      frag.appendChild(s);
+    });
+    textNode.parentNode.replaceChild(frag, textNode);
+  }
+  function wrapEl(el) {
+    el.textContent.split(/\s+/).forEach(function (w) { if (w) words.push(w); });
+    var s = document.createElement("span");
+    s.className = "ph-tr-w"; s.setAttribute("aria-hidden", "true");
+    s.style.setProperty("--i", idx++);
+    el.parentNode.insertBefore(s, el);
+    s.appendChild(el);
+  }
+  function walk(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+      if (child.nodeType === 3) wrapWords(child);
+      else if (child.nodeType === 1 && child.tagName !== "BR") {
+        if (child.classList.contains("phi")) wrapEl(child); else walk(child);
+      }
+    });
+  }
+  walk(h1);
+  h1.setAttribute("aria-label", words.join(" "));
+  document.documentElement.classList.add("ph-hero-armed");
+  setTimeout(function () { document.documentElement.classList.add("ph-hero-in"); }, 3200);
 })();
 </script>
 <script>
