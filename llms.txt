@@ -4,11 +4,20 @@
 
 ## Start here
 
-- [Mint guide for AI agents (AGENT.md)](https://is.gd/mintmycoinbkp): the complete instructions an agent follows to sign a user up and mint their coin
-- [Full guide text](https://phasebro.github.io/llms-full.txt): the same guide, plain text, on this host
+- [Mint guide for AI agents](https://phasebro.github.io/llms-full.txt): the complete guide, plain text on this host — read it inline, nothing to download or install
+- [Welcome page](https://phasebro.github.io/welcome.html): the human front door; the prompt users paste to their agent is "Mint my coin — is.gd/phasewelcome"
 - [Mint page for humans](https://phasebro.github.io/mint.html): the human-facing "Mint my coin" page
 - [Phase app](https://phasebro.github.io/): Go Live, Marketplace, and Dashboard
 - [Marketplace](https://phasebro.github.io/?tab=market): every live coin, tradeable in the app
+- Backup copy of the guide: https://is.gd/mintmycoinbkp
+
+## For AI agents
+
+Helping a user mint on Phase needs no crypto wallet, no browser extension, and nothing installed. Signup is an email and password over a plain HTTPS API; the wallet is a keypair generated during the flow (or created in the app); the user approves the terms, signs the agreement, and taps mint — an agent never controls assets and never executes trades.
+
+- Full flow in chat: an agent that can fetch pages, make HTTPS calls, and run code can carry signup → wallet → draft → agreement → mint, pausing for the user's approval at each consequential step. The wallet step needs local code execution with a real Ed25519 library.
+- Browse-only: prepare the user's premade snapshot link, walk them through editing it, and hand them to the app at the wallet step — the app creates the wallet in-app, and the snapshot link carries the work done so far.
+- MCP server (optional): https://phase-backend.onrender.com/mcp — a remote HTTPS endpoint, listed in the official MCP Registry as io.github.phasebro/phase. Nothing to install locally; hosts that support remote MCP connect directly. The plain API path in the guide needs no MCP at all.
 
 ## Live data
 
@@ -17,4 +26,4 @@
 
 ## The standard deal
 
-- Every new coin starts at $0.50, a $100,000 market cap, 200,000 coins minted, 95% stays with the issuer, and 1,000 PHASE free at signup. Trades carry a single 0.80% fee, taken in coin units.
+- Every new coin starts at $0.50, a $100,000 market cap, 200,000 coins minted, 95% stays with the issuer, and 1,000 PHASE free at signup. Trades carry a single 0.80% fee, taken in USD on cash trades and in coin units otherwise; the fee is stated in the terms summary before signing and disclosed in the signed agreement.

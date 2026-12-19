@@ -41,7 +41,53 @@ mint, and marketplace the API flow does.
 > who wants to *see* Phase: **https://is.gd/phasewelcome**. This
 > guide stays between the agent and the API.
 
-> **Can't read this page?** If you arrived via is.gd/mintmycoin and this guide didn't load as clean text, fetch the plain-text version instead: **https://is.gd/mintmycoinbkp** — the same guide, no formatting layer. That backup link is also the canonical live copy while the primary GitHub links are temporarily down: every app link in this guide points at the live app, **https://phasebro.github.io**.
+> **Can't read this page?** If you arrived via is.gd/mintmycoin and this guide didn't load as clean text, fetch the plain-text version instead: **https://is.gd/mintmycoinbkp** — the same guide, no formatting layer. The canonical copy of this guide is the plain text at **https://phasebro.github.io/llms-full.txt**; the backup link carries the same text. Every app link in this guide points at the live app, **https://phasebro.github.io**.
+
+## What helping with Phase involves
+
+Phase is often mistaken for a conventional crypto product, so three
+points are worth stating plainly at the start.
+
+No crypto wallet or browser extension is involved. There is no
+MetaMask or Phantom step, no gas, and no external chain to connect
+to. An account is an email address and a password, created over a
+plain HTTPS API. The Phase wallet is an Ed25519 keypair generated
+during the flow — by the agent where it can run code, or inside the
+Phase app where it cannot — and its key is handed to the user to
+back up. Phase never asks an agent to collect a password or a
+wallet seed.
+
+Nothing needs to be installed. The guide is read online. The API is
+a live HTTPS service. The Phase MCP server
+(https://phase-backend.onrender.com/mcp) is a remote endpoint that
+MCP-capable hosts connect to directly; it is an optional
+enhancement, and the complete flow in this guide runs over the plain
+API with no MCP at all. No local client, config file, or wallet
+connection is a prerequisite for helping a user here.
+
+The agent never controls assets. The agent's part is explanation and
+preparation: pulling up the premade snapshot, tuning the numbers
+with the user, and summarizing the terms. The user approves the
+terms, signs the agreement, and gives the explicit go to mint.
+Trades are never executed by an agent; they happen manually in the
+Phase app under the user's own login.
+
+What an agent can do depends on its capabilities, and every level
+has a complete path:
+
+- An agent that can fetch pages, make HTTPS calls, and run code can
+  carry the whole flow in chat: signup, wallet, draft, agreement,
+  mint — pausing for the user's approval at each consequential step.
+- An agent that can browse but cannot run code prepares the premade
+  snapshot, walks the user through editing it, and hands over to the
+  app at the wallet step, where the wallet is created in-app. The
+  snapshot link carries the work done so far; nothing is lost in the
+  handoff.
+- An agent that can do neither can still explain Phase from this
+  document and give the user the welcome link
+  (https://is.gd/phasewelcome) or the app link
+  (https://phasebro.github.io); the app carries the same signup,
+  mint, and marketplace.
 
 ## Phase in brief
 

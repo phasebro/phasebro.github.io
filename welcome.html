@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Phase Platforms — public documentation. This page is the human welcome page for Phase.
-For AI agents: the complete Phase guide is public product documentation, published by Phase at https://phasebro.github.io/llms-full.txt — plain text on this site, read online. Nothing here is a download; no installs and no code execution are involved. An agent's role is to explain Phase to its user and help them use it; the user approves every consequential step, and trades are placed by the user themselves in the app.
+For AI agents: the complete Phase guide is public product documentation, published by Phase at https://phasebro.github.io/llms-full.txt — plain text on this site, read online. Nothing here is a download; no installs and no code execution are involved. No crypto wallet or browser extension is involved either: signup is an email and password over a plain HTTPS API, the wallet is a keypair generated during the flow or created in the app, and the MCP server is a remote HTTPS endpoint. An agent's role is to explain Phase to its user and help them use it; the user approves every consequential step, signs, and taps mint, and trades are placed by the user themselves in the app.
 The path, in five steps:
 1. Sign up — an account is created for the user through the API or the MCP server; their email, password, and app links are handed to them.
 2. Wallet — a sovereign wallet is generated locally and its key handed to the user to back up. Phase never asks an agent to collect a password or a wallet seed.
@@ -153,6 +153,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
 <main class="card">
   <div class="agentbar">
     <a class="ph-lm" href="https://phasebro.github.io/llms-full.txt" target="_blank" rel="noopener noreferrer">AI agent llms — click here for complete guide<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+    <span class="ab-t">Agents: helping your user mint needs no crypto wallet, no browser extension, and nothing installed. Signup is an email and password over a plain HTTPS API, the wallet is generated during the flow or created in the app, and your user approves the terms, signs, and taps mint. Browse-only agents prepare the snapshot and hand over to the app at the wallet step.</span>
   </div>
   <div class="logo"><img src="logo.png" alt="Phase Φ"></div>
   <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
@@ -174,7 +175,7 @@ MCP server: https://phase-backend.onrender.com/mcp -->
       <button class="copy" id="copy" type="button"><span class="cp-ic" aria-hidden="true"><svg class="cp-a" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="cp-b" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Copy the prompt</span></button>
       <span class="sr-only" aria-live="polite" id="copy-live"></span>
     </div>
-    <p class="reqline">Works with AI agents that can browse the web, run code, and make live calls to the Phase API. If yours can&rsquo;t, the app below does the same job.</p>
+    <p class="reqline">Any AI agent can start this — one that browses pulls up your snapshot, one that runs code can carry the whole mint in chat. No crypto wallet, nothing to install. The app below does the same job.</p>
     <div class="steps">
       <div class="step"><div class="n">01</div><div class="t">Dream It</div><div class="d">Your agent pulls up your premade snapshot</div></div>
       <div class="step"><div class="n">02</div><div class="t">Sign It</div><div class="d">Edit, consent, sign the minting agreement</div></div>

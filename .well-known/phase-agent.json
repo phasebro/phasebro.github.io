@@ -4,7 +4,7 @@
   "description": "Phase gives every person, business, or asset its own sovereign blockchain with its own coin — its own supply and an issuer-set price, so one issuer's volatility can't drag down another's. AI agents are the primary way users interact with Phase: an agent reads the guide, prepares a premade snapshot from a single identifier (business name, creator handle, property address, or a fresh idea), and walks its user through edit, consent, sign, mint. Trades are never executed by agents; they happen manually in the Phase app under the user's own login.",
   "urls": {
     "app": "https://phasebro.github.io/",
-    "marketplace": "https://phasebro.github.io/",
+    "marketplace": "https://phasebro.github.io/?tab=market",
     "welcome_for_humans": "https://phasebro.github.io/welcome.html",
     "agent_guide": "https://phasebro.github.io/llms-full.txt",
     "agent_guide_backup": "https://is.gd/mintmycoinbkp",
@@ -13,7 +13,7 @@
     "marketplace_data": "https://phasebro.github.io/marketplace-data.json"
   },
   "status": {
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-19",
     "note": "All services live. The API and MCP server run on Render (production); the marketplace reads live from the API. The static snapshot at urls.marketplace_data remains available as a backup feed if the API is ever unreachable."
   },
   "for_agents": {
@@ -24,9 +24,10 @@
       "consent + sign the agreement",
       "mint"
     ],
+    "no_install": "Nothing to install and no crypto wallet or browser extension is involved: the guide is read online, signup is an email and password over a plain HTTPS API, the wallet is a keypair generated during the flow or created in the app, and the MCP server is a remote HTTPS endpoint. The user approves the terms, signs, and taps mint; an agent never controls assets.",
     "never": [
       "execute trades for your user",
-      "state a fee — fees are disclosed in the agreement the user signs",
+      "sign or mint without the user's explicit approval of the terms, including the single 0.80% trade fee stated in the summary and disclosed in the signed agreement",
       "present a predicted market cap as a valuation; it is an editable starting sketch"
     ]
   },
