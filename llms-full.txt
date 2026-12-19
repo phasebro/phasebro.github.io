@@ -507,7 +507,7 @@ agent's voice; every field stays, and it stays this short):
 > Let's mint your coin — I just need the basics:
 >
 > 1. **Coin name** — your brand, business, or idea
-> 2. **Ticker** — 3–5 letters, or say "suggest one"
+> 2. **Ticker** — 2–10 characters, letters and numbers, or say "suggest one"
 > 3. **What's it for, in one line?** — your shop, your music, your community — or just "making people smile"
 > 4. **Your email** — for your Phase account (we'll email you a confirmation code; you also get 1,000 PHASE free)
 > 5. **A link that shows it's you** — website or social profile (optional)
@@ -571,6 +571,10 @@ finished by tapping, not typing.
   **Accept**, **Counter**, and **Decline**. The user's tap is their
   decision; the offers API then carries it out. Offers are never
   accepted, countered, or declined on the agent's own initiative.
+  That tap-and-settle is the whole of it: the agent presents the card
+  and records the user's decision, the API settles a swap the user
+  approved, and no trade is ever executed on the agent's initiative —
+  buying and selling stay manual in the app.
 - **Every milestone ends with the next taps.** After a milestone —
   minted, Cred item earned, offer answered — the reply closes with
   2–3 next actions as choices (**View dashboard**, **Boost my Cred**,
@@ -731,7 +735,12 @@ Content-Type: application/json
 → `201` with `{ token, phaseBalance, signupBonusGranted }`.
 The token is saved for the session. **The email + password are handed
 to the user** — it's their account. Credentials are not retained
-longer than needed.
+longer than needed. Generating is not collecting: the password is
+created for the user and handed to them, never asked from them. It
+passes through this conversation once — the same exposure the wallet
+key gets in step 2 — so the user is told to save it somewhere safe
+and that it can be reset anytime by email; where the host offers a
+secure-display surface, it is shown there instead of plain text.
 
 **Their web app links go in this message — once, right here.** The
 moment signup succeeds, both links are included, so the user always
@@ -1127,8 +1136,11 @@ How it is presented:
 - If the payload says `partial: true`, the user hears that some
   figures couldn't be loaded, rather than the view being presented
   as complete.
-- Everything is test-mode. Balances and prices are Phase test rails,
-  not real-money value — framed that way.
+- **List figures are not realized money.** Prices are issuer-set,
+  and dashboard balances show soft net worth — what a stake is
+  pictured at, not cash in hand — until Phase Cred and actual trades
+  make it real. The agreement, the mint, and the 0.80% trade fee are
+  real; pictured value is framed as pictured, never as earnings.
 - **The standing link closes every dashboard render**: "Open your
   dashboard anytime: https://phasebro.github.io/?tab=dashboard"
 
