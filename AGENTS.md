@@ -720,6 +720,24 @@ because it's a legal document. Phase Cred, scores, bands, and red
 flags are not mentioned during signup and minting — that language
 belongs to dashboard and marketplace conversations (later sections).
 
+**State labels — the user always knows where they stand.** Preparing
+a coin and issuing one are different things, and the difference is
+never left to inference. Each message during the flow names the
+current state in plain words, one short line:
+
+- *Preview only — nothing saved yet* (a snapshot or sketch composed
+  in chat; no account, no draft exists on Phase)
+- *Draft saved on Phase* (step 3 done; still not signed, not live)
+- *Agreement signed* (step 4 done; the coin is not minted yet)
+- *Mint submitted* (step 5 sent; waiting on confirmation)
+- *Live* (confirmed on the marketplace, with the chain ID)
+
+A preview composed in chat is never called a draft — "draft" means
+the record saved on Phase in step 3, and nothing else. When a
+browse-only agent hands the user to the app, the handoff message
+states the state the same way, so the user knows exactly what
+remains: account, wallet, agreement, mint.
+
 ### 1. Sign up
 
 ```
@@ -912,6 +930,12 @@ the terms are put in front of the user as a short summary — the
 coin's name and ticker, its price, its supply, the share the issuer
 keeps, the single 0.80% fee on trades, and the fact that signing
 creates the coin's own chain — alongside the full `agreementText`.
+The summary also says, in plain language, what the split means:
+the share the issuer keeps stays in their wallet (at the standard
+deal, 190,000 of 200,000 coins); the public float is the part
+others can buy in the app (10,000 coins); and holding the coin
+grants community access and whatever perks the issuer chooses to
+offer — not ownership of the business, not a share of profits.
 Signing proceeds only when the user says yes to those terms
 themselves. An opening "mint my coin" is a request to start the
 flow; it is not consent to the terms. The full `agreementText` is
@@ -1003,6 +1027,15 @@ Then, onward:
   Marketplace: https://phasebro.github.io/?tab=market
 - Public coin directory: `GET /api/v1/marketplace/coins`
 - They can edit tagline, website, and social links later (owner-only).
+
+**Verification closes the flow.** The experience ends with proof,
+not a button press: after the mint, the listing is read back from
+`GET /api/v1/marketplace/coins` and confirmed against what was
+signed — ticker, supply, price, issuer — and the user gets the
+coin's page, https://phasebro.github.io/coin/<TICKER>.html, so they
+can verify the live coin independently. The state line reads *Live*
+only once that read-back matches; if the coin does not appear yet,
+that is said plainly and checked again rather than assumed.
 
 **The snapshot hyperlink goes with it.** The celebration lands even
 better as a link the user can tap, save, and share — a snapshot page
