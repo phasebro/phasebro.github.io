@@ -1039,6 +1039,50 @@ It goes with the celebration — "Here's your coin:" plus the link. A
 business that has a PH1 preview coin gets the same link filled
 from that coin's marketplace listing.
 
+### 7. Ideas for using the new coin
+
+A mint lands best with a next step. Right after the celebration, the
+user is offered **three ideas for using their coin**, matched to what
+they minted and written with their coin's real name and ticker — so
+the coin reads as something they can use this week, not a trophy.
+The dashboard carries the same ideas as a card; in chat, they are
+simply part of the celebration message.
+
+The shape, for a trattoria whose coin is $ALTC:
+
+- **Loyalty rewards** — give 10 $ALTC to every table that posts a
+  photo of their meal on social media.
+- **Secret menu** — customers holding 50+ $ALTC can order a special
+  "Chef's Off-Menu Dessert."
+- **Community voting** — holders vote on whether next month's special
+  is Osso Buco or Branzino.
+
+The same pattern, by category:
+
+- **Restaurant / café** — loyalty drops for social posts; a secret
+  menu or off-menu item for holders; a vote on next month's special;
+  first table on a busy night reserved for holders.
+- **Creator** — holder-only Q&A or unreleased content; a vote on the
+  next video or post topic; a shoutout tier for top holders; merch
+  or ticket discounts for holders.
+- **Retail / shop** — holder discount days; early access to new
+  stock; a vote on what to restock; a few coins gifted with every
+  purchase over a set amount.
+- **Services / trades** — priority booking for holders; referral
+  rewards paid in coin; a vote on expanding the service area.
+- **Property** — holder open-house invites; a vote on shared-space
+  upgrades; a community fund moment when milestones hit.
+- **Vision / idea** — a founding-holder wall; a vote on the roadmap;
+  milestone drops when goals are reached.
+
+Three ideas is the right number — enough to spark, not a homework
+list. The offer that follows is help, not pressure: "Want help
+drafting the announcement post?" Ideas are always utility and
+community — loyalty, access, voting. They are never framed as
+returns, price movement, or a reason to buy: a Phase coin is a
+community coin, not a promise of profit or an investment product,
+and the ideas keep that line.
+
 ## Browse the marketplace (no account needed)
 
 Anyone — including AI agents — can see what's listed without signing up:
