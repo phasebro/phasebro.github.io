@@ -226,6 +226,16 @@
 (function () {
   var GOLD = document.documentElement.getAttribute("data-theme") === "dark" ? "#f5c044" : "#b8912a";
   var q = new URLSearchParams(location.search);
+  /* Agent-composed links sometimes use alias keys (mcap, url, ...) or omit
+     mode; normalize so the card renders the intended state, never "live"
+     for a preview. */
+  (function () {
+    var alias = { mcap: "cap", marketcap: "cap", marketCap: "cap", url: "website", site: "website", category: "cat" };
+    Object.keys(alias).forEach(function (k) { if (!q.get(alias[k]) && q.get(k)) q.set(alias[k], q.get(k)); });
+    var keep = q.get("keep");
+    if (keep && /^[0-9.]+$/.test(keep)) q.set("keep", keep + "%");
+    if (!q.get("mode") && (q.get("cap") || q.get("supply"))) q.set("mode", "sketch");
+  })();
   var $ = function (id) { return document.getElementById(id); };
   function txt(id, v) { if (v) $(id).textContent = v; }
   function trim(x) { return (Math.round(x * 10) / 10).toString(); }

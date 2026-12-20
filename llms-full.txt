@@ -258,6 +258,19 @@ these is enough:
 - a **coin, ticker or link they arrived from** — an outreach email, a
   marketplace coin, a snapshot link: the snapshot is already in it
 
+**The snapshot link, exactly.** A preview is shared as
+`https://phasebro.github.io/snapshot.html?<params>` with these exact
+parameter names (URL-encode every value): `name`, `ticker`,
+`mode=sketch` for a preview (`mode=live` only after a confirmed
+mint), `price`, `cap` (market cap, raw number), `supply` (raw
+number), `keep` (share retained, e.g. `95%`) or `float` (public
+float units), `tagline`, `website`, and `instagram` / `facebook` /
+`x` / `tiktok` / `youtube` profile URLs when known. Example:
+`snapshot.html?name=Anna%20and%20Lucio's%20Trattoria&ticker=ANNA&mode=sketch&price=0.5&cap=100000&supply=200000&keep=95%25&website=https%3A%2F%2Fannaandlucios.com`.
+The full parameter list is in the Celebrate step; these are the ones
+a preview needs, and `mode=sketch` is never omitted — without it a
+preview can read as live.
+
 **An identifier is usually already in context.** The user's message,
 the link that brought them here, their profile or bio, names mentioned
 earlier in the conversation — most "mint my coin" requests carry an
