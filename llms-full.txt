@@ -1110,8 +1110,9 @@ simply part of the celebration message.
 
 The shape, for a trattoria whose coin is $ALTC:
 
-- **Loyalty rewards** — give 10 $ALTC to every table that posts a
-  photo of their meal on social media.
+- **Loyalty rewards** — tables that hold 10+ $ALTC (bought from the
+  float or swapped in) get a free appetizer when they post a photo
+  of their meal.
 - **Secret menu** — customers holding 50+ $ALTC can order a special
   "Chef's Off-Menu Dessert."
 - **Community voting** — holders vote on whether next month's special
@@ -1119,21 +1120,27 @@ The shape, for a trattoria whose coin is $ALTC:
 
 The same pattern, by category:
 
-- **Restaurant / café** — loyalty drops for social posts; a secret
-  menu or off-menu item for holders; a vote on next month's special;
-  first table on a busy night reserved for holders.
+- **Restaurant / café** — a perk for holders who post their meal; a
+  secret menu or off-menu item for holders; a vote on next month's
+  special; first table on a busy night reserved for holders.
 - **Creator** — holder-only Q&A or unreleased content; a vote on the
   next video or post topic; a shoutout tier for top holders; merch
   or ticket discounts for holders.
 - **Retail / shop** — holder discount days; early access to new
-  stock; a vote on what to restock; a few coins gifted with every
-  purchase over a set amount.
-- **Services / trades** — priority booking for holders; referral
-  rewards paid in coin; a vote on expanding the service area.
+  stock; a vote on what to restock; a holder price on featured
+  items.
+- **Services / trades** — priority booking for holders; a holder
+  rate on call-outs; a vote on expanding the service area.
 - **Property** — holder open-house invites; a vote on shared-space
-  upgrades; a community fund moment when milestones hit.
+  upgrades; first look at new listings for holders.
 - **Vision / idea** — a founding-holder wall; a vote on the roadmap;
-  milestone drops when goals are reached.
+  holder-only progress updates when goals are reached.
+
+Every idea works with how coins move today: holders buy from the
+public float in the app or swap in peer-to-peer, and the issuer
+rewards holding — access, perks, votes. Issuer gifting (sending
+coins straight to a customer) is not a Phase feature yet, so ideas
+never promise it.
 
 Three ideas is the right number — enough to spark, not a homework
 list. The offer that follows is help, not pressure: "Want help
