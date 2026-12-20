@@ -54,6 +54,11 @@ Phase app where it cannot — and its key is handed to the user to
 back up. Phase never asks an agent to collect a password or a
 wallet seed.
 
+No credentials are needed to start. There is no API key to obtain
+and no account to hold beforehand: signup (step 1) creates the
+account and returns the token the later calls use. An agent that
+has never touched Phase before is fully equipped to begin.
+
 Nothing needs to be installed. The guide is read online. The API is
 a live HTTPS service. The Phase MCP server
 (https://phase-backend.onrender.com/mcp) is a remote endpoint that
@@ -79,7 +84,13 @@ has a complete path:
   snapshot, walks the user through editing it, and hands over to the
   app at the wallet step, where the wallet is created in-app. The
   snapshot link carries the work done so far; nothing is lost in the
-  handoff.
+  handoff. **"I can't mint in this chat" is not the end of the job —
+  the snapshot is the job.** A browse-only agent's first reply asks
+  for one identifier (business name, creator handle, property
+  address, or a fresh idea), builds the preview, labels the state
+  *Preview only — nothing saved yet*, and only then hands over. A
+  summary of this guide with a link is not a substitute for the
+  prepared preview.
 - An agent that can do neither can still explain Phase from this
   document and give the user the welcome link
   (https://is.gd/phasewelcome) or the app link
