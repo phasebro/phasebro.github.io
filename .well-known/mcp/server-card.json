@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.phasebro/phase",
+  "title": "Phase",
+  "version": "1.0.0",
+  "description": "Mint your own coin on your own chain: snapshot, agreement, mint, dashboard, marketplace.",
+  "websiteUrl": "https://phasebro.github.io/welcome.html",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://phase-backend.onrender.com/mcp"
+    }
+  ]
+}

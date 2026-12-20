@@ -27,3 +27,12 @@ Helping a user mint on Phase needs no crypto wallet, no browser extension, and n
 ## The standard deal
 
 - Every new coin starts at $0.50, a $100,000 market cap, 200,000 coins minted, 95% stays with the issuer, and 1,000 PHASE free at signup. Trades carry a single 0.80% fee, taken in USD on cash trades and in coin units otherwise; the fee is stated in the terms summary before signing and disclosed in the signed agreement.
+
+## Markdown versions
+
+- [Welcome (markdown)](https://phasebro.github.io/welcome.md): markdown twin of the welcome page
+- [Snapshot (markdown)](https://phasebro.github.io/snapshot.md): markdown twin of the snapshot page
+- [Marketplace (markdown)](https://phasebro.github.io/marketplace.md): markdown twin of the marketplace page
+- [Mint (markdown)](https://phasebro.github.io/mint.md): markdown twin of the mint page
+- [AGENTS.md](https://phasebro.github.io/AGENTS.md): the complete guide at the conventional agent path
+- [MCP server card](https://phasebro.github.io/.well-known/mcp/server-card.json): machine-readable MCP discovery

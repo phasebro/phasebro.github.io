@@ -1,0 +1,5 @@
+{
+  "serverCard": "https://phasebro.github.io/.well-known/mcp/server-card.json",
+  "aiCatalog": "https://phasebro.github.io/.well-known/ai-catalog.json",
+  "agentGuide": "https://phasebro.github.io/llms-full.txt"
+}

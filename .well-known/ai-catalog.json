@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {
+      "type": "application/mcp-server-card+json",
+      "url": "https://phasebro.github.io/.well-known/mcp/server-card.json"
+    }
+  ]
+}
