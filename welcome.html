@@ -77,6 +77,9 @@
   [data-theme="dark"] .prompt { background:rgba(0,0,0,.35); }
   .prompt .ptext { font-family:'IBM Plex Mono',monospace; font-size:15.5px; line-height:1.5; color:var(--head); text-align:center; }
   .prompt .ptext .link { color:#006b34; }
+  .promovid { margin:18px auto 4px; max-width:300px; }
+  .promovid video { width:100%; border-radius:16px; border:1px solid var(--line); display:block; background:#000; }
+  .promovid .vcap { margin-top:8px; font-size:13px; color:var(--muted,#666); text-align:center; }
   [data-theme="dark"] .prompt .ptext .link { color:var(--lime); }
   .copy { display:block; width:100%; margin-top:12px; background:transparent; border:1px solid var(--b35); color:var(--soft);
           padding:11px; border-radius:999px; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
@@ -168,6 +171,11 @@
       <span class="sr-only" aria-live="polite" id="copy-live"></span>
     </div>
     <p class="reqline">Any AI agent can start this — one that browses pulls up your snapshot, one that runs code can carry the whole mint in chat. No crypto wallet, nothing to install. The app below does the same job.</p>
+    <div class="promovid">
+      <video src="creator-promo.mp4" poster="creator-promo-poster.jpg" controls playsinline preload="metadata"></video>
+      <div class="vcap">Creators: your own coin, on your own chain — in one sentence to your agent.</div>
+    </div>
+
     <div class="steps">
       <div class="step"><div class="n">01</div><div class="t">Dream It</div><div class="d">Your agent pulls up your premade snapshot</div></div>
       <div class="step"><div class="n">02</div><div class="t">Sign It</div><div class="d">Edit, consent, sign the minting agreement</div></div>
