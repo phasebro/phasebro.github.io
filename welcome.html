@@ -186,12 +186,13 @@
   #phase-gate .gbtn.guide{background:#00e676;color:#04140a;border:1px solid #00e676;box-shadow:0 0 34px rgba(0,230,118,.35)}
   #phase-gate .gbtn.cont{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
   #phase-gate .gbtn:focus-visible{outline:3px solid #00e676;outline-offset:3px}
+  html.gate-on body{overflow:hidden}
 </style>
 <link rel="describedby" href="https://phasebro.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" href="https://phasebro.github.io/welcome.md">
 </head>
 <body>
-<div id="phase-gate" role="dialog" aria-label="Phase entry">
+<div id="phase-gate" role="dialog" aria-modal="true" aria-label="Phase entry">
   <div class="glogo"><img src="logo.png" alt="Phase Φ"></div>
   <div class="gbrand">PHASE</div>
   <p class="gsub">Your coin for your community.</p>
@@ -202,8 +203,18 @@
 (function(){
   try{ if(sessionStorage.getItem('phase-gate-passed')) return; }catch(e){}
   document.documentElement.classList.add('gate-on');
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!document.documentElement.classList.contains('gate-on')) return;
+    var main=document.querySelector('main.card');
+    if(main) main.inert=true;
+    document.querySelectorAll('video').forEach(function(v){ v.pause(); });
+  });
   document.getElementById('gate-continue').addEventListener('click',function(){
     document.documentElement.classList.remove('gate-on');
+    var main=document.querySelector('main.card');
+    if(main) main.inert=false;
+    var qfs=document.querySelector('.vidwrap video');
+    if(qfs){ qfs.muted=true; var pr=qfs.play(); if(pr) pr.catch(function(){}); }
     try{ sessionStorage.setItem('phase-gate-passed','1'); }catch(e){}
     window.scrollTo(0,0);
   });
@@ -215,7 +226,7 @@
   </div>
   <div class="phistage" id="phistage"><div class="logo"><img src="logo.png" alt="Phase Φ"></div></div>
   <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
-  <h1>One door.<br><span class="phi">For you — and your agent.</span></h1>
+  <h1>Your coin<br><span class="phi">for your community.</span></h1>
   <p class="sub">Phase gives every person, business and asset its own blockchain, its own coin, its own price. However you arrived — on your own, or through the AI agent working for you — start here.</p>
 
   <div class="livebar"><span class="dot"></span><b id="lv-cap">—</b>&nbsp;TOTAL MARKET CAP</div>
