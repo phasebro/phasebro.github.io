@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase — Your Startup's Coin Snapshot</title>
+<meta name="description" content="Plug in your startup, get your premade coin snapshot on Phase. Your startup, your chain, your price.">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04070a;color:#e8f5e9;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+#rain{position:fixed;inset:0;opacity:.16;pointer-events:none}
+.wrap{position:relative;max-width:640px;margin:0 auto;padding:48px 20px 80px}
+.logo{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 0 24px rgba(57,255,20,.45));mix-blend-mode:screen}
+h1{font-size:2rem;margin:18px 0 6px}h1 span{color:#39ff14}
+.sub{color:#9db8a4;line-height:1.55;margin:0 0 28px}
+.card{background:rgba(10,20,14,.82);border:1px solid rgba(57,255,20,.25);border-radius:18px;padding:22px;backdrop-filter:blur(6px)}
+label{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#8fd694;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(57,255,20,.3);background:#071009;color:#e8f5e9;font-size:1rem}
+input:focus,select:focus{outline:2px solid #39ff14;outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:14px;background:#39ff14;color:#04140a;font-size:1.05rem;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+#out{display:none;margin-top:22px}
+#out a.big{display:block;text-align:center;padding:16px;border-radius:14px;background:#0d2b12;border:1px solid #39ff14;color:#39ff14;font-weight:700;text-decoration:none;font-size:1.05rem}
+.copy{margin-top:12px;background:transparent;border:1px solid rgba(57,255,20,.4);color:#b9f6c0}
+.note{color:#8aa892;font-size:.9rem;line-height:1.55;margin-top:18px}
+.agent{margin-top:26px;padding:16px;border:1px dashed rgba(57,255,20,.35);border-radius:14px;color:#c9ecd0;line-height:1.55}
+.agent code{color:#39ff14}
+</style></head><body>
+<canvas id="rain"></canvas>
+<div class="wrap">
+<img class="logo" src="logo.png" alt="Phase">
+<h1>Your startup. <span>Your coin.</span></h1>
+<p class="sub">Plug in a few details and get your premade coin snapshot on Phase — your own sovereign chain, at a price you set. Preview only: nothing is minted until you approve and sign.</p>
+<div class="card">
+<label for="name">Startup name</label>
+<input id="name" placeholder="e.g. Plura AI" autocomplete="organization">
+<label for="site">Website</label>
+<input id="site" placeholder="e.g. plura.ai" inputmode="url">
+<label for="tag">One line — what does it do?</label>
+<input id="tag" placeholder="e.g. AI voice agents that book appointments">
+<div class="row">
+<div><label for="cap">Pictured market cap</label>
+<select id="cap">
+<option value="100000">$100K — starting sketch</option>
+<option value="1000000">$1M</option>
+<option value="3000000">$3M</option>
+<option value="10000000">$10M</option>
+<option value="25000000">$25M</option>
+<option value="50000000">$50M</option>
+</select></div>
+<div><label for="ticker">Ticker</label>
+<input id="ticker" placeholder="Auto" maxlength="8" style="text-transform:uppercase"></div>
+</div>
+<button id="go">Get my snapshot</button>
+<div id="out">
+<a class="big" id="snap" href="#" target="_blank" rel="noopener">Open your coin snapshot →</a>
+<button class="copy" id="copyLink">Copy snapshot link</button>
+<button class="copy" id="copyPrompt">Copy agent prompt</button>
+<p class="note" id="pictured"></p>
+</div>
+</div>
+<div class="agent">Prefer your AI agent? Tell it: <code id="prompt">Mint my coin — is.gd/phasewelcome</code><br>Complete guide for agents: <a href="llms-full.txt" style="color:#39ff14">phasebro.github.io/llms-full.txt</a></div>
+<p class="note">Holding a Phase coin means community access and perks — it is not ownership of the startup or a share of profits, and not a promise of profit. A 0.80% fee applies on trades. The pictured market cap is a sketch you edit, not a valuation.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+for(const k of["name","site","tag","ticker"])if(q.get(k))$(k).value=q.get(k);
+if(q.get("cap"))$("cap").value=q.get("cap");
+function ticker(n){return n.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)||"COIN"}
+let link="";
+$("go").onclick=()=>{
+ const name=$("name").value.trim();if(!name){$("name").focus();return}
+ const cap=+$("cap").value,t=($("ticker").value.trim()||ticker(name)).toUpperCase();
+ let site=$("site").value.trim();if(site&&!/^https?:\/\//.test(site))site="https://"+site;
+ const p=new URLSearchParams({name,ticker:t,mode:"sketch",price:0.5,cap,supply:cap*2,float:cap*2/20,keep:"95%",tagline:$("tag").value.trim()});
+ if(site)p.set("website",site);
+ link="https://phasebro.github.io/snapshot.html?"+p;
+ $("snap").href=link;$("out").style.display="block";
+ $("pictured").textContent=`We pictured ${name} at a $${cap.toLocaleString()} market cap — $${t}, 95% stays with you, 5% float others can buy. When you mint for real, you set your own market cap and vision; this sketch is just a starting point.`;
+ $("prompt").textContent=`Mint my coin for ${name} — is.gd/phasewelcome`;
+ $("out").scrollIntoView({behavior:"smooth"});
+};
+$("copyLink").onclick=()=>navigator.clipboard.writeText(link);
+$("copyPrompt").onclick=()=>navigator.clipboard.writeText($("prompt").textContent);
+const c=$("rain"),x=c.getContext("2d");let W,H,cols,drops;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}
+size();addEventListener("resize",size);
+setInterval(()=>{x.fillStyle="rgba(4,7,10,.12)";x.fillRect(0,0,W,H);x.fillStyle="#39ff14";x.font="16px monospace";
+for(let i=0;i<cols;i++){x.fillText("Φ01"[Math.floor(Math.random()*3)],i*18,drops[i]*18);drops[i]=drops[i]*18>H&&Math.random()>.976?0:drops[i]+1}},66);
+if(q.get("name"))$("go").click();
+</script></body></html>
