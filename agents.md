@@ -61,7 +61,7 @@ has never touched Phase before is fully equipped to begin.
 
 Nothing needs to be installed. The guide is read online. The API is
 a live HTTPS service. The Phase MCP server
-(https://phase-backend.onrender.com/mcp) is a remote endpoint that
+(https://phaseplatforms.pythonanywhere.com/mcp) is a remote endpoint that
 MCP-capable hosts connect to directly; it is an optional
 enhancement, and the complete flow in this guide runs over the plain
 API with no MCP at all. No local client, config file, or wallet
@@ -113,7 +113,7 @@ A coin is created on Phase through a plain HTTPS API — the Phase
 mobile app is not needed. The API is at:
 
 ```
-Base URL: https://phase-backend.onrender.com
+Base URL: https://phaseplatforms.pythonanywhere.com
 ```
 
 All responses are JSON. Authenticated requests carry:
@@ -159,7 +159,7 @@ One place for every destination in this guide. All of them live on
 | This guide, plain text on-site | https://phasebro.github.io/llms-full.txt | The full text of this guide, read inline, no download |
 | llms.txt — the short index of agent links | https://phasebro.github.io/llms.txt | The compact index of every agent link, instead of the full guide |
 | Agent manifest | https://phasebro.github.io/.well-known/phase-agent.json | Machine-readable discovery: what Phase is, the start-here guide, the MCP server, the standard deal |
-| Phase MCP server | https://phase-backend.onrender.com/mcp | A host connects Phase as an MCP server (see "Phase MCP — the complete reference") |
+| Phase MCP server | https://phaseplatforms.pythonanywhere.com/mcp | A host connects Phase as an MCP server (see "Phase MCP — the complete reference") |
 | The app | https://phasebro.github.io | The destination every link lands on; the one place trades execute |
 | Marketplace (page) | https://phasebro.github.io/marketplace.html | A shareable browse of every live coin |
 | Marketplace (in-app tab) | https://phasebro.github.io/?tab=market | The trading view, under the user's own login |
@@ -637,7 +637,7 @@ text flow simply runs.
 
 Everything about the Phase MCP server, in one place.
 
-- **Endpoint:** `POST https://phase-backend.onrender.com/mcp` —
+- **Endpoint:** `POST https://phaseplatforms.pythonanywhere.com/mcp` —
   Streamable HTTP, JSON-RPC 2.0. `initialize` negotiates protocol
   version 2025-03-26; the server identifies itself as **phase,
   version 1.0.0**. It is also listed in the official MCP Registry
