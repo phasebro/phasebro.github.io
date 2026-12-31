@@ -671,5 +671,67 @@
 </script>
 <!-- GoatCounter analytics -->
 <script data-goatcounter="https://phasebro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* Micro-interactions 2026-12-31 (Jamie): edge glow, stagger, squash &
+   stretch, arc paths, odometer, genie, icon-swap blur. Additive only. */
+#ph-edge{position:fixed;inset:0;z-index:99998;pointer-events:none;opacity:0;transition:opacity .6s ease;
+ box-shadow:inset 0 0 0 2px rgba(57,255,20,.55),inset 0 0 34px rgba(57,255,20,.45),inset 0 0 90px rgba(0,230,118,.28)}
+#ph-edge.on{opacity:1;animation:phEdgePulse 1.6s ease-in-out infinite}
+@keyframes phEdgePulse{0%,100%{filter:brightness(.75)}50%{filter:brightness(1.25)}}
+.gbtn,.cta,.btn2,.copy{transition:transform .28s cubic-bezier(.34,1.8,.64,1),box-shadow .2s ease}
+.gbtn:active,.cta:active,.btn2:active,.copy:active{transform:scale(.96,1.05)}
+html.gate-on #phase-gate .gbtn{animation:phFan .55s cubic-bezier(.2,.9,.3,1.2) both}
+html.gate-on #phase-gate .gbtn.guide{animation-delay:.12s}
+html.gate-on #phase-gate .gbtn.cont{animation-delay:.24s}
+@keyframes phFan{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.step{animation:phArc .7s cubic-bezier(.2,.8,.3,1) both}
+.step:nth-child(2){animation-delay:.12s}.step:nth-child(3){animation-delay:.24s}
+@keyframes phArc{0%{opacity:0;transform:translate(-34px,30px) rotate(-2deg)}
+ 55%{opacity:1;transform:translate(6px,-10px) rotate(.6deg)}100%{opacity:1;transform:none}}
+#phase-gate.ph-genie{transform-origin:50% 92%;animation:phGenie .45s cubic-bezier(.5,0,.8,.4) both}
+@keyframes phGenie{to{opacity:0;transform:scale(.06,.5) translateY(38vh);filter:blur(3px)}}
+.copy .cp-ic svg{transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1),filter .2s}
+.copy:not(.ok) .cp-b,.copy.ok .cp-a{filter:blur(3px)}
+#lv-cap .odo{display:inline-block;animation:phOdo .6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes phOdo{0%{transform:translateY(.7em);filter:blur(4px);opacity:0}
+ 60%{filter:blur(1px)}100%{transform:none;filter:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){
+ #ph-edge{display:none}.gbtn,.cta,.btn2,.copy{transition:none}
+ html.gate-on #phase-gate .gbtn,.step,#lv-cap .odo{animation:none}
+ #phase-gate.ph-genie{animation:none}}
+</style>
+<script>
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce) return;
+ var edge=document.createElement('div');edge.id='ph-edge';edge.setAttribute('aria-hidden','true');
+ document.body.appendChild(edge);
+ function glow(){edge.classList.toggle('on',!!document.getElementById('phase-splash')||document.documentElement.classList.contains('gate-on'));}
+ glow();var iv=setInterval(function(){glow();if(!document.getElementById('phase-splash')&&!document.documentElement.classList.contains('gate-on')){clearInterval(iv);edge.classList.remove('on');}},200);
+ setTimeout(function(){clearInterval(iv);edge.classList.remove('on');},9000);
+ /* Genie: gate card sucked toward Continue on dismiss (visual only;
+    the existing handler already ungated the page). */
+ var cont=document.getElementById('gate-continue'),gate=document.getElementById('phase-gate');
+ if(cont&&gate)cont.addEventListener('click',function(){
+   gate.style.display='flex';gate.classList.add('ph-genie');
+   setTimeout(function(){gate.style.display='';gate.classList.remove('ph-genie');},480);});
+ /* Odometer: roll the live market-cap digits in with blur. */
+ var cap=document.getElementById('lv-cap');
+ if(cap&&window.MutationObserver){
+   var busy=false;
+   new MutationObserver(function(){
+     if(busy)return;var txt=cap.textContent;
+     if(!/[0-9]/.test(txt)||cap.querySelector('.odo'))return;
+     busy=true;cap.textContent='';
+     txt.split('').forEach(function(ch,i){
+       var s=document.createElement('span');
+       if(/[0-9]/.test(ch)){s.className='odo';s.style.animationDelay=(i*45)+'ms';}
+       s.textContent=ch;cap.appendChild(s);});
+     cap.setAttribute('aria-label',txt);
+     setTimeout(function(){busy=false;},50);
+   }).observe(cap,{childList:true,characterData:true,subtree:true});
+ }
+})();
+</script>
 </body>
 </html>
