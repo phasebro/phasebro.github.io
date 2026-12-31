@@ -733,5 +733,76 @@ html.gate-on #phase-gate .gbtn.cont{animation-delay:.24s}
  }
 })();
 </script>
+<style>
+/* Micro-interactions batch 2, 2026-12-31 (Jamie): flipping chevron,
+   ease-out resize, hue rotation (brand-constrained), dot-field reveal,
+   physics drag lean. Additive only. */
+/* Flipping chevron + ease-out resize: accordion panel grows fast, settles
+   slow; chevron flips with it. */
+.acc-panel{position:relative;transition:flex-grow .55s cubic-bezier(.16,1,.3,1)}
+.acc-panel .ap-d{transition:opacity .3s .08s,max-height .55s cubic-bezier(.16,1,.3,1)}
+.ph-chev{position:absolute;top:12px;right:12px;width:18px;height:18px;color:var(--lime,#00e676);
+ transition:transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.ph-chev svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.acc-panel[aria-expanded="true"] .ph-chev{transform:rotate(180deg)}
+/* Hue rotation, brand-constrained: hero word drifts green<->gold<->teal,
+   never the full rainbow (brand invariant). */
+h1 .phi{animation:phHue 9s ease-in-out infinite alternate}
+@keyframes phHue{from{filter:hue-rotate(-26deg)}to{filter:hue-rotate(30deg)}}
+/* Dot-field reveal: dots blink out of sync while the video loads,
+   then the picture fades in over them. */
+.vidwrap,.promovid{position:relative}
+.ph-dots{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+ background-image:radial-gradient(rgba(57,255,20,.8) 1.6px,transparent 1.7px),
+ radial-gradient(rgba(0,230,118,.55) 1.6px,transparent 1.7px);
+ background-size:22px 22px,22px 22px;background-position:0 0,11px 11px;
+ animation:phDotsBlink 1.1s ease-in-out infinite alternate;transition:opacity .7s ease}
+.ph-dots.off{opacity:0}
+@keyframes phDotsBlink{from{opacity:.25}to{opacity:.85}}
+.vidwrap video,.promovid video{transition:opacity .8s ease}
+/* Physics drag lean: element tilts with drag velocity, springs back. */
+.step,.prompt{will-change:transform}
+.step.ph-lean,.prompt.ph-lean{transition:none}
+.step.ph-spring,.prompt.ph-spring{transition:transform .55s cubic-bezier(.2,1.6,.3,1)}
+@media (prefers-reduced-motion: reduce){
+ .acc-panel,.acc-panel .ap-d,.ph-chev{transition:none}
+ h1 .phi{animation:none;filter:none}
+ .ph-dots{display:none}
+ .step.ph-spring,.prompt.ph-spring{transition:none}}
+</style>
+<script>
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* Flipping chevrons on the issuer-path accordion. */
+ document.querySelectorAll('.acc-panel').forEach(function(p){
+   var c=document.createElement('span');c.className='ph-chev';c.setAttribute('aria-hidden','true');
+   c.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>';p.appendChild(c);});
+ if(reduce) return;
+ /* Dot-field reveal over videos until they can play. */
+ document.querySelectorAll('.vidwrap,.promovid').forEach(function(w){
+   var v=w.querySelector('video');if(!v)return;
+   var d=document.createElement('div');d.className='ph-dots';d.setAttribute('aria-hidden','true');
+   w.appendChild(d);
+   function off(){d.classList.add('off');setTimeout(function(){d.remove();},800);}
+   if(v.readyState>=3){off();return;}
+   v.addEventListener('canplay',off,{once:true});
+   setTimeout(off,5000);});
+ /* Physics drag lean on steps + prompt card: tilt follows velocity. */
+ document.querySelectorAll('.step,.prompt').forEach(function(el){
+   var down=false,lx=0,lt=0,vel=0;
+   el.addEventListener('pointerdown',function(e){down=true;lx=e.clientX;lt=performance.now();vel=0;
+     el.classList.remove('ph-spring');el.classList.add('ph-lean');});
+   el.addEventListener('pointermove',function(e){if(!down)return;
+     var now=performance.now(),dt=Math.max(now-lt,1);
+     vel=vel*.7+((e.clientX-lx)/dt)*.3;lx=e.clientX;lt=now;
+     var lean=Math.max(-8,Math.min(8,vel*7));
+     el.style.transform='rotate('+lean.toFixed(2)+'deg) translateX('+(lean*1.4).toFixed(1)+'px)';});
+   function end(){if(!down)return;down=false;el.classList.remove('ph-lean');
+     el.classList.add('ph-spring');el.style.transform='';
+     setTimeout(function(){el.classList.remove('ph-spring');},600);}
+   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+   el.addEventListener('pointerleave',end);});
+})();
+</script>
 </body>
 </html>
