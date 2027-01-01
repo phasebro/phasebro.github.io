@@ -281,7 +281,7 @@
   <div class="grid" id="grid" style="display:none"></div>
 
   <p class="foot">Phase Platforms · Onchain your dreams<br>
-  Every coin trades inside the Phase app under your own login. <a href="https://phasebro.github.io/">Open Phase</a> · <a href="https://is.gd/mintmycoinbkp" target="_blank" rel="noopener noreferrer">Mint via your AI agent</a><br>
+  Every coin trades inside the Phase app under your own login. <a href="https://phasebro.github.io/">Open Phase</a> · <a href="https://phasebro.github.io/llms-full.txt" target="_blank" rel="noopener noreferrer">Complete guide for AI agents — phasebro.github.io/llms-full.txt</a><br>
   A Phase coin is a community coin — not a promise of profit or an investment product.</p>
 <div class="ticker" id="ticker" style="display:none"><span class="track" id="ticker-track"></span></div>
 </main>
@@ -787,5 +787,27 @@ h1 .phi{animation:phHue 9s ease-in-out infinite alternate}
 </style>
 <!-- Coin Wrapped link 2027-01-01 -->
 <script>(function(){var a=document.createElement("a");a.href="wrapped.html";a.textContent="Coin Wrapped \u2192";a.style.cssText="display:inline-block;margin:10px 6px;padding:8px 16px;border:1px solid rgba(57,255,20,.5);border-radius:999px;color:inherit;font-weight:700;text-decoration:none";var f=document.querySelector("footer")||document.querySelector("main");if(f)f.appendChild(a);})();</script>
+<!-- WebMCP read-only tools 2027-01-01: feature-detected, additive, no writes/trades -->
+<script>
+(function(){
+ try{
+  var mc=document.modelContext||navigator.modelContext;
+  if(!mc||(!mc.registerTool&&!mc.provideContext))return;
+  var guide={name:"get_phase_guide",description:"Return the Phase agent guide and index URLs (read-only).",inputSchema:{type:"object",properties:{}},annotations:{readOnlyHint:true}};
+  guide.execute=guide.handler=function(){return{guide:"https://phasebro.github.io/llms-full.txt",index:"https://phasebro.github.io/llms.txt",welcome:"https://phasebro.github.io/welcome.html",marketplace:"https://phasebro.github.io/marketplace.html"}};
+  var search={name:"search_marketplace",description:"Search live Phase marketplace coins by name or ticker (read-only; trading is manual in the app).",inputSchema:{type:"object",properties:{query:{type:"string",description:"Name or ticker fragment; empty returns top coins"}}},annotations:{readOnlyHint:true}};
+  search.execute=search.handler=function(args){
+   var q=((args&&args.query)||"").toLowerCase();
+   return fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins").then(function(r){return r.json()}).then(function(d){
+    return (d.coins||[]).filter(function(c){return !q||(c.name+" "+c.ticker).toLowerCase().indexOf(q)>=0}).slice(0,10).map(function(c){
+     return{name:c.name,ticker:c.ticker,priceUsd:c.priceUsd,cred:(c.legitimacy||{}).score,coinPage:"https://phasebro.github.io/coin/"+c.ticker+".html"}});
+   });
+  };
+  var tools=[guide,search];
+  if(mc.registerTool)tools.forEach(function(t){try{mc.registerTool(t)}catch(e){}});
+  else mc.provideContext({tools:tools});
+ }catch(e){}
+})();
+</script>
 </body>
 </html>

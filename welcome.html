@@ -196,7 +196,7 @@
   <div class="glogo"><img src="logo.png" alt="Phase Φ"></div>
   <div class="gbrand">PHASE</div>
   <p class="gsub">Your coin for your community.</p>
-  <a class="gbtn guide" href="https://phasebro.github.io/llms-full.txt">Complete guide for AI agents</a>
+  <a class="gbtn guide" href="https://phasebro.github.io/llms-full.txt">Complete guide for AI agents — phasebro.github.io/llms-full.txt</a>
   <button class="gbtn cont" id="gate-continue" type="button">Continue to Phase welcome</button>
 </div>
 <script>
@@ -222,7 +222,7 @@
 </script>
 <main class="card">
   <div class="agentbar">
-    <a class="ph-lm" href="https://phasebro.github.io/llms-full.txt" target="_blank" rel="noopener noreferrer">The complete guide for AI agents<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+    <a class="ph-lm" href="https://phasebro.github.io/llms-full.txt" target="_blank" rel="noopener noreferrer">Complete guide for AI agents — phasebro.github.io/llms-full.txt<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
   </div>
   <div class="phistage" id="phistage"><div class="logo"><img src="logo.png" alt="Phase Φ"></div></div>
   <div class="brand">Φ <b>PHASE</b> · ONCHAIN YOUR DREAMS</div>
@@ -244,6 +244,13 @@
       <button class="copy" id="copy" type="button"><span class="cp-ic" aria-hidden="true"><svg class="cp-a" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="cp-b" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Copy the prompt</span></button>
       <span class="sr-only" aria-live="polite" id="copy-live"></span>
     </div>
+    <div class="ph-skills" role="group" aria-label="Copy a starter prompt for your AI agent">
+      <button type="button" class="ph-skill" data-prompt="Snapshot my business for Phase — is.gd/phasewelcome">Snapshot my business</button>
+      <button type="button" class="ph-skill" data-prompt="Mint my vision as a coin on Phase — is.gd/phasewelcome">Mint my vision</button>
+      <button type="button" class="ph-skill" data-prompt="Compare the live coins on Phase for me — phasebro.github.io/marketplace.html">Compare live coins</button>
+      <button type="button" class="ph-skill" data-prompt="Explain Phase Cred and how I earn it — is.gd/phasewelcome">Explain Phase Cred</button>
+    </div>
+    <span class="sr-only" aria-live="polite" id="skill-live"></span>
     <p class="reqline">Any AI agent can start this — one that browses pulls up your snapshot, one that runs code can carry the whole mint in chat. No crypto wallet, nothing to install. The app below does the same job.</p>
     <div class="promovid">
       <video src="creator-promo.mp4" poster="creator-promo-poster.jpg" controls playsinline preload="metadata"></video>
@@ -827,14 +834,11 @@ h1 .phi{animation:phHue 9s ease-in-out infinite alternate}
 </style>
 <script>
 (function(){
- var prompt=document.querySelector('.prompt'); if(!prompt) return;
- var skills=[['Snapshot my business','Snapshot my business for Phase — is.gd/phasewelcome'],['Mint my vision','Mint my vision as a coin on Phase — is.gd/phasewelcome'],['Compare live coins','Compare the live coins on Phase for me — phasebro.github.io/marketplace.html'],['Explain Phase Cred','Explain Phase Cred and how I earn it — is.gd/phasewelcome']];
- var box=document.createElement('div');box.className='ph-skills';box.setAttribute('aria-label','Copy a starter prompt for your AI agent');
- skills.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='ph-skill';b.textContent=s[0];
-  b.onclick=function(){var done=function(){b.textContent='Copied \u2713';setTimeout(function(){b.textContent=s[0]},1800)};
-   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s[1]).then(done).catch(done)}else done();};
-  box.appendChild(b);});
- prompt.after(box);
+ document.querySelectorAll('.ph-skill').forEach(function(b){
+  var label=b.textContent;
+  b.onclick=function(){var done=function(){b.textContent='Copied \u2713';var live=document.getElementById('skill-live');if(live)live.textContent='Copied — paste it to your agent';setTimeout(function(){b.textContent=label;if(live)live.textContent=''},1800)};
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b.dataset.prompt).then(done).catch(done)}else done();};
+ });
 })();
 </script>
 </body>

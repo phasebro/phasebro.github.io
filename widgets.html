@@ -7,9 +7,9 @@
 <title>Phase — Chat Widgets, Live</title>
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
-<meta property="og:image" content="https://phaseplatforms.netlify.app/logo.png">
+<meta property="og:image" content="https://phasebro.github.io/logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://phaseplatforms.netlify.app/logo.png">
+<meta name="twitter:image" content="https://phasebro.github.io/logo.png">
 <meta name="description" content="The Phase chat-first layer: live widgets your AI agent serves in the chat box — marketplace, coin detail, Phase Cred, snapshot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -95,20 +95,20 @@
 <main class="wrap">
   <div class="phi"><img src="logo.png" alt="Phase Φ" style="width:110px;height:110px;filter:drop-shadow(0 0 20px rgba(0,230,118,.5))"></div>
   <h1>PHASE — THE <em>CHAT-FIRST</em> LAYER, LIVE</h1>
-  <p class="sub">Phase is experienced in a chat box with an AI agent. These are the widgets the agent serves in that conversation — rendered here on the web with <strong>live data</strong> from the Phase marketplace, so you can see exactly what users get.</p>
+  <p class="sub">Phase is experienced in a chat box with an AI agent. Below are <strong>web previews</strong> rendered with <strong>live data</strong> from the Phase marketplace — not the MCP widgets themselves. In chat, the four Phase MCP widgets are coin setup, sign &amp; approve, dashboard, and marketplace.</p>
   <div class="live" id="liveline">● CONNECTING TO THE MARKETPLACE…</div>
   <div class="grid">
-    <div class="widget" id="w-market"><div class="wlabel"><span>WIDGET</span><b>MARKETPLACE</b></div><div class="skel">Loading coins…</div></div>
-    <div class="widget" id="w-coin"><div class="wlabel"><span>WIDGET</span><b>COIN DETAIL + PHASE CRED</b></div><div class="skel">Loading coin…</div></div>
-    <div class="widget" id="w-snap"><div class="wlabel"><span>WIDGET</span><b>SNAPSHOT</b></div><div class="skel">Loading snapshot…</div></div>
+    <div class="widget" id="w-market"><div class="wlabel"><span>WEB PREVIEW</span><b>MARKETPLACE</b></div><div class="skel">Loading coins…</div></div>
+    <div class="widget" id="w-coin"><div class="wlabel"><span>WEB PREVIEW</span><b>COIN DETAIL + PHASE CRED</b></div><div class="skel">Loading coin…</div></div>
+    <div class="widget" id="w-snap"><div class="wlabel"><span>WEB PREVIEW</span><b>SNAPSHOT</b></div><div class="skel">Loading snapshot…</div></div>
   </div>
-  <footer>In chat, these widgets arrive via the Phase MCP server (MCP Apps standard) — with a full text + hyperlink fallback on hosts without widget support.<br>Trading is manual, in the Phase app, under your own login. Test mode — a Phase coin is a community coin, not an investment product.</footer>
+  <footer>In chat, the real widgets arrive via the Phase MCP server (MCP Apps standard) — with a full text + hyperlink fallback on hosts without widget support.<br><a href="https://phasebro.github.io/llms-full.txt">Complete guide for AI agents — phasebro.github.io/llms-full.txt</a><br>Trading is manual, in the Phase app, under your own login. Test mode — a Phase coin is a community coin, not an investment product.</footer>
 </main>
 <script>
 (function () {
   var GOLD = document.documentElement.getAttribute("data-theme") === "dark" ? "#f5c044" : "#b8912a";
   var API = "https://phase-backend.onrender.com/api/v1/marketplace/coins";
-  var APP = "https://phaseplatforms.netlify.app/";
+  var APP = "https://phasebro.github.io/";
   var BAND = { meme:"#94a3b8", emerging:"#38bdf8", established:"#2dd4bf", proven:"#00e676", phase:GOLD };
   var TIER = { pale:"#e7d27a", amber:"#f5a623", bronze:"#d08a4e", silver:"#cfd8dc", gold:GOLD };
   function $(id){ return document.getElementById(id); }
@@ -151,7 +151,7 @@
     // ---- Marketplace widget
     var mw = $("w-market");
     function renderMarket(list) {
-      var html = '<div class="wlabel"><span>WIDGET</span><b>MARKETPLACE</b></div>' +
+      var html = '<div class="wlabel"><span>WEB PREVIEW</span><b>MARKETPLACE</b></div>' +
         '<input class="search" id="msearch" type="search" placeholder="Search coins…" value="' + esc(mw.dataset.q || "") + '">' +
         '<div style="font-size:12px;color:var(--faint);margin-bottom:4px">Most active first · tap a coin to open it in Phase</div>';
       list.slice(0, 10).forEach(function (c) {
@@ -185,7 +185,7 @@
     var C = 2 * Math.PI * 44, off = C * (1 - (leg.score || 0) / 100);
     var earned = (leg.earned || []).map(function (e) { return "<li>" + esc(e.label) + "</li>"; }).join("");
     var flags = (leg.redFlags || []).map(function (f) { return '<div class="flag">⚠ ' + esc(f.label) + " — Cred capped at Meme until resolved.</div>"; }).join("");
-    $("w-coin").innerHTML = '<div class="wlabel"><span>WIDGET</span><b>COIN DETAIL + PHASE CRED</b></div>' +
+    $("w-coin").innerHTML = '<div class="wlabel"><span>WEB PREVIEW</span><b>COIN DETAIL + PHASE CRED</b></div>' +
       '<div style="display:flex;gap:11px;align-items:center"><div class="ava" style="width:46px;height:46px;font-size:16px;background:linear-gradient(135deg,' + bcol + ',#0c1710)">' + esc(initials(top.name)) + "</div>" +
       '<div><div class="rname" style="font-size:18px">' + esc(top.name) + '</div><div class="rtick">' + esc(top.ticker) + " · " + esc(top.category || "") + "</div></div>" +
       '<div class="rprice"><div class="mono-num" style="font-size:20px;font-weight:700;color:' + (TIER[top.volumeTier] || GOLD) + '">$' + Number(top.priceUsd).toFixed(2) + "</div></div></div>" +
@@ -206,7 +206,7 @@
 
     // ---- Snapshot widget (from the same coin)
     var snap = new URLSearchParams();
-    snap.set("name", top.name); snap.set("ticker", top.ticker); snap.set("price", top.priceUsd);
+    snap.set("mode", "sketch"); snap.set("name", top.name); snap.set("ticker", top.ticker); snap.set("price", top.priceUsd);
     snap.set("cap", Math.round(top.priceUsd * parseFloat(top.supply || 0))); snap.set("supply", top.supply);
     snap.set("float", top.floatAvailable || ""); snap.set("cred", leg.score || 0); snap.set("band", leg.band || "");
     if (top.tagline) snap.set("tagline", top.tagline);
@@ -215,7 +215,7 @@
     (top.socialProfiles || []).forEach(function (s) { if (s.platform && s.url) snap.set(s.platform, s.url); });
     if (top.websiteUrl) snap.set("website", top.websiteUrl);
     if (top.googleRating && top.googleRating.rating) { snap.set("rating", top.googleRating.rating); if (top.googleRating.count) snap.set("reviews", top.googleRating.count); }
-    $("w-snap").innerHTML = '<div class="wlabel"><span>WIDGET</span><b>SNAPSHOT</b></div>' +
+    $("w-snap").innerHTML = '<div class="wlabel"><span>WEB PREVIEW</span><b>SNAPSHOT</b></div>' +
       '<div style="text-align:center;padding:6px 0 2px"><div style="font-family:Georgia,serif;font-size:44px;color:var(--gold2);text-shadow:0 0 24px rgba(245,192,68,.5)">Φ</div>' +
       '<div class="rname" style="font-size:19px">' + esc(top.name) + '</div><div class="rtick">' + esc(top.ticker) + "</div>" +
       '<p style="color:var(--soft);font-size:14.5px;margin:10px 4px">' + esc(top.tagline || "") + "</p></div>" +
