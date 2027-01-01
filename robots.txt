@@ -1,4 +1,29 @@
+# Phase Platforms — humans and AI agents welcome.
+# Agent guide (plain text): https://phasebro.github.io/llms-full.txt
+# Agent index: https://phasebro.github.io/llms.txt
+# MCP server: https://phase-backend.onrender.com/mcp (Registry: io.github.phasebro/phase)
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://phasebro.github.io/sitemap.xml
