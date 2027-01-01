@@ -562,5 +562,153 @@
 
 <!-- GoatCounter analytics -->
 <script data-goatcounter="https://phasebro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* Micro-interactions on marketplace, 2027-01-01 (Jamie): Dec 31 motion
+   vocabulary applied here — edge glow, stagger+arc cards, odometer,
+   squash & stretch, overshoot pills, search morph, flipping chevron,
+   diagonal badge pop, dot-field skeletons, physics drag lean, hue
+   drift (brand-constrained), blur icon-swap. Additive only. */
+#ph-edge{position:fixed;inset:0;z-index:99998;pointer-events:none;opacity:0;transition:opacity .6s ease;
+ box-shadow:inset 0 0 0 2px rgba(57,255,20,.55),inset 0 0 34px rgba(57,255,20,.45),inset 0 0 90px rgba(0,230,118,.28)}
+#ph-edge.on{opacity:1;animation:phEdgePulse 1.6s ease-in-out infinite}
+@keyframes phEdgePulse{0%,100%{filter:brightness(.75)}50%{filter:brightness(1.25)}}
+/* Stagger + arc paths: coin cards arc in one after another (first dozen
+   staggered; the rest settle instantly so filtering never lags). */
+.grid .card{animation:phArc .6s cubic-bezier(.2,.8,.3,1) both}
+.grid .card:nth-child(2){animation-delay:.05s}.grid .card:nth-child(3){animation-delay:.1s}
+.grid .card:nth-child(4){animation-delay:.15s}.grid .card:nth-child(5){animation-delay:.2s}
+.grid .card:nth-child(6){animation-delay:.25s}.grid .card:nth-child(7){animation-delay:.3s}
+.grid .card:nth-child(8){animation-delay:.35s}.grid .card:nth-child(9){animation-delay:.4s}
+.grid .card:nth-child(10){animation-delay:.45s}.grid .card:nth-child(11){animation-delay:.5s}
+.grid .card:nth-child(12){animation-delay:.55s}
+.grid .card:nth-child(n+13){animation:none}
+@keyframes phArc{0%{opacity:0;transform:translate(-30px,34px) rotate(-1.6deg)}
+ 55%{opacity:1;transform:translate(5px,-9px) rotate(.5deg)}100%{opacity:1;transform:none}}
+/* Squash & stretch press + overshoot settle on pills/chips/buttons. */
+.chip,.copy,.topcta,.pill button,.retry{transition:transform .28s cubic-bezier(.34,1.8,.64,1),border-color .18s ease,box-shadow .2s ease}
+.chip:active,.copy:active,.topcta:active,.pill button:active,.retry:active{transform:scale(.94,1.07)}
+.chip.on,.pill button.on{animation:phOvershoot .45s cubic-bezier(.34,1.8,.64,1)}
+@keyframes phOvershoot{0%{transform:scale(.92)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+/* Icon-to-search morph: the search pill expands with a green ring and
+   the magnifier scales/tilts on focus (input never hidden). */
+.search{transition:box-shadow .45s cubic-bezier(.16,1,.3,1),border-color .3s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+.search:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(0,230,118,.28),0 14px 34px -14px rgba(6,60,30,.35);transform:scale(1.012)}
+.search svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.search:focus-within svg{transform:scale(1.3) rotate(-14deg)}
+/* Flipping chevron on the sort select + ease-out resize. */
+.ph-selwrap{position:relative;display:inline-flex}
+.ph-selwrap .sortsel{appearance:none;-webkit-appearance:none;padding-right:38px}
+.ph-chev{position:absolute;top:50%;right:14px;width:16px;height:16px;margin-top:-8px;color:var(--grn);
+ transition:transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.ph-chev svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ph-selwrap.open .ph-chev{transform:rotate(180deg)}
+.ph-selwrap .sortsel:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(0,230,118,.25)}
+/* Diagonal badge pop: NEW / rank / Cred badges slide in from the
+   top-right corner and pop while the card stays still. */
+.newpill,.rankpill,.cred{animation:phBadgePop .5s cubic-bezier(.34,1.8,.64,1) .18s both}
+@keyframes phBadgePop{0%{opacity:0;transform:translate(14px,-12px) scale(.6)}
+ 60%{opacity:1;transform:translate(-2px,2px) scale(1.12)}100%{opacity:1;transform:none}}
+/* Dot-field reveal: loading skeletons blink dots out of sync, then the
+   real cards fade/arc in over where they were. */
+.skel{position:relative;overflow:hidden}
+.skel::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:radial-gradient(rgba(57,255,20,.75) 1.6px,transparent 1.7px),
+ radial-gradient(rgba(0,230,118,.5) 1.6px,transparent 1.7px);
+ background-size:22px 22px,22px 22px;background-position:0 0,11px 11px;
+ animation:phDotsBlink 1.1s ease-in-out infinite alternate}
+@keyframes phDotsBlink{from{opacity:.2}to{opacity:.8}}
+/* Odometer digits on the total market cap. */
+#lv-cap .odo{display:inline-block;animation:phOdo .6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes phOdo{0%{transform:translateY(.7em);filter:blur(4px);opacity:0}
+ 60%{filter:blur(1px)}100%{transform:none;filter:none;opacity:1}}
+/* Blur icon-swap on the copy button (extends Dec 12 spin swap). */
+.copy .cp-ic svg{transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1),filter .2s}
+.copy:not(.ok) .cp-b,.copy.ok .cp-a{filter:blur(3px)}
+/* Hue rotation, brand-constrained: hero word drifts green<->gold<->teal. */
+h1 .phi{animation:phHue 9s ease-in-out infinite alternate}
+@keyframes phHue{from{filter:hue-rotate(-26deg)}to{filter:hue-rotate(30deg)}}
+/* Physics drag lean on coin cards. */
+.grid .card{will-change:transform}
+.grid .card.ph-lean{transition:none}
+.grid .card.ph-spring{transition:transform .55s cubic-bezier(.2,1.6,.3,1),box-shadow .22s ease,border-color .22s ease}
+@media (prefers-reduced-motion: reduce){
+ #ph-edge{display:none}
+ .grid .card,.chip.on,.pill button.on,.newpill,.rankpill,.cred,#lv-cap .odo,h1 .phi{animation:none}
+ .chip,.copy,.topcta,.pill button,.retry,.search,.search svg,.ph-chev,.copy .cp-ic svg{transition:none}
+ .search:focus-within{transform:none}.search:focus-within svg{transform:none}
+ .skel::after{display:none}
+ .grid .card.ph-spring{transition:none}}
+</style>
+<script>
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* Flipping chevron on the sort select (native dropdown; chevron flips
+    while the select is focused/open, settles back on blur/change). */
+ var sort=document.getElementById('sort');
+ if(sort&&sort.parentNode&&!sort.parentNode.classList.contains('ph-selwrap')){
+   var wrap=document.createElement('span');wrap.className='ph-selwrap';
+   sort.parentNode.insertBefore(wrap,sort);wrap.appendChild(sort);
+   var c=document.createElement('span');c.className='ph-chev';c.setAttribute('aria-hidden','true');
+   c.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>';wrap.appendChild(c);
+   sort.addEventListener('focus',function(){wrap.classList.add('open');});
+   sort.addEventListener('blur',function(){wrap.classList.remove('open');});
+   sort.addEventListener('change',function(){wrap.classList.remove('open');});
+ }
+ if(reduce) return;
+ /* Edge glow while the splash is up or the live feed is still loading. */
+ var edge=document.createElement('div');edge.id='ph-edge';edge.setAttribute('aria-hidden','true');
+ document.body.appendChild(edge);
+ function loading(){
+   if(document.getElementById('phase-splash'))return true;
+   var st=document.getElementById('stage');
+   return !!(st&&st.style.display!=='none'&&st.offsetParent!==null);
+ }
+ function glow(){edge.classList.toggle('on',loading());}
+ glow();
+ var iv=setInterval(function(){glow();if(!loading()){clearInterval(iv);edge.classList.remove('on');}},200);
+ setTimeout(function(){clearInterval(iv);edge.classList.remove('on');},20000);
+ /* Odometer: roll the total market-cap digits in with blur. */
+ var cap=document.getElementById('lv-cap');
+ if(cap&&window.MutationObserver){
+   var busy=false;
+   new MutationObserver(function(){
+     if(busy)return;var txt=cap.textContent;
+     if(!/[0-9]/.test(txt)||cap.querySelector('.odo'))return;
+     busy=true;cap.textContent='';
+     txt.split('').forEach(function(ch,i){
+       var s=document.createElement('span');
+       if(/[0-9]/.test(ch)){s.className='odo';s.style.animationDelay=(i*45)+'ms';}
+       s.textContent=ch;cap.appendChild(s);});
+     cap.setAttribute('aria-label',txt);
+     setTimeout(function(){busy=false;},50);
+   }).observe(cap,{childList:true,characterData:true,subtree:true});
+ }
+ /* Physics drag lean on coin cards (delegated; cards re-render on
+    search/filter). Transform-only — clicks and scroll untouched. */
+ var el=null,lx=0,lt=0,vel=0;
+ document.addEventListener('pointerdown',function(e){
+   var card=e.target.closest?e.target.closest('.grid .card'):null;
+   if(!card)return;
+   el=card;lx=e.clientX;lt=performance.now();vel=0;
+   el.classList.remove('ph-spring');el.classList.add('ph-lean');
+ });
+ document.addEventListener('pointermove',function(e){
+   if(!el)return;
+   var now=performance.now(),dt=Math.max(now-lt,1);
+   vel=vel*.7+((e.clientX-lx)/dt)*.3;lx=e.clientX;lt=now;
+   var lean=Math.max(-6,Math.min(6,vel*6));
+   el.style.transform='rotate('+lean.toFixed(2)+'deg) translateX('+(lean*1.3).toFixed(1)+'px)';
+ });
+ function end(){
+   if(!el)return;
+   var card=el;el=null;
+   card.classList.remove('ph-lean');card.classList.add('ph-spring');
+   card.style.transform='';
+   setTimeout(function(){card.classList.remove('ph-spring');},600);
+ }
+ document.addEventListener('pointerup',end);
+ document.addEventListener('pointercancel',end);
+})();
+</script>
 </body>
 </html>
