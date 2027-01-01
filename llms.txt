@@ -17,11 +17,11 @@ Helping a user mint on Phase needs no crypto wallet, no browser extension, and n
 
 - Full flow in chat: an agent that can fetch pages, make HTTPS calls, and run code can carry signup → wallet → draft → agreement → mint, pausing for the user's approval at each consequential step. The wallet step needs local code execution with a real Ed25519 library.
 - Browse-only: ask for one identifier, prepare the user's premade snapshot link, walk them through editing it, and hand them to the app at the wallet step — a guide summary alone is not a substitute for the prepared preview — the app creates the wallet in-app, and the snapshot link carries the work done so far.
-- MCP server (optional): https://phaseplatforms.pythonanywhere.com/mcp — a remote HTTPS endpoint, listed in the official MCP Registry as io.github.phasebro/phase. Nothing to install locally; hosts that support remote MCP connect directly. The plain API path in the guide needs no MCP at all.
+- MCP server (optional): https://phase-backend.onrender.com/mcp — a remote HTTPS endpoint, listed in the official MCP Registry as io.github.phasebro/phase. Nothing to install locally; hosts that support remote MCP connect directly. The plain API path in the guide needs no MCP at all.
 
 ## Live data
 
-- Marketplace API: GET https://phaseplatforms.pythonanywhere.com/api/v1/marketplace/coins — all live coins with price, supply, float, and Phase Cred score
+- Marketplace API: GET https://phase-backend.onrender.com/api/v1/marketplace/coins — all live coins with price, supply, float, and Phase Cred score
 - Coin pages: https://phasebro.github.io/coin/<TICKER>.html — a shareable page per coin
 - Snapshot preview link: https://phasebro.github.io/snapshot.html?name=<name>&ticker=<TICKER>&mode=sketch&price=0.5&cap=<raw>&supply=<raw>&keep=95%25&tagline=<one-liner>&website=<url> — exact parameter names; mode=sketch is never omitted on a preview
 

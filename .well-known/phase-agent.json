@@ -8,7 +8,7 @@
     "welcome_for_humans": "https://phasebro.github.io/welcome.html",
     "agent_guide": "https://phasebro.github.io/llms-full.txt",
     "agent_guide_backup": "https://is.gd/mintmycoinbkp",
-    "mcp_server": "https://phaseplatforms.pythonanywhere.com/mcp",
+    "mcp_server": "https://phase-backend.onrender.com/mcp",
     "mcp_registry_id": "io.github.phasebro/phase",
     "marketplace_data": "https://phasebro.github.io/marketplace-data.json"
   },

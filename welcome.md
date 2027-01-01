@@ -6,6 +6,6 @@ The human front door is https://phasebro.github.io/welcome.html. Users engage wi
 
 - Complete guide for AI agents: https://phasebro.github.io/llms-full.txt
 - Agent index: https://phasebro.github.io/llms.txt
-- MCP server (optional, remote HTTPS): https://phaseplatforms.pythonanywhere.com/mcp
+- MCP server (optional, remote HTTPS): https://phase-backend.onrender.com/mcp
 - App: https://phasebro.github.io/
 - Marketplace: https://phasebro.github.io/?tab=market

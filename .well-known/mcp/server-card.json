@@ -8,7 +8,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://phaseplatforms.pythonanywhere.com/mcp"
+      "url": "https://phase-backend.onrender.com/mcp"
     }
   ]
 }
