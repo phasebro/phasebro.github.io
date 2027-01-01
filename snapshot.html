@@ -758,5 +758,27 @@
 
 <!-- GoatCounter analytics -->
 <script data-goatcounter="https://phasebro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Creative-2026 batch 2027-01-01 (own code): Granola-style provenance inking -->
+<style>
+.ph-prov{font-size:12px;opacity:.75;margin:6px 0 10px;line-height:1.5}
+.ph-prov b{color:#39ff14}
+#tuneWrap .tin.ph-agent{opacity:.55;border-style:dashed}
+#tuneWrap .tin.ph-inked{opacity:1;border-style:solid;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){#tuneWrap .tin.ph-inked{transition:none}}
+</style>
+<script>
+(function(){
+ var wrap=document.getElementById('tuneWrap'); if(!wrap) return;
+ var note=document.createElement('p');note.className='ph-prov';
+ note.innerHTML='Dashed fields are <b>your agent\u2019s sketch</b> \u2014 edit one and it inks in as <b>yours</b>. Nothing is final until you sign.';
+ var h=wrap.querySelector('h2'); if(h) h.after(note);
+ ['inTicker','inCap','inKeep'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+  el.classList.add('ph-agent');
+  el.addEventListener('input',function(){el.classList.remove('ph-agent');el.classList.add('ph-inked')},{once:true});});
+ ['inCapRange','inKeepRange'].forEach(function(id,idx){var el=document.getElementById(id);if(!el)return;
+  el.addEventListener('input',function(){var t=document.getElementById(idx?'inKeep':'inCap');
+   if(t){t.classList.remove('ph-agent');t.classList.add('ph-inked')}},{once:true});});
+})();
+</script>
 </body>
 </html>

@@ -817,5 +817,40 @@ h1 .phi{animation:phHue 9s ease-in-out infinite alternate}
 @keyframes phBeam{to{--ph-beam:360deg}}
 @media (prefers-reduced-motion:reduce){.prompt::before{display:none}}
 </style>
+<!-- Creative-2026 batch 2027-01-01 (own code): Dia-style skill chips + Exat proximity ticker wall -->
+<style>
+.ph-skills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.ph-skill{appearance:none;border:1px solid rgba(57,255,20,.45);background:rgba(57,255,20,.07);color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .18s}
+.ph-skill:hover{background:rgba(57,255,20,.16);transform:translateY(-1px) scale(1.03)}
+.ph-skill:focus-visible{outline:2px solid #39ff14;outline-offset:2px}
+.ph-wall{margin:18px 0 6px;line-height:1.5;word-break:break-word}
+.ph-wall .wt{display:inline-block;margin:0 6px 4px 0;font-family:monospace;font-weight:700;font-size:13px;opacity:.45;transition:opacity .15s,transform .15s,color .15s}
+.ph-wall .wt.hot{opacity:1;color:#39ff14;transform:scale(1.18)}
+.ph-wall-h{font-size:11px;letter-spacing:.18em;opacity:.65;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.ph-skill,.ph-wall .wt{transition:none}}
+</style>
+<script>
+(function(){
+ var prompt=document.querySelector('.prompt'); if(!prompt) return;
+ var skills=[['Snapshot my business','Snapshot my business for Phase — is.gd/phasewelcome'],['Mint my vision','Mint my vision as a coin on Phase — is.gd/phasewelcome'],['Compare live coins','Compare the live coins on Phase for me — phasebro.github.io/marketplace.html'],['Explain Phase Cred','Explain Phase Cred and how I earn it — is.gd/phasewelcome']];
+ var box=document.createElement('div');box.className='ph-skills';box.setAttribute('aria-label','Copy a starter prompt for your AI agent');
+ skills.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='ph-skill';b.textContent=s[0];
+  b.onclick=function(){var done=function(){b.textContent='Copied \u2713';setTimeout(function(){b.textContent=s[0]},1800)};
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s[1]).then(done).catch(done)}else done();};
+  box.appendChild(b);});
+ prompt.after(box);
+ var wall=document.createElement('div');wall.className='ph-wall';wall.setAttribute('aria-hidden','true');
+ wall.innerHTML='<div class="ph-wall-h">LIVE ON PHASE \u2014 MOVE THROUGH THE TICKERS</div>';
+ box.after(wall);
+ fetch('https://phase-backend.onrender.com/api/v1/marketplace/coins').then(function(r){return r.json()}).then(function(d){
+  var coins=(d.coins||d||[]).slice(0,60); if(!coins.length){wall.remove();return}
+  coins.forEach(function(c){var s=document.createElement('span');s.className='wt';s.textContent='$'+(c.ticker||'');wall.appendChild(s)});
+  wall.addEventListener('pointermove',function(e){var ts=wall.querySelectorAll('.wt');
+   ts.forEach(function(t){var r=t.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    t.classList.toggle('hot',Math.hypot(dx,dy)<70)});});
+  wall.addEventListener('pointerleave',function(){wall.querySelectorAll('.hot').forEach(function(t){t.classList.remove('hot')})});
+ }).catch(function(){wall.remove()});
+})();
+</script>
 </body>
 </html>
