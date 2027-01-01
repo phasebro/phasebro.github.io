@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase — Coin Wrapped</title>
+<meta name="description" content="Your coin, wrapped — a shareable recap from live Phase marketplace data. Onchain your dreams.">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="describedby" href="https://phasebro.github.io/llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Outfit',system-ui,sans-serif;color:#e8f0ea;background:radial-gradient(700px 420px at 15% -5%,rgba(57,255,20,.14),transparent 60%),radial-gradient(620px 420px at 90% 0%,rgba(201,162,39,.14),transparent 55%),#060a08;display:flex;justify-content:center;padding:26px 14px 48px}
+main{width:100%;max-width:440px}
+#splash{position:fixed;inset:0;background:#04070a;z-index:50;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+#splash img{width:120px;height:120px;filter:drop-shadow(0 0 26px rgba(57,255,20,.55))}
+#splash canvas{position:absolute;inset:0}
+.card{position:relative;border:1px solid rgba(57,255,20,.35);border-radius:26px;padding:30px 26px;background:linear-gradient(165deg,rgba(16,34,24,.92),rgba(8,18,12,.96));box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.logo{display:block;margin:0 auto 8px;width:76px;height:76px;filter:drop-shadow(0 0 14px rgba(57,255,20,.5))}
+.brand{text-align:center;color:#39ff14;font-size:11px;letter-spacing:4px;font-weight:700}
+.kicker{text-align:center;font-size:11px;letter-spacing:3px;color:#39ff14;font-weight:700;margin:16px 0 6px}
+h1{font-size:30px;margin:0;text-align:center;font-weight:800}
+.ticker{display:inline-block;background:rgba(201,162,39,.16);color:#f5c044;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid rgba(201,162,39,.45);margin-left:8px;vertical-align:middle}
+.tag{text-align:center;color:#93a89a;font-size:14px;margin:8px 0 0}
+.stat{margin-top:18px;padding:16px;border:1px solid rgba(57,255,20,.22);border-radius:16px;background:rgba(57,255,20,.05);opacity:0;transform:translateY(14px)}
+.stat.in{opacity:1;transform:none;transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.25,1)}
+.stat .lab{font-size:11px;letter-spacing:2.5px;color:#93a89a;font-weight:700}
+.stat .val{font-size:34px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .sub{color:#93a89a;font-size:13px;margin-top:2px}
+button.cta{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;background:#39ff14;color:#04140a;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+button.cta:focus-visible,a:focus-visible{outline:2px solid #39ff14;outline-offset:2px}
+.links{margin-top:14px;text-align:center;font-size:14px}
+.links a{color:#39ff14}
+.foot{text-align:center;color:#5f7266;font-size:12px;margin-top:18px}
+#msg{text-align:center;color:#93a89a;padding:30px 0}
+@media (prefers-reduced-motion:reduce){.stat{opacity:1;transform:none;transition:none}#splash{display:none}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><canvas id="rain"></canvas><img src="logo.png" alt=""></div>
+<main>
+<div class="card">
+<img class="logo" src="logo.png" alt="Phase Φ">
+<div class="brand">Φ PHASE · ONCHAIN YOUR DREAMS</div>
+<p class="kicker" id="kicker">COIN WRAPPED</p>
+<h1><span id="name">Your Coin</span><span class="ticker" id="ticker">COIN</span></h1>
+<p class="tag" id="tag"></p>
+<div id="msg" role="status">Loading live coin data…</div>
+<div id="stats"></div>
+<button class="cta" id="shareBtn" type="button" hidden>Share my Wrapped card</button>
+<p class="links"><a href="marketplace.html">Marketplace</a> · <a href="welcome.html">Mint your own coin</a></p>
+<p class="foot">Live data from the Phase marketplace · Phase Platforms</p>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Matrix splash (brand rule), ~1.6s, click to skip */
+var sp=document.getElementById("splash");
+if(reduce){sp.remove();}
+else{
+ var cv=document.getElementById("rain"),ctx=cv.getContext("2d");
+ cv.width=innerWidth;cv.height=innerHeight;
+ var cols=Math.floor(cv.width/16),drops=Array.from({length:cols},function(){return Math.random()*-40});
+ var glyphs="Φ01アイウエオカキクケコサシスセソ";
+ var iv=setInterval(function(){ctx.fillStyle="rgba(4,7,10,.16)";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle="#39ff14";ctx.font="15px monospace";
+  drops.forEach(function(y,i){ctx.fillText(glyphs[Math.floor(Math.random()*glyphs.length)],i*16,y*16);
+   drops[i]=y*16>cv.height&&Math.random()>.976?0:y+1;});},50);
+ var kill=function(){clearInterval(iv);sp.style.opacity="0";setTimeout(function(){sp.remove()},520)};
+ setTimeout(kill,1600);sp.addEventListener("click",kill);
+}
+var q=new URLSearchParams(location.search);
+var want=(q.get("coin")||q.get("ticker")||"").toUpperCase();
+var $=function(id){return document.getElementById(id)};
+function fmtMoney(n){if(!isFinite(n))return"—";if(n>=1e9)return"$"+(n/1e9).toFixed(2)+"B";if(n>=1e6)return"$"+(n/1e6).toFixed(2)+"M";if(n>=1e3)return"$"+(n/1e3).toFixed(1)+"K";return"$"+n.toFixed(2)}
+function fmtNum(n){n=parseFloat(n);if(!isFinite(n))return"—";if(n>=1e6)return(n/1e6).toFixed(2)+"M";if(n>=1e3)return(n/1e3).toFixed(1)+"K";return String(Math.round(n))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var coin=null,stats=[];
+function odometer(el,target,format){
+ if(reduce){el.textContent=format(target);return}
+ var t0=null,dur=1100;
+ function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);var e=1-Math.pow(1-p,3);
+  el.textContent=format(target*e);el.style.filter=p<1?"blur("+(1.6*(1-p))+"px)":"";
+  if(p<1)requestAnimationFrame(step);else el.textContent=format(target);}
+ requestAnimationFrame(step);
+}
+function render(c){
+ coin=c;
+ var price=parseFloat(c.priceUsd),supply=parseFloat(c.supply),cap=price*supply;
+ var floatAvail=parseFloat(c.floatAvailable);
+ var cred=(c.legitimacy&&typeof c.legitimacy.score==="number")?c.legitimacy.score:null;
+ var band=c.legitimacy&&c.legitimacy.band?c.legitimacy.band:null;
+ var ageDays=c.createdAt?Math.max(0,Math.floor((Date.now()-new Date(c.createdAt).getTime())/864e5)):null;
+ var month=new Date().toLocaleString("en-CA",{month:"long",year:"numeric"});
+ $("kicker").textContent="● LIVE ON PHASE · WRAPPED · "+month.toUpperCase();
+ $("name").textContent=c.name||"Your Coin";
+ $("ticker").textContent="$"+(c.ticker||"COIN");
+ $("tag").textContent=c.tagline||"On its own chain.";
+ document.title=(c.name||"Coin")+" Wrapped — Phase";
+ stats=[
+  {lab:"MARKET CAP",num:cap,fmt:fmtMoney,sub:"Issuer-set price × supply, live from the marketplace"},
+  {lab:"COIN PRICE",num:price,fmt:function(n){return"$"+n.toFixed(2)},sub:"Set by the issuer — every Phase coin prices itself"},
+  {lab:"SUPPLY",num:supply,fmt:fmtNum,sub:floatAvail?fmtNum(floatAvail)+" in the public float":"On its own sovereign chain"},
+  cred!==null?{lab:"PHASE CRED",num:cred,fmt:function(n){return String(Math.round(n))+" / 100"},sub:band?("Band: "+band+" — earned from real proof only"):"Earned from real proof only"}:null,
+  ageDays!==null?{lab:"ON ITS OWN CHAIN FOR",num:ageDays,fmt:function(n){return Math.round(n)+(Math.round(n)===1?" day":" days")},sub:"Since "+new Date(c.createdAt).toLocaleDateString("en-CA",{month:"long",day:"numeric",year:"numeric"})}:null,
+  (typeof c.volumePctFloat==="number")?{lab:"FLOAT TRADED",num:c.volumePctFloat,fmt:function(n){return n.toFixed(1)+"%"},sub:"Share of the public float that has changed hands"}:null
+ ].filter(Boolean);
+ $("msg").remove();
+ var box=$("stats");
+ stats.forEach(function(s,i){
+  var d=document.createElement("div");d.className="stat";
+  d.innerHTML='<div class="lab">'+esc(s.lab)+'</div><div class="val" aria-label="'+esc(s.fmt(s.num))+'">—</div><div class="sub">'+esc(s.sub)+'</div>';
+  box.appendChild(d);
+  setTimeout(function(){d.classList.add("in");odometer(d.querySelector(".val"),s.num,s.fmt)},reduce?0:180*i+120);
+ });
+ $("shareBtn").hidden=false;
+}
+/* 9:16 share card, canvas-rendered, logo fused into the dark */
+function drawCard(){
+ return new Promise(function(resolve){
+  var W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var x=cv.getContext("2d");
+  var g=x.createRadialGradient(W*.2,0,50,W*.2,0,W);g.addColorStop(0,"rgba(57,255,20,.22)");g.addColorStop(1,"rgba(0,0,0,0)");
+  x.fillStyle="#060a08";x.fillRect(0,0,W,H);x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(57,255,20,.35)";x.lineWidth=3;
+  x.beginPath();x.roundRect(36,36,W-72,H-72,48);x.stroke();
+  var img=new Image();
+  img.onload=function(){finish(img)};img.onerror=function(){finish(null)};
+  img.src="logo.png";
+  function finish(logo){
+   if(logo){x.save();x.shadowColor="rgba(57,255,20,.7)";x.shadowBlur=60;
+    x.drawImage(logo,W/2-130,110,260,260);x.restore();}
+   x.textAlign="center";
+   x.fillStyle="#39ff14";x.font="700 34px Outfit,sans-serif";
+   x.fillText("Φ  P H A S E  ·  C O I N  W R A P P E D",W/2,470);
+   x.fillStyle="#ffffff";x.font="800 84px Outfit,sans-serif";
+   var nm=coin.name||"Your Coin";
+   while(x.measureText(nm).width>W-160&&nm.length>4){nm=nm.slice(0,-2)}
+   x.fillText(nm,W/2,580);
+   x.fillStyle="#f5c044";x.font="700 52px 'IBM Plex Mono',monospace";
+   x.fillText("$"+(coin.ticker||"COIN")+"  ·  LIVE ON PHASE",W/2,665);
+   var y=820;
+   stats.slice(0,4).forEach(function(s){
+    x.fillStyle="#93a89a";x.font="700 32px Outfit,sans-serif";x.fillText(s.lab,W/2,y);
+    x.fillStyle="#ffffff";x.font="800 96px Outfit,sans-serif";x.fillText(s.fmt(s.num),W/2,y+105);
+    y+=235;
+   });
+   x.fillStyle="#39ff14";x.font="700 38px Outfit,sans-serif";
+   x.fillText("Onchain your dreams",W/2,H-150);
+   x.fillStyle="#93a89a";x.font="400 32px Outfit,sans-serif";
+   x.fillText("phasebro.github.io",W/2,H-95);
+   cv.toBlob(resolve,"image/png");
+  }
+ });
+}
+$("shareBtn").addEventListener("click",function(){
+ var btn=this;btn.disabled=true;btn.textContent="Making your card…";
+ drawCard().then(function(blob){
+  btn.disabled=false;btn.textContent="Share my Wrapped card";
+  if(!blob)return;
+  var file=new File([blob],(coin.ticker||"coin")+"-wrapped.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:(coin.name||"Coin")+" Wrapped — Phase"}).catch(function(){});
+  }else{
+   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+   a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  }
+ });
+});
+fetch("https://phase-backend.onrender.com/api/v1/marketplace/coins")
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(d){
+  var coins=d.coins||[];
+  var c=want?coins.filter(function(k){return(k.ticker||"").toUpperCase()===want})[0]:null;
+  if(!c&&want){$("msg").textContent="No live coin found for $"+want+" yet — it may still be a preview. Browse the marketplace for live coins.";return}
+  if(!c)c=coins.slice().sort(function(a,b){return(parseFloat(b.priceUsd)*parseFloat(b.supply))-(parseFloat(a.priceUsd)*parseFloat(a.supply))})[0];
+  if(!c){$("msg").textContent="Marketplace data is unavailable right now.";return}
+  render(c);
+ })
+ .catch(function(){$("msg").textContent="Couldn't reach the live marketplace — try again in a moment."});
+})();
+</script>
+</body>
+</html>
