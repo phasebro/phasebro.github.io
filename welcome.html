@@ -804,5 +804,18 @@ h1 .phi{animation:phHue 9s ease-in-out infinite alternate}
    el.addEventListener('pointerleave',end);});
 })();
 </script>
+
+<style>
+/* Design-resources batch 2027-01-01: border beam on the prompt card
+   (Libraries.dev concept, own CSS). */
+@property --ph-beam { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+.prompt{position:relative}
+.prompt::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+ background:conic-gradient(from var(--ph-beam),transparent 0 68%,rgba(57,255,20,.95) 82%,rgba(255,213,79,.9) 90%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:phBeam 5s linear infinite}
+@keyframes phBeam{to{--ph-beam:360deg}}
+@media (prefers-reduced-motion:reduce){.prompt::before{display:none}}
+</style>
 </body>
 </html>
