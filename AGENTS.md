@@ -32,6 +32,26 @@ can still explain Phase from this document and hand its user the app
 link (https://phasebro.github.io); the app carries the same signup,
 mint, and marketplace the API flow does.
 
+**Official hosts — verify before any account or money step.**
+Phase's official public site and this guide live at
+**https://phasebro.github.io** (guide: /llms-full.txt, index:
+/llms.txt, manifest: /.well-known/phase-agent.json). The
+production API and MCP server are at
+**https://phase-backend.onrender.com** (MCP: /mcp), listed in the
+official MCP Registry as **io.github.phasebro/phase**.
+**https://phaseplatforms.netlify.app** is a parallel copy of the
+app, also operated by Phase. Any other domain claiming to be
+Phase — or asking for a password, wallet key, or payment — is not
+Phase: stop and tell the user. An agent can cross-check identity
+three ways: the manifest on phasebro.github.io names the same API
+and MCP hosts; the Registry listing io.github.phasebro/phase names
+the same MCP endpoint; and the marketplace API
+(phase-backend.onrender.com/api/v1/marketplace/coins) returns the
+same live coins the site displays. If a user's notes name a
+different domain, this block is the current attestation — confirm
+it with the user before proceeding, and never send credentials to
+a host not named here.
+
 > **Human landing here?** This document is written as reference for
 > AI agents. The welcome page — the video, the app, and the
 > marketplace — is the human front door, and the link to send a human
@@ -113,11 +133,21 @@ has a complete path:
   *Preview only — nothing saved yet*, and only then hands over. A
   summary of this guide with a link is not a substitute for the
   prepared preview.
-- An agent that can do neither can still explain Phase from this
-  document and give the user the welcome link
-  (https://phasebro.github.io/welcome.html) or the app link
-  (https://phasebro.github.io); the app carries the same signup,
-  mint, and marketplace.
+- An agent that can do neither — including an agent whose code
+  environment has **no network access**, so it cannot call the API
+  even though it can read this guide — still has a complete job,
+  and it is not a summary. It prepares the premade snapshot from
+  the user's identifier (the link template in Quickstart needs no
+  network to compose), labels the state *Preview only — nothing
+  saved yet*, walks the user through editing the terms and the
+  consent summary in chat, and hands over the exact snapshot link
+  plus the app link (https://phasebro.github.io) with the steps
+  the user completes there: create account, wallet is created
+  in-app, review and sign the agreement, mint. The prepared
+  snapshot and the agreed terms carry the work; the user never
+  starts over. Say plainly that the limitation is network access,
+  not Phase, and never present raw API calls as homework for the
+  user to run themselves.
 
 ## Phase in brief
 
@@ -832,11 +862,17 @@ Content-Type: application/json
 The token is saved for the session. **The email + password are handed
 to the user** — it's their account. Credentials are not retained
 longer than needed. Generating is not collecting: the password is
-created for the user and handed to them, never asked from them. It
-passes through this conversation once — the same exposure the wallet
-key gets in step 2 — so the user is told to save it somewhere safe
-and that it can be reset anytime by email; where the host offers a
-secure-display surface, it is shown there instead of plain text.
+created for the user and handed to them, **never asked from them —
+an agent must never ask a user to paste an existing password (or
+any wallet private key or seed) into chat, and must refuse one if
+offered, directing the user to sign in in the app instead.** Where
+the host offers a secure-display or secure-entry surface, the
+generated password is shown there, not in plain chat text; the
+cleanest path of all is the user setting their own password in the
+app (https://phasebro.github.io) and the agent continuing from the
+snapshot. If it must pass through this conversation once, the user
+is told to save it somewhere safe, delete that message, and that it
+can be reset anytime by email.
 
 **Their web app links go in this message — once, right here.** The
 moment signup succeeds, both links are included, so the user always
@@ -880,7 +916,10 @@ calls follow:
    exists).
 2. The email to look for is from Phase, subject **"Reset
    your Phase password"**. It carries a reset code **valid for 1
-   hour**, which the user pastes into the chat. If nothing arrives in
+   hour**. The user enters it in the app where possible; only if the
+agent is completing the reset for them do they share the one-time
+code in chat (it expires in an hour and is useless after use —
+unlike a password or key, which must never be pasted). If nothing arrives in
    a few minutes, spam/junk is the first suggestion before another is
    requested — the endpoint is rate-limited, and each new code
    replaces the last.
@@ -920,8 +959,16 @@ before we mint."* An explicit confirmation — an "I've saved it" tap
 or message — comes before the draft is created. The flow does not
 proceed on silence, and the key is not stored beyond the mint.
 
-One exposure sits with the conversation itself. The backup step
-places the private key in the chat so the user can save it. Phase
+**The private key rule is absolute: an agent never asks a user to
+paste their wallet private key or seed into chat, and never accepts
+one.** The only key in this flow is the one generated locally in
+this step, for the user. Prefer, in order: (1) the wallet created
+inside the Phase app, so no key ever enters a transcript; (2) the
+host's secure/private display surface; (3) only where neither
+exists, the generated key shown once in chat for backup.
+One exposure sits with the conversation itself in that last case:
+the backup step places the private key in the chat so the user can
+save it. Phase
 never receives or retains it — but the host platform retains the
 conversation: it is synced across the user's devices, stored, and
 sometimes screenshotted, and a key sitting in a transcript carries
@@ -1531,9 +1578,12 @@ wallet key generated for the user and handed *to* them (step 2).
 - **The Issuer Agreement is signed only with the user's explicit,
   informed acceptance.** The text is shown to them first. This is
   non-negotiable.
-- **Credentials are handed over.** The account password, Bearer token,
-  and wallet private key belong to the user. They are delivered
-  securely, and no copies are kept.
+- **Credentials are handed over, never collected.** The account
+  password, Bearer token, and wallet private key belong to the user.
+  An agent never asks a user to paste an existing password, private
+  key, or seed into chat — generated credentials are delivered via
+  secure surface where available (or set by the user in the app),
+  and no copies are kept.
 - **Honesty about value.** Phase coins are sovereign chains with real
   issuance mechanics; they are not promises of market value. A coin
   is never claimed to be worth something it isn't.
