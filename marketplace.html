@@ -809,6 +809,83 @@ h1 .phi{animation:phHue 9s ease-in-out infinite alternate}
  }catch(e){}
 })();
 </script>
+
+<!-- Motion batch 3 2027-01-02 (Jamie): sweep reveal, classic tab
+     indicator, light pulse, interruptible view switch. Additive. -->
+<style>
+/* Sweep reveal: shine sweeps the grey skeleton, content lands behind it
+   (dot-field stays underneath; sweep is the leading edge). */
+.skel::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 45%,rgba(57,255,20,.35) 55%,transparent 80%);
+ transform:translateX(-110%);animation:phSweep 1.5s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes phSweep{to{transform:translateX(110%)}}
+/* Classic tab indicator: highlight stretches across to the tapped
+   Grid/Heat tab, then shrinks to fit it. JS moves one pill. */
+.ph-viewtoggle{position:relative}
+.ph-tabpill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:#006b34;
+ transition:left .45s cubic-bezier(.16,1,.3,1),width .45s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.ph-viewtoggle button{position:relative;z-index:1}
+.ph-viewtoggle button[aria-pressed="true"]{background:transparent;transform:none}
+/* Light pulse: ring of light bursts to the edges when the first cards
+   land in their slots after load. */
+#ph-pulse{position:fixed;inset:0;pointer-events:none;z-index:99997;opacity:0;
+ box-shadow:inset 0 0 0 3px rgba(57,255,20,.9),inset 0 0 70px rgba(57,255,20,.55)}
+#ph-pulse.go{animation:phPulse .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes phPulse{0%{opacity:0;transform:scale(.985)}25%{opacity:1}100%{opacity:0;transform:scale(1.015)}}
+/* Interruptible: view switch reverses from current position via WAAPI
+   (JS below); CSS fallback is a plain transition, also interruptible. */
+#grid,#ph-heat{transition:opacity .3s ease}
+@media (prefers-reduced-motion:reduce){.skel::before{display:none}#ph-pulse{display:none}
+ .ph-tabpill{transition:none}#grid,#ph-heat{transition:none}}
+</style>
+<script>
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* Classic tab indicator on Grid/Heat toggle. */
+ function pill(){
+  var bar=document.querySelector('.ph-viewtoggle'); if(!bar||bar.querySelector('.ph-tabpill'))return;
+  var p=document.createElement('span');p.className='ph-tabpill';p.setAttribute('aria-hidden','true');
+  bar.insertBefore(p,bar.firstChild);
+  function place(animate){
+   var b=bar.querySelector('button[aria-pressed="true"]'); if(!b)return;
+   var stretch=animate&&!reduce;
+   var fromL=p.offsetLeft,fromW=p.offsetWidth,toL=b.offsetLeft,toW=b.offsetWidth;
+   if(stretch&&fromW){
+     /* stretch to cover both, then shrink to fit the tapped tab */
+     p.style.left=Math.min(fromL,toL)+'px';
+     p.style.width=(Math.max(fromL+fromW,toL+toW)-Math.min(fromL,toL))+'px';
+     setTimeout(function(){p.style.left=toL+'px';p.style.width=toW+'px';},180);
+   }else{p.style.left=toL+'px';p.style.width=toW+'px';}
+  }
+  place(false);
+  bar.addEventListener('click',function(){requestAnimationFrame(function(){place(true)});});
+  addEventListener('resize',function(){place(false)});
+ }
+ pill(); setTimeout(pill,600);
+ /* Light pulse once real cards first land. */
+ if(!reduce){
+  var grid=document.getElementById('grid'),done=false;
+  function check(){
+   if(done||!grid||!grid.querySelector('.card'))return;done=true;
+   var d=document.createElement('div');d.id='ph-pulse';d.setAttribute('aria-hidden','true');
+   document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('go')});
+   setTimeout(function(){d.remove()},1000);
+  }
+  check();
+  if(grid)new MutationObserver(check).observe(grid,{childList:true});
+ }
+ /* Interruptible view switch: WAAPI fade that reverses mid-flight. */
+ var bar2=document.querySelector('.ph-viewtoggle');
+ if(bar2&&!reduce&&document.body.animate){
+  bar2.addEventListener('click',function(){
+   ['grid','ph-heat'].forEach(function(id){var el=document.getElementById(id);
+    if(el&&el.offsetParent!==null)el.animate([{opacity:.25},{opacity:1}],
+      {duration:320,easing:'cubic-bezier(.16,1,.3,1)'});});
+  });
+ }
+})();
+</script>
+
 <script src="/agent-detect.js" defer></script>
 </body>
 </html>

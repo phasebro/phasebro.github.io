@@ -846,6 +846,85 @@
  }catch(e){}
 })();
 </script>
+
+<!-- Motion batch 3 2027-01-02 (Jamie): momentum Cred dial, pixel
+     dissolve logo, light pulse on circuit Live node. Additive. -->
+<style>
+/* Momentum dial: flick the Cred dial, it keeps spinning with friction;
+   needle leans with speed, then settles on Cred potential. */
+.ph-dial{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.ph-dial-face{position:relative;width:92px;height:92px;border-radius:50%;flex:none;cursor:grab;touch-action:none;
+ border:2px solid rgba(57,255,20,.55);background:radial-gradient(circle at 50% 42%,rgba(57,255,20,.16),rgba(0,40,18,.25) 70%);
+ box-shadow:0 0 22px rgba(57,255,20,.22),inset 0 0 18px rgba(0,230,118,.18)}
+.ph-dial-face:active{cursor:grabbing}
+.ph-dial-face:focus-visible{outline:3px solid #00e676;outline-offset:3px}
+.ph-dial-needle{position:absolute;left:50%;bottom:50%;width:3px;height:36px;margin-left:-1.5px;border-radius:3px;
+ background:linear-gradient(#baffc9,#39ff14);transform-origin:50% 100%;
+ box-shadow:0 0 10px rgba(57,255,20,.8)}
+.ph-dial-hub{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;
+ background:#39ff14;box-shadow:0 0 12px rgba(57,255,20,.9)}
+.ph-dial-txt{font-size:13px;line-height:1.5;color:var(--mut)}
+.ph-dial-txt b{color:var(--head);font-size:16px}
+/* Pixel dissolve: logo resolves from chunky pixels to crisp. */
+.ph-pix{animation:phPix 1.1s steps(7) both;image-rendering:pixelated}
+@keyframes phPix{0%{filter:blur(6px) brightness(1.6);transform:scale(.86);opacity:.4}
+ 55%{filter:blur(2px) brightness(1.25);transform:scale(.96);opacity:.85}
+ 100%{filter:none;transform:none;opacity:1}}
+/* Light pulse on the circuit Live pad when state is live. */
+.ph-circuit .ph-node.done:last-child .ph-pad{position:relative}
+.ph-circuit .ph-node.done:last-child .ph-pad::after{content:"";position:absolute;inset:-6px;border-radius:10px;
+ border:2px solid rgba(57,255,20,.9);animation:phNodePulse 1.6s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}
+@keyframes phNodePulse{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.ph-pix{animation:none}
+ .ph-circuit .ph-node.done:last-child .ph-pad::after{display:none}}
+</style>
+<script>
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* Pixel dissolve on the header logo. */
+ var img=document.querySelector('main img[src="logo.png"]')||document.querySelector('img[src="logo.png"]');
+ if(img&&!reduce)img.classList.add('ph-pix');
+ /* Momentum dial bound to Cred potential text (read-only mirror). */
+ var pot=document.getElementById('credPot'); if(!pot)return;
+ var wrap=document.createElement('div');wrap.className='ph-dial';
+ wrap.innerHTML='<div class="ph-dial-face" tabindex="0" role="img" aria-label="Phase Cred potential dial. Flick to spin.">'
+  +'<span class="ph-dial-needle"></span><span class="ph-dial-hub"></span></div>'
+  +'<p class="ph-dial-txt"><b class="ph-dial-val">–</b><br>Cred potential — flick the dial, it settles on your score.</p>';
+ pot.parentNode.insertBefore(wrap,pot.nextSibling);
+ var face=wrap.querySelector('.ph-dial-face'),needle=wrap.querySelector('.ph-dial-needle'),
+     val=wrap.querySelector('.ph-dial-val');
+ var target=0,angle=-120,vel=0,dragging=false,lastA=0,lastT=0,raf=null;
+ function cred(){var m=/(\d+)\s*\/\s*100/.exec(pot.textContent||'');return m?Math.min(100,+m[1]):0}
+ function sync(){target=-120+cred()*2.4;val.textContent=cred()+' / 100';
+  face.setAttribute('aria-label','Phase Cred potential '+cred()+' of 100. Flick to spin.');
+  if(reduce){angle=target;draw(0)}else kick();}
+ function draw(lean){needle.style.transform='rotate('+(angle+lean)+'deg)'}
+ function tick(){
+  if(dragging){raf=null;return}
+  var diff=((target-angle+540)%360)-180;
+  vel+=diff*0.012; vel*=0.92; angle+=vel;
+  draw(Math.max(-14,Math.min(14,vel*1.6)));
+  if(Math.abs(vel)>0.02||Math.abs(diff)>0.1)raf=requestAnimationFrame(tick);
+  else{angle=target;draw(0);raf=null}
+ }
+ function kick(){if(!raf&&!reduce)raf=requestAnimationFrame(tick)}
+ function pointerAngle(e){var r=face.getBoundingClientRect();
+  return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI+90}
+ face.addEventListener('pointerdown',function(e){dragging=true;vel=0;
+  lastA=pointerAngle(e);lastT=performance.now();face.setPointerCapture(e.pointerId)});
+ face.addEventListener('pointermove',function(e){if(!dragging)return;
+  var a=pointerAngle(e),d=((a-lastA+540)%360)-180,now=performance.now();
+  angle+=d;vel=d/Math.max(now-lastT,1)*16;lastA=a;lastT=now;
+  draw(Math.max(-14,Math.min(14,vel*1.6)))});
+ function release(){if(!dragging)return;dragging=false;kick()}
+ face.addEventListener('pointerup',release);face.addEventListener('pointercancel',release);
+ face.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){vel+=(e.key==='ArrowRight'?9:-9);kick();e.preventDefault()}});
+ new MutationObserver(sync).observe(pot,{childList:true,characterData:true,subtree:true});
+ sync();
+})();
+</script>
+
 <script src="/agent-detect.js" defer></script>
 </body>
 </html>
